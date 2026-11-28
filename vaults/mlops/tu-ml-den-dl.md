@@ -1,0 +1,89 @@
+---
+slug: tu-ml-den-dl
+title: Ôn tập — từ rule → ML → DL (auto feature extraction + task adaptation)
+vault: mlops
+type: concept
+branch: F
+order: 1
+status: learning
+tags: [mlops, on-tap, deep-learning, feature]
+prev: []
+next: []
+related: [khi-nao-dung-ml, vai-tro-ds-mle-de]
+sources: ["ghi chép trên lớp"]
+created: 2026-11-28
+---
+
+# Ôn tập — từ rule → ML → DL (auto feature extraction + task adaptation)
+
+> Tóm tắt 1 câu: lập trình truyền thống cần **người viết rule**. ML để máy **tự học rule** nhưng vẫn cần **chuyên gia tự chọn feature**. DL bỏ nốt bước đó: model gồm **phần tự trích đặc trưng** (backbone, ví dụ CNN) và **phần thích ứng với bài toán** (task head).
+
+**Ngày tạo:** 2026-11-28
+**Trạng thái:** 🟡 Đang học
+**📖 Lộ trình:** Nhánh F · #1
+**Chủ đề cha:** [[SECOND_BRAIN_MLOPS]]
+**Tags:** #mlops #on-tap #deep-learning #feature
+
+---
+
+## 💡 Ý chính
+
+**Ba thời kỳ: ai làm ra "rules"?**
+
+| | Đầu vào | Ai làm ra rule / feature | Đầu ra |
+|---|---|---|---|
+| Lập trình truyền thống | Input + **rules** (if/else do người viết) | Người viết **rule** | Output |
+| Machine Learning | Input + **output** (dữ liệu có nhãn) | Máy học rule, nhưng **chuyên gia chọn feature** | **Rules** (model) |
+| Deep Learning | Input thô + output | Máy học **cả feature lẫn rule** | Model end-to-end |
+
+Sau khi có model, ta dùng nó: `Input + rules do AI tạo → Output` (inference, xem [[ml/huan-luyen-vs-suy-luan]]).
+
+**Pipeline ML cổ điển** (ví dụ chữ viết tay 28×28, MNIST):
+
+```
+Raw data (ảnh 28×28) → Handcrafted feature extraction → Model (SVM, kNN…) → Output (0–9)
+                        (HOG, đếm pixel theo vùng, độ dày nét…)
+```
+
+**2 hạn chế của ML cổ điển** (lý do DL ra đời):
+1. **Scarcity of experts**: cần chuyên gia domain biết *nên giữ gì, bỏ gì*, mà người như vậy hiếm.
+2. **Cost is very high**: mỗi domain mới (ảnh y tế, âm thanh, văn bản…) lại phải **thuê chuyên gia mới** để thiết kế feature lại từ đầu.
+
+**Deep Learning gộp hai khối lại thành một model:**
+
+```
+input → [ Auto feature extraction ] → [ Task adaptation ] → output
+         backbone: CNN tự học         head: lớp cuối (FC + softmax,
+         cạnh → hoạ tiết → bộ phận    box regressor…) biến feature
+         (thay cho chuyên gia)        thành đáp án của BÀI NÀY
+```
+
+- **Auto feature extraction**: phần trước đây chuyên gia làm, giờ **CNN tự học** từ dữ liệu ([[dl/vi-sao-can-cnn]]).
+- **Task adaptation** 🔎 (lớp chưa ghi xong, phần này là bổ sung): phần **đầu ra gắn với bài cụ thể**. Cùng một backbone có thể gắn head phân loại, head detection hoặc head captioning. Đây chính là nền của **transfer learning**: giữ backbone đã train, chỉ train lại head cho bài mới ([[dl/transfer-learning]]).
+
+## 🧩 Trực giác / Ví dụ
+
+- Chuyên gia ở đây giống **người dịch**: ML cổ điển cần người dịch ảnh thành con số (feature) trước khi model đọc được. DL tự học cách dịch, nên đổi sang ngôn ngữ (domain) mới thì không phải thuê người dịch mới. Nó chỉ cần **dữ liệu mới**.
+
+## ⚙️ Liên hệ MLOps
+
+- Khi bỏ được chuyên gia feature, **chi phí chuyển sang dữ liệu và hạ tầng**: DL cần nhiều data có nhãn, GPU, pipeline lớn hơn. Đây là lý do có ô *Data Collection / Feature Store / ML Infra* trong [[hidden-technical-debt]].
+- Mẫu backbone + head phổ biến ở production: **một backbone dùng chung, nhiều head** cho nhiều bài, nên chỉ cần serve và version một backbone ([[cac-thanh-phan-he-thong-ml]]).
+- DL không phải lúc nào cũng thắng: dữ liệu bảng nhỏ thì ML cổ điển vẫn rẻ và tốt hơn ([[khi-nao-dung-ml]]).
+
+## ⚠️ Lỗi thường gặp / Điều dễ nhầm
+
+- "DL không cần chuyên gia nữa" là **sai một nửa**. DL bỏ được chuyên gia **thiết kế feature**, nhưng vẫn cần người hiểu domain để **định nghĩa bài toán, gán nhãn và đánh giá** ([[dinh-nghia-bai-toan-ml]]).
+- "ML = máy tự viết if/else": đúng về tinh thần, nhưng thứ máy học được là **tham số** của một hàm, không phải các câu if/else (trừ cây quyết định).
+
+---
+
+## 🔗 Liên kết
+- **Liên quan tới:** [[khi-nao-dung-ml]] · [[hidden-technical-debt]] · [[cac-thanh-phan-he-thong-ml]]
+- **Liên môn:** [[ml/ai-ml-dl]] (rule vs học từ dữ liệu, bài gốc) · [[dl/hoc-sau-la-gi]] (ML cổ điển vs DL) · [[ml/feature-engineering]] (bước mà DL thay thế) · [[dl/vi-sao-can-cnn]] · [[dl/transfer-learning]]
+
+## ❓ Câu hỏi mở
+- Giảng viên định nghĩa "Task Adaptation" thế nào? Cần bổ sung khi có slide. Có thể là fine-tuning/transfer, hoặc chỉ là head phân loại.
+
+## 📚 Nguồn
+- Ghi chép ôn tập trên lớp ngày 2026-11-28 (`D:\MSA-FPT\MLOps\note.md`)

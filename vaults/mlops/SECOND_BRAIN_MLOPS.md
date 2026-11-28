@@ -4,7 +4,7 @@
 > Từ đây liên kết tới mọi ghi chú, chủ đề và tài nguyên.
 
 **Cập nhật lần cuối:** 2026-11-28
-**Trạng thái:** 🌱 Đang học: mới có Lesson 01, gồm **19 atomic note**, nhánh A–E
+**Trạng thái:** 🌱 Đang học: Lesson 01 và ghi chép ôn tập trên lớp, gồm **20 atomic note**, nhánh A–F
 **Nguồn đã học:** ✅ `FSB_Lesson_01_Introduction_ML_Production.pptx` (42 slide)
 **Cấu trúc môn:** 10 buổi (30 giờ), gồm 5 bài lý thuyết, 4 lab và 1 project · 65% lý thuyết, 35% thực hành
 **Đánh giá:** chuyên cần 10% · 2 bài cá nhân 20% · 4 lab nhóm 30% · **project nhóm 40%** (phát triển + thuyết trình)
@@ -45,6 +45,9 @@
 **Nhánh E · Nguyên tắc kỹ thuật phần mềm cho ML (L1)**
 1. [[nguyen-tac-swe-cho-ml]] — 6 nguyên tắc SWE, mỗi cái thêm một chiều ML
 2. [[checklist-deploy-an-toan]] — ✅ checklist hành động trước, trong và sau mỗi lần deploy
+
+**Nhánh F · Ôn tập nền ML → DL (ghi chép trên lớp)**
+1. [[tu-ml-den-dl]] — rule → ML (chuyên gia chọn feature) → DL (auto feature extraction + task adaptation); 2 hạn chế của ML: thiếu chuyên gia, tốn chi phí
 
 ---
 
