@@ -61,6 +61,17 @@ input → [ Auto feature extraction ] → [ Task adaptation ] → output
 - **Auto feature extraction**: phần trước đây chuyên gia làm, giờ **CNN tự học** từ dữ liệu ([[dl/vi-sao-can-cnn]]).
 - **Task adaptation** 🔎 (lớp chưa ghi xong, phần này là bổ sung): phần **đầu ra gắn với bài cụ thể**. Cùng một backbone có thể gắn head phân loại, head detection hoặc head captioning. Đây chính là nền của **transfer learning**: giữ backbone đã train, chỉ train lại head cho bài mới ([[dl/transfer-learning]]).
 
+### ❓ Vì sao trích đặc trưng ảnh dùng CNN mà không dùng MLP?
+
+| Vấn đề của MLP (Dense) | CNN giải quyết bằng |
+|---|---|
+| **Nổ tham số**: MNIST 784 → 512 là ~400 nghìn tham số cho 1 lớp; ảnh 224×224×3 → 1000 là ~150 triệu | **Kết nối cục bộ**: conv 3×3 với 32 filter chỉ có 320 tham số |
+| **`Flatten` làm mất cấu trúc không gian**: xáo trộn pixel theo một thứ tự cố định thì MLP vẫn học như cũ | Giữ 2D, mỗi neuron chỉ nhìn **vùng lân cận** |
+| Cùng một vật ở **vị trí khác** đi vào **trọng số khác**, phải học lại cho từng vị trí | **Chia sẻ trọng số**: một filter trượt khắp ảnh, học một lần nhận ra ở mọi chỗ |
+| Không có **tầng đặc trưng** | Cạnh → nét/góc → bộ phận → vật thể, **thay cho chuyên gia** thiết kế HOG/SIFT |
+
+⚠️ MNIST thì MLP vẫn đạt khoảng 98%, vì ảnh nhỏ, đã căn giữa và không có nền. CNN thắng rõ khi ảnh lớn, vật lệch chỗ, nền phức tạp. Ngày nay **ViT** (chia ảnh thành patch rồi dùng attention) thắng CNN khi có **rất nhiều** dữ liệu. Khi dữ liệu ít, CNN vẫn tốt hơn nhờ giả định cài sẵn "pixel gần nhau thì liên quan". Chi tiết ở [[dl/vi-sao-can-cnn]].
+
 ## 🧩 Trực giác / Ví dụ
 
 - Chuyên gia ở đây giống **người dịch**: ML cổ điển cần người dịch ảnh thành con số (feature) trước khi model đọc được. DL tự học cách dịch, nên đổi sang ngôn ngữ (domain) mới thì không phải thuê người dịch mới. Nó chỉ cần **dữ liệu mới**.
