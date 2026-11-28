@@ -93,9 +93,28 @@ $$\frac{\partial L}{\partial W_1} \propto \underbrace{\big(W_3\,\sigma'\big)\big
 | **ReLU** thay sigmoid | $\sigma' = 1$ khi $z > 0$, nên không co lại ([[dl/relu-vs-sigmoid]]) |
 | **Khởi tạo He / Xavier** | Chọn độ lớn của $W$ sao cho $\lvert W\sigma'\rvert \approx 1$ ngay từ đầu |
 | **BatchNorm** | Giữ $Z$ quanh 0, tránh vùng bão hoà nơi $\sigma' \approx 0$ ([[dl/batch-normalization]]) |
-| **Skip connection (ResNet)** | $\frac{\partial}{\partial x}(F(x) + x) = F' + 1$: luôn có đường "+1" cho gradient đi thẳng ([[dl/resnet]]) |
+| **Residual (skip) connection** (ResNet) | $\frac{\partial}{\partial x}(F(x) + x) = F' + 1$: luôn có đường "+1" cho gradient đi thẳng ([[dl/resnet]]). *Skip connection* là tên chung cho mọi đường tắt (U-Net, DenseNet nối bằng concat). *Residual* là loại nối bằng **phép cộng**, và tầng chỉ học **phần dư** $F = H(x) - x$ |
 | **Gradient clipping** | Chặn exploding: cắt gradient khi vượt ngưỡng ([[dl/exploding-gradient-clipnorm]]) |
 | **LSTM/GRU** (cho RNN) | Cell state cộng dồn thay vì nhân dồn qua từng bước thời gian |
+
+## 🩹 Còn overfit thì sao? Chữa NGƯỢC với vanishing
+
+Vanishing là **học không được**. Overfit là **học thuộc lòng**: train rất tốt, gặp dữ liệu mới thì sai. Cách chữa là **thêm ràng buộc** ([[dl/underfit-vs-overfit]]).
+
+**Chẩn đoán trước:** train loss giảm, còn val loss giảm rồi **quay đầu tăng** thì là overfit ([[dl/error-chart]]). Cả hai cùng cao là **underfit**, phải chữa ngược lại: tăng năng lực, *giảm* regularization.
+
+| # | Cách | Ý tưởng |
+|---|---|---|
+| 1 | **Early stopping** | Dừng khi val loss thấp nhất, lấy lại trọng số tốt nhất. Rẻ nhất, nên luôn bật ([[dl/hai-chot-dung-train]] · [[dl/callbacks-keras]]) |
+| 2 | **Thêm dữ liệu** | Tốt nhất nếu làm được |
+| 3 | **Data augmentation** | Lật, xoay, cắt… nhưng **không được đổi nhãn** ([[dl/data-augmentation]]) |
+| 4 | **Dropout** 0,2–0,5 | Tắt ngẫu nhiên neuron khi train, buộc mạng không dựa dẫm vào vài neuron |
+| 5 | **L2 / weight decay** | $L + \lambda\sum w^2$: phạt trọng số lớn ([[ml/regularization]]) |
+| 6 | **Thu nhỏ model** | Ít chỗ để học thuộc hơn |
+| 7 | **Transfer learning** | Ít data thì giữ backbone đã train sẵn, chỉ train lại head ([[dl/transfer-learning]]) |
+| 8 | **Cross-validation** | Để **đo đúng** mức overfit khi data ít, không phải để chữa ([[ml/cross-validation]]) |
+
+⚠️ **Góc MLOps:** offline điểm cao mà online tụt thì chưa chắc là overfit. Kiểm **rò rỉ dữ liệu** ([[dl/chong-ro-ri-du-lieu]]) và **data drift** ([[data-drift-model-decay]]) trước, vì hai lỗi này trông giống overfit nhưng cách chữa khác hẳn.
 
 ## ⚠️ Lỗi thường gặp / Điều dễ nhầm
 
