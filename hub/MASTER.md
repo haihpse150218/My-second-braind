@@ -17,7 +17,7 @@
 | `dsp` | Digital Signal Processing | **21** | 🟡21 | 5 | [[../vaults/dsp/SECOND_BRAIN_DSP\|→ vào]] |
 | `ivp` | Image & Video Processing | **65** | 🟡65 | 10 | [[../vaults/ivp/SECOND_BRAIN_IVP\|→ vào]] |
 | `iot` | IoT Application Development | **32** | 🟡32 | 8 (5 có note) | [[../vaults/iot/SECOND_BRAIN_IOT\|→ vào]] |
-| `mlops` | MLOps — ML in Production (DDM501) | **19** | 🟡19 | 5 | [[../vaults/mlops/SECOND_BRAIN_MLOPS\|→ vào]] |
+| `mlops` | MLOps — ML in Production (DDM501) | **20** | 🟡20 | 6 | [[../vaults/mlops/SECOND_BRAIN_MLOPS\|→ vào]] |
 
 > `dl` và `nckh` toàn ✅ vì được viết một mạch rồi đánh dấu xong.
 > `ml` còn 47 note 🟡 — đây là chỗ đáng ôn lại nhất.
