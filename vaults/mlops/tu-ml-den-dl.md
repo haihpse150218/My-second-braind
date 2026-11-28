@@ -64,6 +64,8 @@ input → [ Auto feature extraction ] → [ Task adaptation ] → output
 ### 🧭 Chọn bộ trích đặc trưng theo **cấu trúc của dữ liệu**
 
 > Ghi trên lớp: *ảnh → CNN vì mỗi pixel liên quan mật thiết với pixel kề nó, nên dùng kernel trượt; dữ liệu bảng → MLP vì các feature không có quan hệ kề nhau.*
+>
+> ⚠️ **Tiêu chí là *cấu trúc vị trí*, không phải *tương quan*.** Bảng giá nhà có feature tương quan mạnh (diện tích ~ số phòng) mà MLP vẫn là lựa chọn đúng, vì MLP nối đầy đủ nên học được mọi quan hệ giữa các feature. Câu cần hỏi là: *quan hệ giữa các giá trị có phụ thuộc vào vị trí, tức kề nhau hay trước sau, không?* Không thì dùng MLP. Có, theo không gian, thì dùng CNN. Có, theo thứ tự, thì dùng RNN/Transformer. MLP dùng được cho mọi loại dữ liệu (xấp xỉ vạn năng), nhưng **lãng phí** khi dữ liệu có cấu trúc vị trí.
 
 | Dữ liệu | Quan hệ giữa các giá trị | Kiến trúc |
 |---|---|---|
