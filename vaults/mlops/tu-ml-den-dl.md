@@ -75,6 +75,19 @@ input → [ Auto feature extraction ] → [ Task adaptation ] → output
 - ⚠️ Với dữ liệu bảng, trong thực tế **gradient boosting (XGBoost/LightGBM) thường thắng MLP** ([[ml/xgboost]]). MLP hợp về mặt cấu trúc, nhưng chưa chắc là lựa chọn tốt nhất.
 - **MNIST qua MLP:** ảnh 28×28 được làm phẳng thành vector **784 chiều**, rồi các lớp Dense ánh xạ dần xuống không gian ít chiều hơn, lớp cuối ra xác suất. Với 10 chữ số, lớp cuối là **10 chiều + softmax** ([[ml/softmax]]). Chỉ bài nhị phân mới ra 1 chiều + sigmoid.
 
+### 🧩 Bản chất Transformer: xử lý **tập hợp (set)**, rồi gắn thêm vị trí
+
+- Self-attention so **mọi cặp** token với nhau (Q·Kᵀ) và không biết token nào đứng trước, token nào đứng sau. Xáo thứ tự input thì output bị xáo y hệt, giá trị không đổi (**permutation equivariant**). Không có vị trí thì "tôi yêu em" và "em yêu tôi" là cùng một tập từ.
+- Thứ tự được đưa vào bằng cách **cộng positional encoding** ([[dl/positional-encoding]]). Vì vậy có thể hiểu Transformer là **mô hình cho tập hợp, mở rộng sang chuỗi**. Trên lớp gọi là "set extension", nhưng đó không phải thuật ngữ chuẩn.
+
+| Kiến trúc | Giả định cài sẵn (inductive bias) |
+|---|---|
+| CNN | Pixel gần nhau thì liên quan (lưới 2D, cục bộ) |
+| RNN | Có thứ tự, đọc lần lượt từng bước |
+| Transformer | **Gần như không có**: input là một tập, mọi token nhìn được mọi token |
+
+Giả định ít thì **cần nhiều dữ liệu hơn**, đó là lý do ViT chỉ thắng CNN khi data rất lớn. Đổi lại, Transformer **linh hoạt hơn**: cùng một kiến trúc dùng được cho text, ảnh (chia thành patch), âm thanh, đồ thị. Xem [[dl/attention-qkv]] · [[dl/multi-head-attention]].
+
 ### ❓ Vì sao trích đặc trưng ảnh dùng CNN mà không dùng MLP?
 
 | Vấn đề của MLP (Dense) | CNN giải quyết bằng |
