@@ -8,7 +8,7 @@ order: 10
 status: done
 tags: [dl, cnn, kien-truc]
 prev: [alexnet]
-next: [resnet]
+next: [googlenet]
 created: 2026-08-02
 ---
 
@@ -18,7 +18,7 @@ created: 2026-08-02
 
 **Ngày tạo:** 2026-08-02
 **Trạng thái:** ✅ Đã nắm
-**📖 Lộ trình:** Nhánh B · #10 ← cần [[alexnet]] · → kế tiếp [[resnet]]
+**📖 Lộ trình:** Nhánh B · #10 ← cần [[alexnet]] · → kế tiếp [[googlenet]]
 **Chủ đề cha:** [[SECOND_BRAIN_DL]]
 **Tags:** #dl #cnn #kien-truc
 
@@ -48,5 +48,5 @@ VGG16 hay được dùng làm **encoder** cho bài khác vì kiến trúc đơn 
 
 ## 🔗 Liên kết
 - **Tiền đề:** [[alexnet]] · [[filter-va-feature-map]]
-- **Dẫn tới:** [[resnet]]
+- **Dẫn tới:** [[googlenet]] · [[resnet]]
 - **Liên quan tới:** [[flatten-vs-gap]] · [[image-captioning]]

@@ -4,7 +4,7 @@ title: Transfer Learning
 vault: dl
 type: concept
 branch: B
-order: 13
+order: 14
 status: done
 tags: [dl, cnn, thuc-chien]
 prev: [batch-normalization]
@@ -18,7 +18,7 @@ created: 2026-08-02
 
 **Ngày tạo:** 2026-08-02
 **Trạng thái:** ✅ Đã nắm
-**📖 Lộ trình:** Nhánh B · #13 ← cần [[batch-normalization]] · → kế tiếp [[data-augmentation]]
+**📖 Lộ trình:** Nhánh B · #14 ← cần [[batch-normalization]] · → kế tiếp [[data-augmentation]]
 **Chủ đề cha:** [[SECOND_BRAIN_DL]]
 **Dùng trong:** [[../../projects/viic-image-captioning|📦 viic-image-captioning]]
 **Tags:** #dl #cnn #thuc-chien

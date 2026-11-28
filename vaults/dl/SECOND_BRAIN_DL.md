@@ -44,10 +44,11 @@
 8. [[lenet]] — CNN kinh điển đầu tiên
 9. [[alexnet]] — bước ngoặt ImageNet 2012
 10. [[vgg]] — xếp 3×3, và bài học FC head phình
-11. [[resnet]] — skip connection: đổi nhân thành cộng
-12. [[batch-normalization]] — chuẩn hoá theo batch, và bẫy moving stats
-13. [[transfer-learning]] — ít data thì đừng train from scratch
-14. [[data-augmentation]] — dạy bất biến, nhưng phải hỏi "có đổi nhãn không?"
+11. [[googlenet]] — khối Inception: 4 nhánh song song, conv 1×1 nén kênh, ít hơn VGG ~20 lần tham số
+12. [[resnet]] — skip connection: đổi nhân thành cộng
+13. [[batch-normalization]] — chuẩn hoá theo batch, và bẫy moving stats
+14. [[transfer-learning]] — ít data thì đừng train from scratch
+15. [[data-augmentation]] — dạy bất biến, nhưng phải hỏi "có đổi nhãn không?"
 
 ### Nhánh C · Detection & Segmentation
 1. [[bon-muc-bai-toan-thi-giac]] — classification · semantic · detection · instance

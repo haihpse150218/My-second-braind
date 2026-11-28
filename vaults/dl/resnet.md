@@ -4,10 +4,10 @@ title: ResNet — skip connection
 vault: dl
 type: concept
 branch: B
-order: 11
+order: 12
 status: done
 tags: [dl, cnn, kien-truc]
-prev: [vgg]
+prev: [googlenet]
 next: [batch-normalization]
 created: 2026-08-02
 ---
@@ -18,7 +18,7 @@ created: 2026-08-02
 
 **Ngày tạo:** 2026-08-02
 **Trạng thái:** ✅ Đã nắm
-**📖 Lộ trình:** Nhánh B · #11 ← cần [[vgg]] · → kế tiếp [[batch-normalization]]
+**📖 Lộ trình:** Nhánh B · #12 ← cần [[googlenet]] · → kế tiếp [[batch-normalization]]
 **Chủ đề cha:** [[SECOND_BRAIN_DL]]
 **Tags:** #dl #cnn #kien-truc
 

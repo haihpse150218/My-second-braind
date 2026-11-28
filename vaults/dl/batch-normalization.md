@@ -4,7 +4,7 @@ title: Batch Normalization
 vault: dl
 type: concept
 branch: B
-order: 12
+order: 13
 status: done
 tags: [dl, cnn, training]
 prev: [resnet]
@@ -18,7 +18,7 @@ created: 2026-08-02
 
 **Ngày tạo:** 2026-08-02
 **Trạng thái:** ✅ Đã nắm
-**📖 Lộ trình:** Nhánh B · #12 ← cần [[resnet]] · → kế tiếp [[transfer-learning]]
+**📖 Lộ trình:** Nhánh B · #13 ← cần [[resnet]] · → kế tiếp [[transfer-learning]]
 **Chủ đề cha:** [[SECOND_BRAIN_DL]]
 **Tags:** #dl #cnn #training
 

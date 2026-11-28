@@ -99,7 +99,7 @@ Giả định ít thì **cần nhiều dữ liệu hơn**, đó là lý do ViT c
 | Cùng một vật ở **vị trí khác** đi vào **trọng số khác**, phải học lại cho từng vị trí | **Chia sẻ trọng số**: một filter trượt khắp ảnh, học một lần nhận ra ở mọi chỗ |
 | Không có **tầng đặc trưng** | Cạnh → nét/góc → bộ phận → vật thể, **thay cho chuyên gia** thiết kế HOG/SIFT |
 
-⚠️ MNIST thì MLP vẫn đạt khoảng 98%, vì ảnh nhỏ, đã căn giữa và không có nền. CNN thắng rõ khi ảnh lớn, vật lệch chỗ, nền phức tạp. Ngày nay **ViT** (chia ảnh thành patch rồi dùng attention) thắng CNN khi có **rất nhiều** dữ liệu. Khi dữ liệu ít, CNN vẫn tốt hơn nhờ giả định cài sẵn "pixel gần nhau thì liên quan". Chi tiết ở [[dl/vi-sao-can-cnn]].
+⚠️ MNIST thì MLP vẫn đạt khoảng 98%, vì ảnh nhỏ, đã căn giữa và không có nền. CNN thắng rõ khi ảnh lớn, vật lệch chỗ, nền phức tạp. Ngày nay **ViT** (chia ảnh thành patch rồi dùng attention) thắng CNN khi có **rất nhiều** dữ liệu. Khi dữ liệu ít, CNN vẫn tốt hơn nhờ giả định cài sẵn "pixel gần nhau thì liên quan". Chi tiết ở [[dl/vi-sao-can-cnn]]. Về các kiến trúc CNN kinh điển dùng làm bộ trích đặc trưng: [[dl/vgg]] → [[dl/googlenet]] (khối Inception) → [[dl/resnet]].
 
 ## 🧩 Trực giác / Ví dụ
 

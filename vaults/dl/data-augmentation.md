@@ -4,7 +4,7 @@ title: Data Augmentation
 vault: dl
 type: concept
 branch: B
-order: 14
+order: 15
 status: done
 tags: [dl, cnn, data]
 prev: [transfer-learning]
@@ -17,7 +17,7 @@ created: 2026-08-02
 
 **Ngày tạo:** 2026-08-02
 **Trạng thái:** ✅ Đã nắm
-**📖 Lộ trình:** Nhánh B · #14 ← cần [[transfer-learning]]
+**📖 Lộ trình:** Nhánh B · #15 ← cần [[transfer-learning]]
 **Chủ đề cha:** [[SECOND_BRAIN_DL]]
 **Tags:** #dl #cnn #data
 
