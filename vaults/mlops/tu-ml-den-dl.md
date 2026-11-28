@@ -61,6 +61,20 @@ input → [ Auto feature extraction ] → [ Task adaptation ] → output
 - **Auto feature extraction**: phần trước đây chuyên gia làm, giờ **CNN tự học** từ dữ liệu ([[dl/vi-sao-can-cnn]]).
 - **Task adaptation** 🔎 (lớp chưa ghi xong, phần này là bổ sung): phần **đầu ra gắn với bài cụ thể**. Cùng một backbone có thể gắn head phân loại, head detection hoặc head captioning. Đây chính là nền của **transfer learning**: giữ backbone đã train, chỉ train lại head cho bài mới ([[dl/transfer-learning]]).
 
+### 🧭 Chọn bộ trích đặc trưng theo **cấu trúc của dữ liệu**
+
+> Ghi trên lớp: *ảnh → CNN vì mỗi pixel liên quan mật thiết với pixel kề nó, nên dùng kernel trượt; dữ liệu bảng → MLP vì các feature không có quan hệ kề nhau.*
+
+| Dữ liệu | Quan hệ giữa các giá trị | Kiến trúc |
+|---|---|---|
+| Ảnh | Kề nhau theo **không gian 2D** | **CNN** (kernel trượt) |
+| Text, âm thanh, chuỗi thời gian | Kề nhau theo **thứ tự** | **RNN/LSTM, Transformer**, CNN 1D |
+| Bảng (giá nhà: diện tích, số phòng, quận…) | **Không có thứ tự**, đổi chỗ cột không ảnh hưởng | **MLP** |
+
+- 🚩 Ghi chép trên lớp xếp **text vào nhóm MLP** là sai. Text là chuỗi, từ đứng cạnh nhau liên quan rất chặt ("không thích" ≠ "thích"), nên phải dùng mô hình chuỗi ([[dl/rnn-la-gi]] · [[dl/transformer-block]]).
+- ⚠️ Với dữ liệu bảng, trong thực tế **gradient boosting (XGBoost/LightGBM) thường thắng MLP** ([[ml/xgboost]]). MLP hợp về mặt cấu trúc, nhưng chưa chắc là lựa chọn tốt nhất.
+- **MNIST qua MLP:** ảnh 28×28 được làm phẳng thành vector **784 chiều**, rồi các lớp Dense ánh xạ dần xuống không gian ít chiều hơn, lớp cuối ra xác suất. Với 10 chữ số, lớp cuối là **10 chiều + softmax** ([[ml/softmax]]). Chỉ bài nhị phân mới ra 1 chiều + sigmoid.
+
 ### ❓ Vì sao trích đặc trưng ảnh dùng CNN mà không dùng MLP?
 
 | Vấn đề của MLP (Dense) | CNN giải quyết bằng |
