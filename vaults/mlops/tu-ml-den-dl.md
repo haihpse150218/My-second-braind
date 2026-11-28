@@ -8,7 +8,7 @@ order: 1
 status: learning
 tags: [mlops, on-tap, deep-learning, feature]
 prev: []
-next: []
+next: [on-tap-linear-regression-gd]
 related: [khi-nao-dung-ml, vai-tro-ds-mle-de]
 sources: ["ghi chép trên lớp"]
 created: 2026-11-28
@@ -20,7 +20,7 @@ created: 2026-11-28
 
 **Ngày tạo:** 2026-11-28
 **Trạng thái:** 🟡 Đang học
-**📖 Lộ trình:** Nhánh F · #1
+**📖 Lộ trình:** Nhánh F · #1 → kế tiếp [[on-tap-linear-regression-gd]]
 **Chủ đề cha:** [[SECOND_BRAIN_MLOPS]]
 **Tags:** #mlops #on-tap #deep-learning #feature
 

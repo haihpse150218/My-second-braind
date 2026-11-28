@@ -9,7 +9,7 @@
 
 ## 1. Toàn cảnh
 
-**447 note · 9 vault · 9 project · 2561 cạnh đồ thị · 215 cạnh liên môn**
+**448 note · 9 vault · 9 project · 2561 cạnh đồ thị · 215 cạnh liên môn**
 
 | Vault | Môn | Note | ✅ | 🟡 | ⬜ | Nhánh có note | Hub cập nhật | Note viết trong khoảng |
 |---|---|---:|---:|---:|---:|---|---|---|
@@ -21,8 +21,8 @@
 | `iot` | IoT Application Dev (IAD591) | 57 | 3 | 54 | 0 | 8/8 | 2026-11-15 | 10-24 → 11-15 |
 | `triet` | Triết học Mác–Lênin | 21 | 0 | 21 | 0 | **5/10** | 2026-09-20 | 09-12 → 09-20 |
 | `tamly` | Tâm lý học | 2 | 0 | 2 | 0 | **2/13** | 2026-09-12 | 09-12 |
-| `mlops` | MLOps (DDM501) | 20 | 0 | 20 | 0 | 6/6 | 2026-11-28 | 11-28 |
-| **Tổng** | | **447** | **177** | **252** | **18** | | | |
+| `mlops` | MLOps (DDM501) | 21 | 0 | 21 | 0 | 6/6 | 2026-11-28 | 11-28 |
+| **Tổng** | | **448** | **177** | **253** | **18** | | | |
 
 **Đọc bảng thế nào:**
 - Chỉ **40%** note ở trạng thái ✅, và gần như toàn bộ số đó thuộc `dl` + `nckh` (hai vault được viết một mạch rồi đánh dấu xong).
