@@ -20,7 +20,7 @@
 | `iot` | IoT Application Development | **57** | ✅3 · 🟡54 | 8 | [[../vaults/iot/SECOND_BRAIN_IOT\|→ vào]] |
 | `triet` | Triết học Mác–Lênin | **21** | 🟡21 | 10 (5 có note) | [[../vaults/triet/SECOND_BRAIN_TRIET\|→ vào]] |
 | `tamly` | Tâm lý học | **2** | 🟡2 | 13 (2 có note) | [[../vaults/tamly/SECOND_BRAIN_TAMLY\|→ vào]] |
-| `mlops` | MLOps — ML in Production (DDM501) | **20** | 🟡20 | 6 | [[../vaults/mlops/SECOND_BRAIN_MLOPS\|→ vào]] |
+| `mlops` | MLOps — ML in Production (DDM501) | **21** | 🟡21 | 6 | [[../vaults/mlops/SECOND_BRAIN_MLOPS\|→ vào]] |
 
 > `dl` và `nckh` toàn ✅ vì được viết một mạch rồi đánh dấu xong.
 > `ml` có 0 note ✅, 68 🟡 và 18 ⬜. Đây là chỗ đáng ôn lại nhất, vì nó là nền của `dl`, `mlops`, `dsp`.
