@@ -59,7 +59,7 @@ input → [ Auto feature extraction ] → [ Task adaptation ] → output
 ```
 
 - **Auto feature extraction**: phần trước đây chuyên gia làm, giờ **CNN tự học** từ dữ liệu ([[dl/vi-sao-can-cnn]]).
-- **Task adaptation** 🔎 (lớp chưa ghi xong, phần này là bổ sung): phần **đầu ra gắn với bài cụ thể**. Cùng một backbone có thể gắn head phân loại, head detection hoặc head captioning. Đây chính là nền của **transfer learning**: giữ backbone đã train, chỉ train lại head cho bài mới ([[dl/transfer-learning]]).
+- **Task adaptation** = **giải quyết bài toán** (theo cách giảng viên định nghĩa): phần **đầu ra gắn với bài cụ thể**. Cùng một backbone có thể gắn head phân loại, head detection hoặc head captioning. Đây chính là nền của **transfer learning**: giữ backbone đã train, chỉ train lại head cho bài mới ([[dl/transfer-learning]]). Bảng chi tiết ở mục *Task adaptation theo loại bài* bên dưới.
 
 ### 🧭 Chọn bộ trích đặc trưng theo **cấu trúc của dữ liệu**
 
@@ -101,6 +101,48 @@ Giả định ít thì **cần nhiều dữ liệu hơn**, đó là lý do ViT c
 
 ⚠️ MNIST thì MLP vẫn đạt khoảng 98%, vì ảnh nhỏ, đã căn giữa và không có nền. CNN thắng rõ khi ảnh lớn, vật lệch chỗ, nền phức tạp. Ngày nay **ViT** (chia ảnh thành patch rồi dùng attention) thắng CNN khi có **rất nhiều** dữ liệu. Khi dữ liệu ít, CNN vẫn tốt hơn nhờ giả định cài sẵn "pixel gần nhau thì liên quan". Chi tiết ở [[dl/vi-sao-can-cnn]]. Về các kiến trúc CNN kinh điển dùng làm bộ trích đặc trưng: [[dl/vgg]] → [[dl/googlenet]] (khối Inception) → [[dl/resnet]].
 
+### 🧱 Giới hạn của CNN → GoogLeNet
+
+- **Mỗi kernel chỉ dò một loại đặc trưng**, trong một vùng cục bộ, và trượt khắp ảnh. Muốn bắt nhiều loại đặc trưng thì phải dùng **nhiều kernel**, tức nhiều kênh, nên tham số tăng. Muốn nhìn được vùng lớn thì phải **xếp sâu nhiều tầng** để receptive field to dần.
+- **Kernel size bao nhiêu là tốt? Không ai biết trước**, phải thử sai, vì nó là hyperparameter.
+- **GoogLeNet (khối Inception)** trả lời bằng cách chạy **song song 1×1, 3×3, 5×5 và max-pool**, rồi ghép kết quả theo kênh. Conv 1×1 nén kênh trước nên khối vẫn nhẹ ([[dl/googlenet]]).
+  - 🚩 Ghi chép trên lớp viết "*cái nào oke thì giữ, cái nào ngu thì bỏ*". Thực tế mạng **không bỏ nhánh nào**: cả 4 nhánh luôn chạy, và trọng số học được quyết định **nhánh nào đóng góp nhiều hay ít** ở từng vị trí. Đây là **chọn mềm qua trọng số**, không phải cắt tỉa (pruning).
+
+### 🔤 Chuỗi: RNN → LSTM → GRU → Transformer → ViT
+
+| Bước | Giải quyết | Còn vướng |
+|---|---|---|
+| **RNN** | Đọc lần lượt, có "trí nhớ" | Chuỗi dài thì gradient **biến mất hoặc bùng nổ** (vanishing/exploding) ([[dl/vanishing-gradient-rnn]] · [[dl/exploding-gradient-clipnorm]]) |
+| **LSTM** | Thêm cell state và 3 cổng, nhớ được lâu hơn ([[dl/lstm-cong-quen]]) | Vẫn phải tính **tuần tự**, không song song được |
+| **GRU** | Gọn hơn LSTM, 2 cổng ([[dl/gru]]) | Vẫn tuần tự |
+| **Transformer** | Attention nhìn **toàn cục** một lần, tính **song song** được | Chi phí attention tăng theo **bình phương** độ dài chuỗi; phụ thuộc tokenizer |
+| **ViT** (Google, 2020) | Cắt ảnh thành patch 16×16 rồi coi mỗi patch như một token | Cần **rất nhiều dữ liệu** mới thắng CNN |
+
+- 🚩 Trong ghi chép: "exploring" là **exploding** (gradient bùng nổ), "LNM" là **LSTM**.
+- **Tokenize theo từ hay theo gì?** 🚩 Ghi chép nói "chưa ai giải thích được", nhưng câu hỏi này **đã có lời giải chuẩn**: hầu hết model hiện nay tách theo **subword** (BPE, WordPiece, SentencePiece). Đây là điểm cân bằng giữa:
+  - tách theo **từ**: từ điển khổng lồ, gặp từ lạ thì bó tay (OOV);
+  - tách theo **ký tự**: chuỗi quá dài, mỗi token mang ít nghĩa.
+
+  Ví dụ "unhappiness" được tách thành `un` · `happi` · `ness`. Nhược điểm thật của tokenizer là: nó **cố định và không được học cùng model**; tiếng Việt tốn nhiều token hơn tiếng Anh; và model khó đếm chữ cái trong một từ. Xem [[dl/pipeline-text-to-tensor]].
+
+### 🎯 Task adaptation theo loại bài
+
+| Bài | ML cổ điển | Deep learning (head gắn lên backbone) |
+|---|---|---|
+| **Classification** | RF, SVM, kNN ([[ml/random-forest]] · [[ml/svm]]) | FC + **softmax** |
+| **Object detection** | HOG + SVM, cửa sổ trượt | Head **phân loại + hồi quy bounding box**: Faster R-CNN, YOLO, DETR ([[dl/faster-rcnn]] · [[dl/yolo-ssd]] · [[dl/detr]]) |
+| **Reconstruction** (khử nhiễu, siêu phân giải, sinh ảnh) | PCA, nội suy | **Decoder**: autoencoder, U-Net ([[ml/autoencoder]]) |
+| **Forecasting** | ARIMA, hồi quy | Head **hồi quy** trên RNN/LSTM/Transformer |
+
+- 🚩 Ghi chép xếp "**HOG**" vào task adaptation của object detection. HOG là **bộ trích đặc trưng thủ công**, tức thuộc phía feature extraction của ML cổ điển, không phải phần giải bài. Pipeline cổ điển là: HOG (trích đặc trưng) → SVM (giải bài).
+- Tương tự, **MLP** có thể đóng vai cả hai: làm feature extractor cho dữ liệu bảng, hoặc làm **head** (các lớp FC cuối) cho mọi loại bài.
+
+### 📉 Xếp càng nhiều tầng thì càng tốt? Không
+
+- Càng nhiều tầng thì **tính toán càng lâu**, và tới một mức thì độ chính xác **không tăng nữa, thậm chí giảm**.
+- ⚠️ Chỗ dễ nhầm: theo paper ResNet (He et al., 2015), lỗi trên **cả tập train** cũng tăng. Vì vậy đây **không phải overfitting** mà là **degradation**: mạng sâu **khó tối ưu**. Vanishing gradient là một phần nguyên nhân ([[dl/vanishing-gradient]]), nhưng paper cho thấy dù đã có BatchNorm (gradient không còn biến mất) thì vẫn bị. Vấn đề là các lớp khó học được "giữ nguyên" (hàm đồng nhất).
+- **Lời giải: ResNet**, dùng skip connection `H(x) = F(x) + x`. Nếu một tầng không giúp gì thì chỉ cần học `F(x) = 0`, tầng đó thành "đi thẳng", nên thêm tầng **không làm tệ hơn** ([[dl/resnet]] · [[dl/sau-noi-so-ao-tuong]]).
+
 ## 🧩 Trực giác / Ví dụ
 
 - Chuyên gia ở đây giống **người dịch**: ML cổ điển cần người dịch ảnh thành con số (feature) trước khi model đọc được. DL tự học cách dịch, nên đổi sang ngôn ngữ (domain) mới thì không phải thuê người dịch mới. Nó chỉ cần **dữ liệu mới**.
@@ -123,7 +165,8 @@ Giả định ít thì **cần nhiều dữ liệu hơn**, đó là lý do ViT c
 - **Liên môn:** [[ml/ai-ml-dl]] (rule vs học từ dữ liệu, bài gốc) · [[dl/hoc-sau-la-gi]] (ML cổ điển vs DL) · [[ml/feature-engineering]] (bước mà DL thay thế) · [[dl/vi-sao-can-cnn]] · [[dl/transfer-learning]]
 
 ## ❓ Câu hỏi mở
-- Giảng viên định nghĩa "Task Adaptation" thế nào? Cần bổ sung khi có slide. Có thể là fine-tuning/transfer, hoặc chỉ là head phân loại.
+- ~~Giảng viên định nghĩa "Task Adaptation" thế nào?~~ Đã có: "giải quyết bài toán", tức phần head theo loại bài (2026-11-28).
+- Ghi chép dừng ở "vanishing gradient → ...". Bài sau nhiều khả năng là **ResNet / skip connection**, cần đối chiếu khi có slide.
 
 ## 📚 Nguồn
 - Ghi chép ôn tập trên lớp ngày 2026-11-28 (`D:\MSA-FPT\MLOps\note.md`)
