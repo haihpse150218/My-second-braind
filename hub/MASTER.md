@@ -2,7 +2,8 @@
 
 > Trang chủ của toàn bộ kho kiến thức. Từ đây đi tới mọi môn, mọi project, mọi ghi chú.
 
-**Cập nhật:** 2026-11-28 · **Tổng:** 445 note · 9 vault · 9 project · 185 cạnh liên môn
+**Cập nhật:** 2026-11-28 · **Tổng:** 447 note · 9 vault · 9 project · 215 cạnh liên môn
+**Sức khoẻ kho:** [[tong-hop-kho|🩺 Tổng hợp & sức khoẻ toàn kho]] (quét 2026-11-28)
 **Chạy web:** `cd app && npm start` → http://localhost:5173
 
 ---
@@ -12,16 +13,19 @@
 | Vault | Môn | Note | Tiến độ | Nhánh | Hub |
 |---|---|---:|---|---:|---|
 | `ml` | Machine Learning | **86** | ⬜18 · 🟡68 | 6 | [[../vaults/ml/SECOND_BRAIN_ML\|→ vào]] |
-| `dl` | Deep Learning | **123** | ✅123 | 9 | [[../vaults/dl/SECOND_BRAIN_DL\|→ vào]] |
+| `dl` | Deep Learning | **124** | ✅123 · 🟡1 | 9 | [[../vaults/dl/SECOND_BRAIN_DL\|→ vào]] |
 | `nckh` | Nghiên cứu khoa học | **51** | ✅51 | 10 | [[../vaults/nckh/SECOND_BRAIN_NCKH\|→ vào]] |
 | `dsp` | Digital Signal Processing | **21** | 🟡21 | 5 | [[../vaults/dsp/SECOND_BRAIN_DSP\|→ vào]] |
 | `ivp` | Image & Video Processing | **65** | 🟡65 | 10 | [[../vaults/ivp/SECOND_BRAIN_IVP\|→ vào]] |
-| `iot` | IoT Application Development | **32** | 🟡32 | 8 (5 có note) | [[../vaults/iot/SECOND_BRAIN_IOT\|→ vào]] |
+| `iot` | IoT Application Development | **57** | ✅3 · 🟡54 | 8 | [[../vaults/iot/SECOND_BRAIN_IOT\|→ vào]] |
+| `triet` | Triết học Mác–Lênin | **21** | 🟡21 | 10 (5 có note) | [[../vaults/triet/SECOND_BRAIN_TRIET\|→ vào]] |
+| `tamly` | Tâm lý học | **2** | 🟡2 | 13 (2 có note) | [[../vaults/tamly/SECOND_BRAIN_TAMLY\|→ vào]] |
 | `mlops` | MLOps — ML in Production (DDM501) | **20** | 🟡20 | 6 | [[../vaults/mlops/SECOND_BRAIN_MLOPS\|→ vào]] |
 
 > `dl` và `nckh` toàn ✅ vì được viết một mạch rồi đánh dấu xong.
-> `ml` còn 47 note 🟡 — đây là chỗ đáng ôn lại nhất.
-> `iot` là môn **đang học** (kỳ 2026-10): mới có Part 1 (Arduino + Bluetooth), nhánh E–H chờ slide giảng viên.
+> `ml` có 0 note ✅, 68 🟡 và 18 ⬜. Đây là chỗ đáng ôn lại nhất, vì nó là nền của `dl`, `mlops`, `dsp`.
+> `iot` là môn **đang học** (kỳ 2026-10): đã có Part 1, Part 2, Practice 6.5 và textbook ch. 1, 6. Nhánh G (MQTT) chờ slide Part 3.
+> `triet` và `tamly` mới có khung: 26 link gãy của toàn kho đều là note dự kiến viết ở hai vault này.
 > `mlops` là môn **đang học** (từ 2026-11-28): mới có Lesson 01 (Intro to ML in Production). Mỗi bài mới sẽ thêm nhánh. Repo slide là private `haihpse150218/mlops`.
 
 ## 📦 Project

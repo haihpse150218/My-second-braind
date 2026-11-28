@@ -71,13 +71,15 @@ python serve.py     # hoặc double-click run.bat
 Second-brain/
 ├── vaults/       ZONE 1 — note nguyên tử. PHẲNG 1 cấp. App đọc, lên đồ thị.
 │   ├── ml/       Machine Learning        86 note
-│   ├── dl/       Deep Learning          123 note
+│   ├── dl/       Deep Learning          124 note
 │   ├── nckh/     Nghiên cứu khoa học     51 note (tóm tắt paper)
 │   ├── dsp/      Digital Signal Proc.    21 note
 │   ├── ivp/      Image & Video Proc.     65 note
-│   ├── iot/      IoT Application Dev.    32 note · đang học (kỳ 2026-10), 4 file trong _inbox/
+│   ├── iot/      IoT Application Dev.    57 note · đang học (kỳ 2026-10), 7 file trong _inbox/
+│   ├── triet/    Triết học Mác–Lênin     21 note · 5/10 nhánh có note
+│   ├── tamly/    Tâm lý học               2 note · 2/13 nhánh có note
 │   └── mlops/    MLOps (DDM501)          20 note · đang học (từ 2026-11-28), mới có Lesson 01
-├── hub/          ZONE 2 — MOC liên môn (MASTER · map-lien-mon · lo-trinh-tong)
+├── hub/          ZONE 2 — MOC liên môn (MASTER · map-lien-mon · lo-trinh-tong · tong-hop-kho)
 ├── projects/     ZONE 3 — thẻ tham chiếu project (KHÔNG chứa code)
 ├── templates/    5 mẫu note
 ├── app/          web app — Node thuần, không framework, vendor offline

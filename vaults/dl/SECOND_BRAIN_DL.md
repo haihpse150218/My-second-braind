@@ -3,7 +3,7 @@
 > Trang trung tâm (Map of Content) của toàn bộ kiến thức Deep Learning.
 > Từ đây liên kết tới mọi atomic note theo đúng thứ tự phụ thuộc.
 
-**Cập nhật lần cuối:** 2026-08-09
+**Cập nhật lần cuối:** 2026-11-28 (thêm [[googlenet]])
 **Trạng thái:** 🌱 Đang phát triển
 **Nguồn đã học:** ✅ `Session01-Introduction.pdf` · ✅ `Session02-CNN-CaseStudy.pdf` · ✅ `Session03-ObjDetection.pdf` · ✅ `Session05-RNN.pdf` · ✅ `Session06-NLPWordEmbedding.pdf` · ✅ `Session07-Attention&Transformer.pdf` · ✅ `Session08-PromptEngineering.pdf`
 **Quay lại:** [[../../hub/MASTER|🏠 MASTER]] · [[../../hub/map-lien-mon|🗺️ Bản đồ liên môn]]
