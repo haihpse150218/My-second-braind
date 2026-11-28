@@ -133,5 +133,18 @@
       "G": "Giao thức IoT — MQTT · CoAP · Pub/Sub (S25–S27)",
       "H": "Kiến trúc device → edge → cloud (textbook Andy King)"
     }
+  },
+  "mlops": {
+    "label": "MLOps — ML in Production (DDM501)",
+    "dir": "../vaults/mlops",
+    "type": "concept",
+    "color": "#14b8a6",
+    "branches": {
+      "A": "ML model vs ML-enabled system & nợ kỹ thuật (L1)",
+      "B": "Vòng đời ML production (L1)",
+      "C": "Case study — Netflix & Knight Capital (L1)",
+      "D": "Khi nào dùng ML & vai trò trong team (L1)",
+      "E": "Nguyên tắc kỹ thuật phần mềm cho ML (L1)"
+    }
   }
 }

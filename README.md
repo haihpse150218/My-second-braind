@@ -75,7 +75,8 @@ Second-brain/
 │   ├── nckh/     Nghiên cứu khoa học     51 note (tóm tắt paper)
 │   ├── dsp/      Digital Signal Proc.    21 note
 │   ├── ivp/      Image & Video Proc.     65 note
-│   └── iot/      IoT Application Dev.    32 note · đang học (kỳ 2026-10), 4 file trong _inbox/
+│   ├── iot/      IoT Application Dev.    32 note · đang học (kỳ 2026-10), 4 file trong _inbox/
+│   └── mlops/    MLOps (DDM501)          19 note · đang học (từ 2026-11-28), mới có Lesson 01
 ├── hub/          ZONE 2 — MOC liên môn (MASTER · map-lien-mon · lo-trinh-tong)
 ├── projects/     ZONE 3 — thẻ tham chiếu project (KHÔNG chứa code)
 ├── templates/    5 mẫu note

@@ -91,6 +91,18 @@ Danh sách này là **kế hoạch nối**, làm ngay khi chưng cất xong DSP/
 | nckh | Nhóm E (bộ nhớ & quản lý context) — vd [[../vaults/nckh/e1-2025-chhikara-mem0]] |
 | project | [[../projects/viic-image-captioning]] — Bahdanau attention là mô hình tốt nhất |
 
+### 🌉 Từ model ra system — MLOps bọc quanh ML và DL *(nối 2026-11-28)*
+
+| Môn | Note | Góc nhìn |
+|---|---|---|
+| ml | [[../vaults/ml/xac-dinh-van-de]] · [[../vaults/ml/danh-gia-mo-hinh]] | Định nghĩa bài và metric **của model** (offline) |
+| dl | [[../vaults/dl/quy-trinh-9-buoc]] · [[../vaults/dl/chong-ro-ri-du-lieu]] | Quy trình **train** một model cho đúng, không rò rỉ |
+| mlops | [[../vaults/mlops/dinh-nghia-bai-toan-ml]] · [[../vaults/mlops/vong-doi-ml-production]] · [[../vaults/mlops/checklist-deploy-an-toan]] | Thêm metric **kinh doanh**, baseline, ràng buộc latency/chi phí, rồi deploy, giám sát và train lại theo **vòng tròn** |
+| ml | [[../vaults/ml/he-goi-y-recommender]] · [[../vaults/ml/svd]] | Lõi thuật toán của Netflix |
+| mlops | [[../vaults/mlops/netflix-prize]] · [[../vaults/mlops/kien-truc-netflix]] | Cùng thuật toán đó, nhìn từ góc **hệ thống**: ensemble 800 model thắng giải nhưng không deploy được |
+
+> 💡 ML và DL trả lời câu "model có **đúng** không". MLOps trả lời câu "model có **sống** được không": chạy được 24/7, đo được, rollback được, chưa bị mục ([[../vaults/mlops/data-drift-model-decay]]). Rò rỉ dữ liệu ở DL lên production thì đổi tên thành *training–serving skew*.
+
 ---
 
 ## 3. Cách thêm cầu nối mới

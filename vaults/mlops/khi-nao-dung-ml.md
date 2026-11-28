@@ -1,0 +1,67 @@
+---
+slug: khi-nao-dung-ml
+title: Khi nào nên (và không nên) dùng ML
+vault: mlops
+type: concept
+branch: D
+order: 1
+status: learning
+tags: [mlops, quyet-dinh, checklist]
+prev: [knight-capital]
+next: [ml-decision-framework]
+related: [dinh-nghia-bai-toan-ml]
+sources: ["FSB_Lesson_01_Introduction_ML_Production.pptx"]
+created: 2026-11-28
+---
+
+# Khi nào nên (và không nên) dùng ML
+
+> Tóm tắt 1 câu: dùng ML khi pattern **quá phức tạp để viết rule**, **thay đổi theo thời gian**, có **đủ dữ liệu**, và **sai được thì sửa được**. Đừng dùng khi rule đơn giản đã giải được, khi cần giải thích tuyệt đối, khi sai là thảm hoạ, hoặc khi **không có người bảo trì**.
+
+**Ngày tạo:** 2026-11-28
+**Trạng thái:** 🟡 Đang học
+**📖 Lộ trình:** Nhánh D · #1 ← cần [[knight-capital]] · → kế tiếp [[ml-decision-framework]]
+**Chủ đề cha:** [[SECOND_BRAIN_MLOPS]]
+**Tags:** #mlops #quyet-dinh #checklist
+
+---
+
+## 💡 Ý chính
+
+| ✓ Nên dùng ML (slide 26) | ✗ Không nên (slide 27) |
+|---|---|
+| Pattern quá phức tạp để lập trình tường minh | **Rule đơn giản** đã giải tốt |
+| Dự đoán từ dữ liệu lịch sử | Dữ liệu **thiếu hoặc kém** |
+| Môi trường **thay đổi**, cần thích nghi | Cần **giải thích tuyệt đối** (quy định pháp lý) |
+| Quy mô quá lớn cho xử lý thủ công | Sai thì **hậu quả thảm khốc** |
+| Có đủ dữ liệu **có nhãn** | Bài đã có **lời giải biết trước** |
+| **Sai được, sửa được** | Chi phí hệ ML **> giá trị kinh doanh** |
+| Định nghĩa được metric thành công | **Không có người bảo trì** |
+| *VD: recommendation, fraud, nhận diện ảnh, NLP, dự báo nhu cầu* | *VD: tính thuế, sắp xếp, validate đơn giản, workflow tất định* |
+
+## 🧩 Trực giác / Ví dụ
+
+- **Tính thuế TNCN:** luật đã ghi rõ công thức, nên viết `if` là xong. Dùng ML ở đây là tự tạo ra sai số.
+- **Lọc spam:** kẻ spam đổi chiêu mỗi tuần, rule không theo kịp, có hàng tỉ email có nhãn (người dùng bấm "spam"), lọt một cái thì không chết ai. Mọi tiêu chí ✓ đều thoả.
+- **"Không có người bảo trì"** là tiêu chí hay bị quên nhất. Theo [[vong-doi-ml-production]], 70–80% công sức nằm **sau** deploy. Không có người thì model mục dần ([[data-drift-model-decay]]).
+
+## ⚙️ Khi nào dùng / Ứng dụng
+
+- Trước mọi proposal: đi qua cột ✗ trước. Một ô ✗ đúng đã đủ để dừng, hoặc ít nhất phải bắt đầu bằng baseline rule.
+- Gộp các tiêu chí thành cây quyết định 4 câu: [[ml-decision-framework]].
+
+## ⚠️ Lỗi thường gặp / Điều dễ nhầm
+
+- "Cần giải thích được" **không** có nghĩa là cấm ML. Nó có nghĩa là chọn model giải thích được (logistic regression, cây quyết định nông), hoặc dùng ML để hỗ trợ con người quyết định chứ không để ML quyết định thay.
+- "Sai là thảm hoạ" (y tế, phanh xe tự lái) vẫn có ML trong đó, nhưng phải có **con người trong vòng lặp** và **lớp rule an toàn** bọc bên ngoài.
+
+---
+
+## 🔗 Liên kết
+- **Tiền đề:** [[dinh-nghia-bai-toan-ml]] (câu hỏi "ML Necessity")
+- **Dẫn tới:** [[ml-decision-framework]]
+- **Liên môn:** [[ml/xac-dinh-van-de]] · [[ml/ai-ml-dl]] · [[ml/logistic-regression]] · [[ml/decision-tree]] (model giải thích được)
+
+## 📚 Nguồn
+- L1 slide 25–27
+- Bài đọc thêm: *Google's Rules of ML*, Rule #1: "Don't be afraid to launch a product without machine learning"

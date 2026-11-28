@@ -2,7 +2,7 @@
 
 > Trang chủ của toàn bộ kho kiến thức. Từ đây đi tới mọi môn, mọi project, mọi ghi chú.
 
-**Cập nhật:** 2026-10-24 · **Tổng:** 378 note · 6 vault · 9 project · 131 cạnh liên môn
+**Cập nhật:** 2026-11-28 · **Tổng:** 445 note · 9 vault · 9 project · 185 cạnh liên môn
 **Chạy web:** `cd app && npm start` → http://localhost:5173
 
 ---
@@ -17,10 +17,12 @@
 | `dsp` | Digital Signal Processing | **21** | 🟡21 | 5 | [[../vaults/dsp/SECOND_BRAIN_DSP\|→ vào]] |
 | `ivp` | Image & Video Processing | **65** | 🟡65 | 10 | [[../vaults/ivp/SECOND_BRAIN_IVP\|→ vào]] |
 | `iot` | IoT Application Development | **32** | 🟡32 | 8 (5 có note) | [[../vaults/iot/SECOND_BRAIN_IOT\|→ vào]] |
+| `mlops` | MLOps — ML in Production (DDM501) | **19** | 🟡19 | 5 | [[../vaults/mlops/SECOND_BRAIN_MLOPS\|→ vào]] |
 
 > `dl` và `nckh` toàn ✅ vì được viết một mạch rồi đánh dấu xong.
 > `ml` còn 47 note 🟡 — đây là chỗ đáng ôn lại nhất.
 > `iot` là môn **đang học** (kỳ 2026-10): mới có Part 1 (Arduino + Bluetooth), nhánh E–H chờ slide giảng viên.
+> `mlops` là môn **đang học** (từ 2026-11-28): mới có Lesson 01 (Intro to ML in Production). Mỗi bài mới sẽ thêm nhánh. Repo slide là private `haihpse150218/mlops`.
 
 ## 📦 Project
 

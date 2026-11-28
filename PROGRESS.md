@@ -498,6 +498,18 @@ Thêm ví dụ U = 6 V vào [[../vaults/iot/dinh-luat-ohm]] (200 Ω → 220 Ω; 
 - **Lỗi slide đã ghi trong note:** đề Practice 4.2 mâu thuẫn · `//` trong Python · nháy cong và thiếu `\n` ở phần CSV · `pip3 install sqlite3` không tồn tại · `apt-get install pip3` sai tên gói · client chờ 201 còn Flask mặc định 200.
 - **Thiếu:** `Practice 6_5.py` không có trong PDF. Code tự viết đã chạy bằng giả lập, chưa chạy trên Pi thật.
 
+### 2026-11-28 — P19 ✅ Vault `mlops` — môn DDM501, Lesson 01
+
+Vault mới cho môn **AI in DevOps, DataOps, MLOps (DDM501)**. Nguồn là `FSB_Lesson_01_Introduction_ML_Production.pptx` (42 slide).
+
+- **Cách quét:** file .pptx nên đọc thẳng XML. 6 slide (2, 3, 4, 5, 6, 15) chỉ có **SmartArt**, chữ nằm trong `ppt/diagrams/data*.xml` chứ không nằm trong slide. Nếu chỉ đọc `slide*.xml` sẽ mất mục tiêu môn, cơ cấu điểm, sách và checklist pha 1. Text đầy đủ lưu ở `D:\MSA-FPT\MLOps\_txt\lesson-01.txt`.
+- **Slide không đưa vào repo public này.** Slide nằm trong repo môn **private** `haihpse150218/mlops`, và hub link tới đó bằng đường dẫn tuyệt đối.
+- **19 note, 5 nhánh:** A model vs system và nợ kỹ thuật (5) · B vòng đời (5) · C case Netflix và Knight Capital (4) · D khi nào dùng ML và vai trò (3) · E nguyên tắc SWE và checklist deploy (2).
+- **🚩 Đã ghi trong note:** "5–10% ML code" không có trong paper Sculley · "87% fail" là phát biểu hội thảo, không phải khảo sát · hai câu "70–80%" ở slide 8 và 14 nói về hai thứ khác nhau · Netflix **có** deploy SVD/RBM từ Progress Prize 2007 · Open Connect là CDN video, không phải nơi serve model · số "+200% engagement" lấy từ nguồn thứ cấp · decision framework thiếu tiêu chí chi phí và tiêu chí bảo trì.
+- **Liên môn:** thêm mục *Từ model ra system* vào [[hub/map-lien-mon]], nối sang ml (`xac-dinh-van-de`, `he-goi-y-recommender`, `svd`…) và dl (`quy-trinh-9-buoc`, `chong-ro-ri-du-lieu`…).
+- **Kiểm tra:** `check-links.js ../vaults/mlops` sạch (0 link chết) · `npm test` 69/69 · tổng số link gãy của kho giữ nguyên 26 (toàn bộ có từ trước, ở triet/tamly).
+- **Việc tiếp:** mỗi Lesson mới thì trích text vào `MLOps/_txt/`, thêm nhánh mới vào `vaults.json`, và thêm dòng vào bảng "Slide gốc" của hub.
+
 ---
 
 ## 📊 Kết quả cuối
