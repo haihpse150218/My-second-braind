@@ -78,7 +78,7 @@ Second-brain/
 │   ├── iot/      IoT Application Dev.    57 note · đang học (kỳ 2026-10), 7 file trong _inbox/
 │   ├── triet/    Triết học Mác–Lênin     21 note · 5/10 nhánh có note
 │   ├── tamly/    Tâm lý học               2 note · 2/13 nhánh có note
-│   └── mlops/    MLOps (DDM501)          21 note · đang học (từ 2026-11-28), mới có Lesson 01
+│   └── mlops/    MLOps (DDM501)          22 note · đang học (từ 2026-11-28), mới có Lesson 01
 ├── hub/          ZONE 2 — MOC liên môn (MASTER · map-lien-mon · lo-trinh-tong · tong-hop-kho)
 ├── projects/     ZONE 3 — thẻ tham chiếu project (KHÔNG chứa code)
 ├── templates/    5 mẫu note

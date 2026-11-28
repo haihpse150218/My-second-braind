@@ -8,7 +8,7 @@ order: 2
 status: learning
 tags: [mlops, on-tap, linear-regression, gradient-descent]
 prev: [tu-ml-den-dl]
-next: []
+next: [on-tap-mlp-backprop]
 related: [tu-ml-den-dl]
 sources: ["ghi chép trên lớp"]
 created: 2026-11-28
@@ -20,7 +20,7 @@ created: 2026-11-28
 
 **Ngày tạo:** 2026-11-28
 **Trạng thái:** 🟡 Đang học
-**📖 Lộ trình:** Nhánh F · #2 ← cần [[tu-ml-den-dl]]
+**📖 Lộ trình:** Nhánh F · #2 ← cần [[tu-ml-den-dl]] · → kế tiếp [[on-tap-mlp-backprop]]
 **Chủ đề cha:** [[SECOND_BRAIN_MLOPS]]
 **Tags:** #mlops #on-tap #linear-regression #gradient-descent
 
