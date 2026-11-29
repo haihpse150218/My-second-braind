@@ -3,8 +3,8 @@
 > Trang trung tâm (Map of Content) của môn **AI in DevOps, DataOps, MLOps (DDM501)**.
 > Từ đây liên kết tới mọi ghi chú, chủ đề và tài nguyên.
 
-**Cập nhật lần cuối:** 2026-11-28
-**Trạng thái:** 🌱 Đang học: Lesson 01 và ghi chép ôn tập trên lớp, gồm **22 atomic note**, nhánh A–F
+**Cập nhật lần cuối:** 2026-11-29
+**Trạng thái:** 🌱 Đang học: Lesson 01 và ghi chép ôn tập trên lớp, gồm **24 atomic note**, nhánh A–F
 **Nguồn đã học:** ✅ `FSB_Lesson_01_Introduction_ML_Production.pptx` (42 slide)
 **Cấu trúc môn:** 10 buổi (30 giờ), gồm 5 bài lý thuyết, 4 lab và 1 project · 65% lý thuyết, 35% thực hành
 **Đánh giá:** chuyên cần 10% · 2 bài cá nhân 20% · 4 lab nhóm 30% · **project nhóm 40%** (phát triển + thuyết trình)
@@ -50,6 +50,8 @@
 1. [[tu-ml-den-dl]] — rule → ML (chuyên gia chọn feature) → DL (auto feature extraction + task adaptation); 2 hạn chế của ML: thiếu chuyên gia, tốn chi phí
 2. [[on-tap-linear-regression-gd]] — $\hat y = wx + b$, MSE, đạo hàm chỉ hướng, $w \leftarrow w - \eta\,\partial L/\partial w$ (luôn trừ); ví dụ tính tay; cầu nối sang backprop
 3. [[on-tap-mlp-backprop]] — forward $Z_k = W_k A_{k-1}$ (phải có hàm kích hoạt), backprop = chuỗi tích chain rule; tích < 1 qua nhiều tầng thì vanishing, > 1 thì exploding; cách chữa
+4. [[on-tap-hyperparameter]] — parameter (model tự học) vs hyperparameter (mình đặt trước); learning rate, epoch, batch size…; Grid / Random / Bayesian search; chọn trên **validation**, không dùng test
+5. [[on-tap-transfer-learning]] — source task, target task, fine-tuning; 2 kiểu: train lại toàn bộ vs freeze + mở vài layer cuối (feature extraction); bảng chọn theo lượng data × độ giống source
 
 ---
 

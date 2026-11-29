@@ -8,7 +8,7 @@ order: 3
 status: learning
 tags: [mlops, on-tap, mlp, backpropagation, vanishing-gradient]
 prev: [on-tap-linear-regression-gd]
-next: []
+next: [on-tap-hyperparameter]
 related: [tu-ml-den-dl]
 sources: ["ghi chép trên lớp"]
 created: 2026-11-28
@@ -20,7 +20,7 @@ created: 2026-11-28
 
 **Ngày tạo:** 2026-11-28
 **Trạng thái:** 🟡 Đang học
-**📖 Lộ trình:** Nhánh F · #3 ← cần [[on-tap-linear-regression-gd]]
+**📖 Lộ trình:** Nhánh F · #3 ← cần [[on-tap-linear-regression-gd]] · → kế tiếp [[on-tap-hyperparameter]]
 **Chủ đề cha:** [[SECOND_BRAIN_MLOPS]]
 **Tags:** #mlops #on-tap #mlp #backpropagation #vanishing-gradient
 

@@ -2,7 +2,7 @@
 
 > Trang chủ của toàn bộ kho kiến thức. Từ đây đi tới mọi môn, mọi project, mọi ghi chú.
 
-**Cập nhật:** 2026-11-28 · **Tổng:** 449 note · 9 vault · 9 project · 215 cạnh liên môn
+**Cập nhật:** 2026-11-28 · **Tổng:** 451 note · 9 vault · 9 project · 215 cạnh liên môn
 **Sức khoẻ kho:** [[tong-hop-kho|🩺 Tổng hợp & sức khoẻ toàn kho]] (quét 2026-11-28)
 **Chạy web:** `cd app && npm start` → http://localhost:5173
 
