@@ -9,7 +9,7 @@ status: learning
 tags: [mlops, team, vai-tro]
 prev: [ml-decision-framework]
 next: [nguyen-tac-swe-cho-ml]
-related: [ml-model-vs-ml-system]
+related: [ml-model-vs-ml-system, mlops-mot-nguoi]
 sources: ["FSB_Lesson_01_Introduction_ML_Production.pptx"]
 created: 2026-11-28
 ---
@@ -59,6 +59,7 @@ Map vào [[cac-thanh-phan-he-thong-ml]]: **DE** lo Data Pipeline và Feature Sto
 ## 🔗 Liên kết
 - **Tiền đề:** [[ml-decision-framework]] · [[ml-model-vs-ml-system]]
 - **Dẫn tới:** [[nguyen-tac-swe-cho-ml]]
+- **Thực chiến:** [[mlops-mot-nguoi]] (khi một người phải ôm cả 3 vai)
 - **Liên môn:** [[ml/dinh-huong-hoc]] (định hướng học data/MLOps)
 
 ## 📚 Nguồn

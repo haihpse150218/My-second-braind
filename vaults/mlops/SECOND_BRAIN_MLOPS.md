@@ -4,7 +4,7 @@
 > Từ đây liên kết tới mọi ghi chú, chủ đề và tài nguyên.
 
 **Cập nhật lần cuối:** 2026-11-29
-**Trạng thái:** 🌱 Đang học: Lesson 01 và ghi chép ôn tập trên lớp, gồm **24 atomic note**, nhánh A–F
+**Trạng thái:** 🌱 Đang học: Lesson 01 và ghi chép ôn tập trên lớp, gồm **25 atomic note**, nhánh A–F
 **Nguồn đã học:** ✅ `FSB_Lesson_01_Introduction_ML_Production.pptx` (42 slide)
 **Cấu trúc môn:** 10 buổi (30 giờ), gồm 5 bài lý thuyết, 4 lab và 1 project · 65% lý thuyết, 35% thực hành
 **Đánh giá:** chuyên cần 10% · 2 bài cá nhân 20% · 4 lab nhóm 30% · **project nhóm 40%** (phát triển + thuyết trình)
@@ -41,6 +41,7 @@
 1. [[khi-nao-dung-ml]] — 7 ✓ và 7 ✗; "không có người bảo trì" là tiêu chí hay bị quên
 2. [[ml-decision-framework]] — 4 câu có/không; 🚩 thiếu câu chi phí và câu bảo trì
 3. [[vai-tro-ds-mle-de]] — DS · MLE · DE; môn này luyện vai **MLE**
+4. [[mlops-mot-nguoi]] — một người ôm cả 3 vai: thu nhỏ bài toán, mua thay vì xây, batch trước real-time; kiến trúc tối giản + bảng công cụ AWS; dàn ý bài đăng
 
 **Nhánh E · Nguyên tắc kỹ thuật phần mềm cho ML (L1)**
 1. [[nguyen-tac-swe-cho-ml]] — 6 nguyên tắc SWE, mỗi cái thêm một chiều ML
