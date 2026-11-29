@@ -4,7 +4,7 @@
 > Từ đây liên kết tới mọi ghi chú, chủ đề và tài nguyên.
 
 **Cập nhật lần cuối:** 2026-11-29
-**Trạng thái:** 🌱 Đang học: Lesson 01 và ghi chép ôn tập trên lớp, gồm **26 atomic note**, nhánh A–G
+**Trạng thái:** 🌱 Đang học: Lesson 01 và ghi chép ôn tập trên lớp, gồm **27 atomic note**, nhánh A–G
 **Nguồn đã học:** ✅ `FSB_Lesson_01_Introduction_ML_Production.pptx` (42 slide)
 **Cấu trúc môn:** 10 buổi (30 giờ), gồm 5 bài lý thuyết, 4 lab và 1 project · 65% lý thuyết, 35% thực hành
 **Đánh giá:** chuyên cần 10% · 2 bài cá nhân 20% · 4 lab nhóm 30% · **project nhóm 40%** (phát triển + thuyết trình)
@@ -56,6 +56,7 @@
 
 **Nhánh G · Final Project (40%)**
 1. [[final-project-ddm501]] — nhóm 3–4, 4 tuần, demo buổi 10; 6 phần chấm (Implementation 40%); 10 đề gợi ý; chiến lược: chọn #3 Churn / #4 Credit, stack FastAPI + MLflow + Prometheus/Grafana + Docker Compose + GitHub Actions
+2. [[final-project-credit-risk]] — ✅ **đã chốt đề #4 Credit Risk**: Home Credit (bảng chính), metric 3 cấp, ngưỡng theo chi phí, fairness + SHAP, kiến trúc Compose, chia vai 4 người, kịch bản demo
 
 ---
 
@@ -87,7 +88,7 @@
 | # | Slide | Trang | Đã học | Note chính / nhánh |
 |---|---|---:|---|---|
 | L1 | [FSB_Lesson_01_Introduction_ML_Production.pptx](<D:\MSA-FPT\MLOps\slide\FSB_Lesson_01_Introduction_ML_Production.pptx>) | 42 | ✅ | A–E (19 note) |
-| Đề | [DDM501_Final_Project -full.docx](<D:\MSA-FPT\MLOps\final-project\DDM501_Final_Project -full.docx>) | — | ✅ | G (1 note) |
+| Đề | [DDM501_Final_Project -full.docx](<D:\MSA-FPT\MLOps\final-project\DDM501_Final_Project -full.docx>) | — | ✅ | G (2 note) |
 
 ## 🔗 Tài nguyên khác
 

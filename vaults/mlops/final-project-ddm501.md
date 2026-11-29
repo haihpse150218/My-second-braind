@@ -8,7 +8,7 @@ order: 1
 status: learning
 tags: [mlops, final-project, rubric, kien-truc, ci-cd, monitoring, responsible-ai]
 prev: []
-next: []
+next: [final-project-credit-risk]
 related: [vai-tro-ds-mle-de, mlops-mot-nguoi, cac-thanh-phan-he-thong-ml, vong-doi-ml-production, netflix-prize]
 sources: ["DDM501_Final_Project -full.docx"]
 created: 2026-11-29
@@ -20,7 +20,7 @@ created: 2026-11-29
 
 **Ngày tạo:** 2026-11-29
 **Trạng thái:** 🟡 Đang học
-**📖 Lộ trình:** Nhánh G · #1
+**📖 Lộ trình:** Nhánh G · #1 · → kế tiếp [[final-project-credit-risk]] (✅ đã chốt đề #4)
 **Chủ đề cha:** [[SECOND_BRAIN_MLOPS]]
 **Tags:** #mlops #final-project #rubric
 
