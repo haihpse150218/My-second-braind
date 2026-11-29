@@ -8,7 +8,7 @@ order: 5
 status: learning
 tags: [mlops, on-tap, transfer-learning, fine-tuning, freeze, feature-extraction]
 prev: [on-tap-hyperparameter]
-next: []
+next: [on-tap-imbalance-anomaly]
 related: [tu-ml-den-dl, on-tap-mlp-backprop]
 sources: ["ghi chép trên lớp"]
 created: 2026-11-29
@@ -20,7 +20,7 @@ created: 2026-11-29
 
 **Ngày tạo:** 2026-11-29
 **Trạng thái:** 🟡 Đang học
-**📖 Lộ trình:** Nhánh F · #5 ← cần [[on-tap-hyperparameter]]
+**📖 Lộ trình:** Nhánh F · #5 ← cần [[on-tap-hyperparameter]] · → kế tiếp [[on-tap-imbalance-anomaly]]
 **Chủ đề cha:** [[SECOND_BRAIN_MLOPS]]
 **Tags:** #mlops #on-tap #transfer-learning #fine-tuning
 

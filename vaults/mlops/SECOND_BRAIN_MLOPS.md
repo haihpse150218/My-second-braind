@@ -4,7 +4,7 @@
 > Từ đây liên kết tới mọi ghi chú, chủ đề và tài nguyên.
 
 **Cập nhật lần cuối:** 2026-11-29
-**Trạng thái:** 🌱 Đang học: Lesson 01 và ghi chép ôn tập trên lớp, gồm **27 atomic note**, nhánh A–G
+**Trạng thái:** 🌱 Đang học: Lesson 01 và ghi chép ôn tập trên lớp, gồm **28 atomic note**, nhánh A–G
 **Nguồn đã học:** ✅ `FSB_Lesson_01_Introduction_ML_Production.pptx` (42 slide)
 **Cấu trúc môn:** 10 buổi (30 giờ), gồm 5 bài lý thuyết, 4 lab và 1 project · 65% lý thuyết, 35% thực hành
 **Đánh giá:** chuyên cần 10% · 2 bài cá nhân 20% · 4 lab nhóm 30% · **project nhóm 40%** (phát triển + thuyết trình)
@@ -53,6 +53,7 @@
 3. [[on-tap-mlp-backprop]] — forward $Z_k = W_k A_{k-1}$ (phải có hàm kích hoạt), backprop = chuỗi tích chain rule; tích < 1 qua nhiều tầng thì vanishing, > 1 thì exploding; cách chữa
 4. [[on-tap-hyperparameter]] — parameter (model tự học) vs hyperparameter (mình đặt trước); learning rate, epoch, batch size…; Grid / Random / Bayesian search; chọn trên **validation**, không dùng test
 5. [[on-tap-transfer-learning]] — source task, target task, fine-tuning; 2 kiểu: train lại toàn bộ vs freeze + mở vài layer cuối (feature extraction); bảng chọn theo lượng data × độ giống source
+6. [[on-tap-imbalance-anomaly]] — lớp hiếm: Reconstruction (autoencoder) vs One-class (OC-SVM, Isolation Forest) chỉ học dữ liệu bình thường vs SMOTE đẻ thêm mẫu hiếm; bẫy SMOTE trước khi split; áp vào đề #4
 
 **Nhánh G · Final Project (40%)**
 1. [[final-project-ddm501]] — nhóm 3–4, 4 tuần, demo buổi 10; 6 phần chấm (Implementation 40%); 10 đề gợi ý; chiến lược: chọn #3 Churn / #4 Credit, stack FastAPI + MLflow + Prometheus/Grafana + Docker Compose + GitHub Actions

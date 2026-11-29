@@ -9,7 +9,7 @@ status: learning
 tags: [mlops, final-project, credit-risk, fairness, shap, imbalance, drift]
 prev: [final-project-ddm501]
 next: []
-related: [vai-tro-ds-mle-de, data-drift-model-decay, khi-nao-dung-ml, on-tap-hyperparameter]
+related: [vai-tro-ds-mle-de, data-drift-model-decay, khi-nao-dung-ml, on-tap-hyperparameter, on-tap-imbalance-anomaly]
 sources: ["DDM501_Final_Project -full.docx", "thảo luận chọn đề 2026-11-29"]
 created: 2026-11-29
 ---
@@ -70,7 +70,7 @@ Phân loại **nhị phân**: vỡ nợ / không vỡ nợ.
 
 | Thách thức | Cách xử lý | Phần |
 |---|---|---|
-| **Mất cân bằng** (~8%) | `scale_pos_weight` trong XGBoost ([[ml/xgboost]]), đánh giá bằng PR-AUC | C |
+| **Mất cân bằng** (~8%) | `scale_pos_weight` trong XGBoost ([[ml/xgboost]]), đánh giá bằng PR-AUC; SMOTE chỉ làm thí nghiệm so sánh ([[on-tap-imbalance-anomaly]]) | C |
 | **Ngưỡng theo chi phí** | Duyệt nhầm người vỡ nợ đắt hơn từ chối nhầm người tốt → chọn ngưỡng theo chi phí, không lấy 0,5. Ngưỡng là một hyperparameter chọn trên validation ([[on-tap-hyperparameter]]) | A, C |
 | **Fairness** | So tỉ lệ duyệt và tỉ lệ sai **giữa các nhóm** (Fairlearn). Bỏ cột giới tính **chưa đủ**: biến đại diện (*proxy*) như nghề nghiệp vẫn lộ giới tính | **E** |
 | **Giải thích** | SHAP cho từng hồ sơ: "bạn bị từ chối vì…". Nhiều nước bắt buộc phải giải thích được ([[khi-nao-dung-ml]]) | **E** |
