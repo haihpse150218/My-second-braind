@@ -4,7 +4,7 @@
 > Từ đây liên kết tới mọi ghi chú, chủ đề và tài nguyên.
 
 **Cập nhật lần cuối:** 2026-11-29
-**Trạng thái:** 🌱 Đang học: Lesson 01 và ghi chép ôn tập trên lớp, gồm **25 atomic note**, nhánh A–F
+**Trạng thái:** 🌱 Đang học: Lesson 01 và ghi chép ôn tập trên lớp, gồm **26 atomic note**, nhánh A–G
 **Nguồn đã học:** ✅ `FSB_Lesson_01_Introduction_ML_Production.pptx` (42 slide)
 **Cấu trúc môn:** 10 buổi (30 giờ), gồm 5 bài lý thuyết, 4 lab và 1 project · 65% lý thuyết, 35% thực hành
 **Đánh giá:** chuyên cần 10% · 2 bài cá nhân 20% · 4 lab nhóm 30% · **project nhóm 40%** (phát triển + thuyết trình)
@@ -54,6 +54,9 @@
 4. [[on-tap-hyperparameter]] — parameter (model tự học) vs hyperparameter (mình đặt trước); learning rate, epoch, batch size…; Grid / Random / Bayesian search; chọn trên **validation**, không dùng test
 5. [[on-tap-transfer-learning]] — source task, target task, fine-tuning; 2 kiểu: train lại toàn bộ vs freeze + mở vài layer cuối (feature extraction); bảng chọn theo lượng data × độ giống source
 
+**Nhánh G · Final Project (40%)**
+1. [[final-project-ddm501]] — nhóm 3–4, 4 tuần, demo buổi 10; 6 phần chấm (Implementation 40%); 10 đề gợi ý; chiến lược: chọn #3 Churn / #4 Credit, stack FastAPI + MLflow + Prometheus/Grafana + Docker Compose + GitHub Actions
+
 ---
 
 ## ⚡ 7 takeaway của Lesson 01 (slide 39)
@@ -84,6 +87,7 @@
 | # | Slide | Trang | Đã học | Note chính / nhánh |
 |---|---|---:|---|---|
 | L1 | [FSB_Lesson_01_Introduction_ML_Production.pptx](<D:\MSA-FPT\MLOps\slide\FSB_Lesson_01_Introduction_ML_Production.pptx>) | 42 | ✅ | A–E (19 note) |
+| Đề | [DDM501_Final_Project -full.docx](<D:\MSA-FPT\MLOpsinal-project\DDM501_Final_Project -full.docx>) | — | ✅ | G (1 note) |
 
 ## 🔗 Tài nguyên khác
 
