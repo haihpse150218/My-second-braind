@@ -44,6 +44,31 @@ Map vào [[cac-thanh-phan-he-thong-ml]]: **DE** lo Data Pipeline và Feature Sto
 - Làm phim: DE là đội hậu cần (đạo cụ, địa điểm), DS là đạo diễn kiêm biên kịch, MLE là đội kỹ thuật phát sóng để phim chiếu được ở 190 nước, mọi lúc.
 - **Môn MLOps = huấn luyện vai trò MLE.** Các môn ML/DL trước đã dạy vai DS.
 
+## 🎓 Học xong MLOps thì làm được vai nào?
+
+Hỏi trên lớp (2026-11-29): học xong môn này thì làm được cả 3 vai hay có vai riêng? Trả lời: **vai riêng là ML Engineer / MLOps Engineer**, không phải cả 3.
+
+```
+   Data Engineer            Data Scientist            ML Engineer
+ ┌──────────────┐        ┌──────────────┐        ┌──────────────────┐
+ │ pipeline dữ  │        │ phân tích,   │        │ đưa model lên    │
+ │ liệu, kho dữ │        │ chọn model,  │        │ production,      │
+ │ liệu, ETL    │        │ thử nghiệm   │        │ monitor, retrain │
+ └──────┬───────┘        └──────┬───────┘        └────────┬─────────┘
+        └──── MLOps chạm vào ───┴──── MLOps chạm vào ────┘ ← MLOps là phần lõi
+```
+
+| Vai | Môn MLOps dạy được bao nhiêu | Muốn làm được vai đó thì cần học thêm |
+|---|---|---|
+| **ML / MLOps Engineer** | **Phần lõi**: vòng đời model, pipeline train, đóng gói, deploy, monitoring, drift, retrain, CI/CD cho ML | Kinh nghiệm thực tế với Docker, cloud, Kubernetes |
+| **Data Engineer** | **Phần giao nhau**: data pipeline, kiểm tra dữ liệu, version dữ liệu | SQL nâng cao, data warehouse, Spark, streaming, thiết kế mô hình dữ liệu |
+| **Data Scientist** | **Phần giao nhau**: theo dõi thử nghiệm, tìm hyperparameter ([[on-tap-hyperparameter]]), đánh giá model | Thống kê, phân tích kinh doanh, A/B test, kiến thức sâu về model (vault `ml`, `dl`) |
+
+- MLOps **không phải vai thứ 4 đứng một mình**. Nó là **chất keo** nối 3 vai, giúp model đi từ notebook của DS, qua dữ liệu của DE, lên production và chạy bền.
+- Người học MLOps theo kiểu **T-shaped**: hiểu **rộng** để nói chuyện được với cả 3 vai, nhưng giỏi **sâu** ở phần MLE.
+- **Bản thân mình:** đã có nền ML + DL (vai DS), cộng thêm MLOps (vai MLE), tức là 2/3 vai ở mức khá. Muốn đủ cả 3 thì phần còn thiếu là **Data Engineering** (SQL, warehouse, Spark).
+- Một người ôm cả 3 vai thì môn này giúp **sống sót** ([[mlops-mot-nguoi]]), chứ không biến mình thành 3 người.
+
 ## ⚙️ Khi nào dùng / Ứng dụng
 
 - Chia việc cho project nhóm (40% điểm): mỗi người nhận một cột, và **phải có người làm cột MLE**, nếu không sẽ lại ra một notebook.
