@@ -87,7 +87,7 @@
 | # | Slide | Trang | Đã học | Note chính / nhánh |
 |---|---|---:|---|---|
 | L1 | [FSB_Lesson_01_Introduction_ML_Production.pptx](<D:\MSA-FPT\MLOps\slide\FSB_Lesson_01_Introduction_ML_Production.pptx>) | 42 | ✅ | A–E (19 note) |
-| Đề | [DDM501_Final_Project -full.docx](<D:\MSA-FPT\MLOpsinal-project\DDM501_Final_Project -full.docx>) | — | ✅ | G (1 note) |
+| Đề | [DDM501_Final_Project -full.docx](<D:\MSA-FPT\MLOps\final-project\DDM501_Final_Project -full.docx>) | — | ✅ | G (1 note) |
 
 ## 🔗 Tài nguyên khác
 
