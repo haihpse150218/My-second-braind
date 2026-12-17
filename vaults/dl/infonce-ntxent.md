@@ -9,7 +9,7 @@ status: done
 tags: [dl, metric-learning, self-supervised, simclr]
 prev: [n-pair-loss]
 next: [center-loss]
-related: [contrastive-loss, data-augmentation, vit]
+related: [contrastive-loss, data-augmentation, vicreg, vit]
 sources: ["Chen et al. 2020 — SimCLR", "He et al. 2020 — MoCo", "Grill et al. 2020 — BYOL"]
 created: 2026-08-02
 updated: 2026-12-17
@@ -90,7 +90,7 @@ Train xong: VỨT head g, giữ encoder f, lấy h làm feature cho bài sau.
 |---|---|---|
 | Hàng đợi negative | **MoCo** | Giữ negative của các batch trước trong một queue, encoder phía key cập nhật chậm (momentum) cho nhất quán |
 | Bỏ negative | **BYOL**, **SimSiam** | Thêm **predictor** + **stop-gradient** (BYOL thêm EMA teacher) để không sụp về 1 điểm |
-| Bỏ negative, phạt thống kê | **Barlow Twins**, **VICReg** | Ép các chiều feature không tương quan / giữ độ lệch chuẩn mỗi chiều ⇒ **chống collapse trực tiếp** |
+| Bỏ negative, phạt thống kê | **Barlow Twins**, **VICReg** ([[vicreg]]) | Ép các chiều feature không tương quan / giữ độ lệch chuẩn mỗi chiều ⇒ **chống collapse trực tiếp** |
 
 Vì sao không có negative mà vẫn phải lo collapse: xem [[contrastive-loss]] (mục chống collapse).
 

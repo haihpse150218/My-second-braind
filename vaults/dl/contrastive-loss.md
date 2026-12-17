@@ -11,7 +11,7 @@ prev: [face-verification-vs-recognition]
 next: [triplet-loss]
 created: 2026-08-02
 updated: 2026-12-17
-related: [ml/foundation-model, infonce-ntxent, vit, mlops/on-tap-imbalance-anomaly]
+related: [ml/foundation-model, infonce-ntxent, vicreg, vit, mlops/on-tap-imbalance-anomaly]
 sources: ["Hadsell, Chopra & LeCun 2006", "Chen et al. 2020 — SimCLR", "Wang & Isola 2020 — Alignment & Uniformity"]
 ---
 
@@ -66,7 +66,7 @@ L = y · D²  +  (1 − y) · max(0, m − D)²
 | 2016 | [[n-pair-loss]] | 1 positive, **N−1 negative** cùng lúc |
 | 2018 | CPC → loss **InfoNCE** ([[infonce-ntxent]]) | Biến thành bài **chọn đúng positive trong N ứng viên** (softmax) |
 | 2019–20 | **MoCo**, **SimCLR** | Positive = **2 bản augment của cùng 1 ảnh** ⇒ **không cần nhãn**. Lần đầu self-supervised tiến sát supervised trên ImageNet |
-| 2020–22 | BYOL, SimSiam, Barlow Twins, VICReg | **Bỏ hẳn negative**, chống collapse bằng cách khác |
+| 2020–22 | BYOL, SimSiam, Barlow Twins, [[vicreg]] | **Bỏ hẳn negative**, chống collapse bằng cách khác |
 | 2021 | **CLIP** | Positive = cặp **ảnh ↔ câu mô tả**. Contrastive đa phương thức |
 | 2021–23 | DINO / DINOv2, MAE | Self-distillation và **che patch rồi vẽ lại** dần chiếm ưu thế cho feature ảnh ([[vit]]) |
 

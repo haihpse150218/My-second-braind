@@ -79,6 +79,7 @@
 9. [[infonce-ntxent]] — nền của self-supervised (SimCLR, MoCo)
 10. [[center-loss]] — kéo về tâm lớp, dùng KÈM softmax
 11. [[arcface-cosface-sphereface]] — cùng một ý, khác chỗ đặt margin
+12. [[vicreg]] — chống collapse không cần negative: invariance + variance (std mỗi chiều ≥ γ) + covariance (các chiều không tương quan)
 
 ### Nhánh E · Chuỗi · RNN · LSTM
 1. [[rnn-la-gi]] — dữ liệu có thứ tự, rã ra N bước, mỗi bước 2 tín hiệu vào

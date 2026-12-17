@@ -106,7 +106,7 @@ Có 2 mức:
 | **Không train gì cả** | **kNN trên feature pretrain**: điểm bất thường = khoảng cách tới các mẫu bình thường gần nhất | Không có loss thì không có collapse. **Baseline mạnh, nên thử đầu tiên** |
 | **Contrastive** ([[dl/contrastive-loss]]) | Hai bản augment của cùng ảnh kéo lại gần, các ảnh khác **đẩy ra xa** | Lực đẩy ra chính là thứ chống collapse |
 | **CSI** (Tack 2020), contrastive cho one-class | Như trên, và coi chính ảnh bị **xoay 90°/180°/270°** là mẫu âm | Tự **chế ra** dữ liệu "bất thường" để có cái mà đẩy |
-| **Không cần mẫu âm** (VICReg, Barlow Twins) | VICReg: thêm số hạng giữ **độ lệch chuẩn từng chiều feature** không tụt dưới ngưỡng. Barlow Twins: ép các chiều **không tương quan** | Đúng nghĩa đen "bắt feature tán ra", chống cả collapse theo chiều |
+| **Không cần mẫu âm** (VICReg [[dl/vicreg]], Barlow Twins) | VICReg: thêm số hạng giữ **độ lệch chuẩn từng chiều feature** không tụt dưới ngưỡng. Barlow Twins: ép các chiều **không tương quan** | Đúng nghĩa đen "bắt feature tán ra", chống cả collapse theo chiều |
 
 **⚖️ Cái giá của "tán ra":** contrastive đẩy mọi điểm trải **đều** trên mặt cầu (*uniformity*), trong khi one-class cần dữ liệu bình thường **gom gọn** để cái lạ nổi lên. Hai lực ngược nhau. Mục tiêu là **tán đủ để giữ thông tin, nhưng vẫn gom quanh vùng bình thường**. Vì vậy các bản cho one-class (CSI, Mean-Shifted Contrastive) đều chỉnh lại contrastive gốc chứ không dùng nguyên xi.
 
