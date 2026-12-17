@@ -9,7 +9,7 @@ status: done
 tags: [dl, cnn, convolution, inductive-bias, vit, fine-tuning]
 prev: [vi-sao-can-cnn]
 next: [filter-va-feature-map]
-related: [transfer-learning, data-augmentation, transformer-block, googlenet]
+related: [transfer-learning, data-augmentation, vit, transformer-block, googlenet]
 sources: ["Dosovitskiy et al. 2021 — ViT", "Raghu et al. 2021 — Do Vision Transformers See Like CNNs?", "Cohen & Welling 2016 — Group Equivariant CNNs"]
 created: 2026-08-02
 updated: 2026-12-17
@@ -78,7 +78,7 @@ Muốn nhìn rộng thì **xếp chồng** nhiều tầng: 2 tầng 3×3 có rec
 
 ## ⚖️ So với fine-tune ảnh bằng Transformer (ViT)
 
-**ViT** cắt ảnh thành các **patch** 16×16, mỗi patch thành một vector (bước này thực chất là một conv với kernel = stride = 16), cộng **position embedding**, rồi cho qua các [[transformer-block]]. Từ tầng đầu, **mỗi patch đã nhìn được mọi patch khác** qua self-attention ([[attention-qkv]]).
+**ViT** ([[vit]]) cắt ảnh thành các **patch** 16×16, mỗi patch thành một vector (bước này thực chất là một conv với kernel = stride = 16), cộng **position embedding**, rồi cho qua các [[transformer-block]]. Từ tầng đầu, **mỗi patch đã nhìn được mọi patch khác** qua self-attention ([[attention-qkv]]).
 
 | | **CNN** | **ViT** |
 |---|---|---|
@@ -130,7 +130,7 @@ out = ⌊(in − k + 2p) / s⌋ + 1
 ## 🔗 Liên kết
 - **Tiền đề:** [[vi-sao-can-cnn]]
 - **Dẫn tới:** [[filter-va-feature-map]] · [[stride-padding]]
-- **Liên quan:** [[pooling]] · [[data-augmentation]] · [[googlenet]] · [[transfer-learning]] · [[transformer-block]] · [[attention-qkv]]
+- **Liên quan:** [[pooling]] · [[data-augmentation]] · [[googlenet]] · [[transfer-learning]] · [[vit]] · [[transformer-block]] · [[attention-qkv]]
 - **Liên môn:** [[dsp/tich-chap]] · [[mlops/on-tap-transfer-learning]] · [[ml/foundation-model]]
 
 ## 📚 Nguồn

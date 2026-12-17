@@ -136,6 +136,7 @@
 9. [[transformer-encoder-vs-decoder]] — khác **đúng 1 thứ: masking**; 3 họ kiến trúc
 10. [[bert]] — MLM 15% (80/10/10) + NSP; token + segment + position
 11. ⭐ [[show-attend-tell]] — attention cho captioning, heatmap để **debug định tính** (đồ án ViIC)
+12. [[vit]] — ảnh = chuỗi patch 16×16 vào Transformer encoder; cần pretrain lớn vì bỏ giả định cục bộ của CNN; fine-tune theo block, nội suy position embedding
 
 ### Nhánh I · QA · RAG · Prompt Engineering *(S08)*
 > Mạch: **hỏi đáp là gì** → **BERT trích span** → **LLM bịa** → **RAG** → **context dài vẫn hỏng** → **prompt cho tử tế**.
