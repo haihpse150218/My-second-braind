@@ -8,9 +8,10 @@ order: 16
 status: learning
 tags: [ml, overfitting, bias-variance, core]
 prev: [overfitting, phuong-sai]
-next: [regularization, feature-selection]
+next: [regularization, feature-selection, phuong-sai-ket-qua-thuc-nghiem]
 sources: [L5_Regularization_FeatureSelection.pdf]
 created: 2026-06-21
+related: [phuong-sai-ket-qua-thuc-nghiem]
 ---
 
 # Đánh đổi Bias – Variance (Bias–Variance Tradeoff)
@@ -87,6 +88,7 @@ Lỗi
 ---
 
 ## 🔗 Liên kết
+- **Xem thêm (mới):** [[phuong-sai-ket-qua-thuc-nghiem]]
 - **Tiền đề:** [[overfitting]] (hiện tượng) · [[phuong-sai]] (variance)
 - **Dẫn tới:** [[regularization]] (giảm variance, hướng 1) · [[feature-selection]] (giảm variance, hướng 2) · [[cross-validation]]
 - **Liên quan:** [[linear-regression]] (polynomial degree = núm độ phức tạp) · [[dinh-huong-hoc]]

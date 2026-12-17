@@ -9,6 +9,7 @@ status: learning
 tags: [toan, xac-suat, information-theory, decision-tree]
 next: [xac-suat]
 created: 2026-06-14
+related: [knowledge-distillation]
 ---
 
 # Entropy (Độ hỗn tạp / bất định)
@@ -104,6 +105,7 @@ $$H = -\sum_i p_i \cdot \log_2(p_i) \quad [\,\text{bit}\,]$$
 ---
 
 ## 🔗 Liên kết
+- **Xem thêm (mới):** [[knowledge-distillation]]
 - **Tiền đề (cần biết trước):** [[xac-suat]] · [[phan-phoi-xac-suat]]
 - **Dẫn tới (ứng dụng):** [[decision-tree]] (information gain) · [[loss-function]] (cross-entropy)
 - **Liên quan:** [[thong-ke]]

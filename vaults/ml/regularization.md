@@ -10,6 +10,7 @@ tags: [ml, toi-uu-hoa, regularization, overfitting]
 sources: [L5_Regularization_FeatureSelection.pdf]
 created: 2026-06-14
 updated: 2026-06-21
+related: [knowledge-distillation]
 ---
 
 # Chính quy hóa (Regularization) — Ridge · Lasso · Elastic Net
@@ -131,6 +132,7 @@ LassoCV(cv=5).fit(X, y).alpha_    # tự dò λ tốt nhất bằng cross-valida
 ---
 
 ## 🔗 Liên kết
+- **Xem thêm (mới):** [[knowledge-distillation]]
 - **Chống:** [[overfitting]] (hướng 1: giữ hết feature, co hệ số)
 - **Song hành:** [[feature-selection]] (hướng 2: bỏ bớt feature) — Lasso là cầu nối giữa hai hướng
 - **Nối tới:** [[loss-function]] (thêm vào chi phí) · [[maximum-likelihood]] (MAP = MLE + prior) · [[gradient-descent]] (weight decay) · [[linear-regression]] · [[logistic-regression]]

@@ -10,6 +10,7 @@ tags: [ml, lop-lam, du-lieu, phan-loai, danh-gia]
 prev: [lay-mau, danh-gia-mo-hinh, logistic-regression]
 sources: [L4_LogisticsReg.pdf]
 created: 2026-06-21
+related: [phuong-sai-ket-qua-thuc-nghiem, federated-learning]
 ---
 
 # Mất cân bằng lớp (Class Imbalance)
@@ -93,6 +94,7 @@ y_pred = (proba >= 0.3).astype(int)
 ---
 
 ## 🔗 Liên kết
+- **Xem thêm (mới):** [[phuong-sai-ket-qua-thuc-nghiem]] · [[federated-learning]]
 - **Tiền đề:** [[lay-mau]] (kỹ thuật lấy mẫu) · [[danh-gia-mo-hinh]] (chọn độ đo đúng)
 - **Liên quan:** [[logistic-regression]] (dịch ngưỡng, class_weight) · [[cross-validation]] (resample đúng chỗ) · [[overfitting]] · [[xac-dinh-van-de]]
 - **Thuộc:** [[xu-ly-du-lieu]] (Lớp LÀM, 90%) · [[dinh-huong-hoc]]

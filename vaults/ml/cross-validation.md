@@ -10,6 +10,8 @@ tags: [ml, danh-gia, cross-validation, lop-lam]
 prev: [overfitting, huan-luyen-vs-suy-luan]
 sources: [L2_Intro_ML_DL_GenAI.pdf]
 created: 2026-06-14
+related: [phuong-sai-ket-qua-thuc-nghiem, tai-lap-ket-qua]
+next: [phuong-sai-ket-qua-thuc-nghiem]
 ---
 
 # Kiểm định chéo (Cross-Validation) & Chia Train/Test
@@ -106,6 +108,7 @@ Với mỗi bộ siêu tham số (vd λ của [[regularization]], K của [[k-me
 ---
 
 ## 🔗 Liên kết
+- **Xem thêm (mới):** [[phuong-sai-ket-qua-thuc-nghiem]] · [[tai-lap-ket-qua]]
 - **Tiền đề:** [[overfitting]] · [[huan-luyen-vs-suy-luan]]
 - **Liên quan:** [[danh-gia-mo-hinh]] (đo bằng metric gì) · [[chuan-hoa-du-lieu]] (leakage) · [[regularization]] (chọn λ) · [[lay-mau]] (stratified)
 

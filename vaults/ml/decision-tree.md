@@ -11,6 +11,7 @@ prev: [entropy]
 next: [hyperparameter-tuning]
 sources: [L6_DecisionTree.pdf]
 created: 2026-06-14
+related: [mo-hinh-tu-giai-thich, explainable-ai, knowledge-distillation]
 ---
 
 # Cây quyết định (Decision Tree)
@@ -151,6 +152,7 @@ Cây để mọc tự do (`max_depth=None`) → **học thuộc lòng** cả nhi
 ---
 
 ## 🔗 Liên kết
+- **Xem thêm (mới):** [[mo-hinh-tu-giai-thich]] · [[explainable-ai]] · [[knowledge-distillation]]
 - **Tiền đề (cần biết trước):** [[entropy]] · [[phuong-sai]] (cây hồi quy)
 - **Liên quan tới:** [[overfitting]] · [[bias-variance]] (max_depth tradeoff) · [[chuan-hoa-du-lieu]] (không cần scale) · [[cross-validation]] (đo tin cậy)
 - **Dẫn tới (học tiếp):** [[hyperparameter-tuning]] (GridSearch/curves) · [[random-forest]] · [[xgboost]] · [[feature-selection]] (tree importance)

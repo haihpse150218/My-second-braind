@@ -11,6 +11,7 @@ prev: [gradient-descent, loss-function]
 next: [logistic-regression, metric-hoi-quy]
 sources: [L3_LinearReg.pdf]
 created: 2026-06-20
+related: [mo-hinh-tu-giai-thich]
 ---
 
 # Hồi quy Tuyến tính (Linear Regression)
@@ -157,6 +158,7 @@ rmse = np.sqrt(mean_squared_error(y_te, y_pred));  r2 = r2_score(y_te, y_pred)
 ---
 
 ## 🔗 Liên kết
+- **Xem thêm (mới):** [[mo-hinh-tu-giai-thich]]
 - **Tiền đề:** [[gradient-descent]] · [[loss-function]] (MSE) · [[phuong-sai]] · [[tuong-quan]] · [[chuan-hoa-du-lieu]]
 - **Đánh giá bằng:** [[metric-hoi-quy]] (MAE/RMSE/R²/Adjusted R²)
 - **So với:** [[logistic-regression]] (đoán lớp) · [[decision-tree]] (phi tuyến, white-box)

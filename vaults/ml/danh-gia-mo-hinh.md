@@ -10,6 +10,8 @@ tags: [ml, danh-gia, metric, lop-lam]
 prev: [phan-loai-hoc-may]
 sources: [L2_Intro_ML_DL_GenAI.pdf, L4_LogisticsReg.pdf]
 created: 2026-06-14
+related: [explainable-ai, phuong-sai-ket-qua-thuc-nghiem]
+next: [explainable-ai]
 ---
 
 # Đánh giá mô hình & Độ đo (Evaluation Metrics)
@@ -169,6 +171,7 @@ R² = 1 − SS_res / SS_tot
 ---
 
 ## 🔗 Liên kết
+- **Xem thêm (mới):** [[explainable-ai]] · [[phuong-sai-ket-qua-thuc-nghiem]]
 - **Tiền đề:** [[phan-loai-hoc-may]] · [[kiem-dinh-gia-thuyet]] (FP/FN = lỗi I/II)
 - **Liên quan:** [[logistic-regression]] (ngưỡng quyết định) · [[softmax]] (đo đa lớp) · [[class-imbalance]] (lệch lớp) · [[chon-mo-hinh]] · [[xac-dinh-van-de]] (chọn đúng thước đo) · [[loss-function]] (loss vs metric) · [[overfitting]]
 

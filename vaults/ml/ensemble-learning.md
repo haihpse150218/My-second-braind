@@ -10,6 +10,7 @@ tags: [ml, thuat-toan, ensemble, supervised]
 prev: [decision-tree, bias-variance]
 sources: [L7_Ensemble.pdf]
 created: 2026-06-28
+related: [knowledge-distillation]
 ---
 
 # Ensemble Learning (Học kết hợp)
@@ -92,6 +93,7 @@ Bagging  ──② feature randomness──►  [[random-forest]]   (go-to basel
 ---
 
 ## 🔗 Liên kết
+- **Xem thêm (mới):** [[knowledge-distillation]]
 - **Tiền đề:** [[decision-tree]] · [[bias-variance]] · [[lay-mau]] (bootstrap)
 - **Nhánh Bagging:** [[random-forest]]
 - **Nhánh Boosting:** [[adaboost]] · [[xgboost]] (Gradient Boosting)

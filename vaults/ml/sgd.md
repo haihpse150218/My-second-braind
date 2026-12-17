@@ -8,8 +8,8 @@ order: 9
 status: learning
 tags: [toan, toi-uu-hoa, huan-luyen]
 prev: [gradient-descent]
-next: [learning-rate]
-related: [gradient-descent, adam-optimizer]
+next: [learning-rate, federated-learning]
+related: [gradient-descent, adam-optimizer, tai-lap-ket-qua, phuong-sai-ket-qua-thuc-nghiem, federated-learning]
 created: 2026-08-10
 ---
 
@@ -76,6 +76,7 @@ Quy tắc thực dụng: bắt đầu **32 hoặc 64**, tăng dần tới mức 
 ---
 
 ## 🔗 Liên kết
+- **Xem thêm (mới):** [[tai-lap-ket-qua]] · [[phuong-sai-ket-qua-thuc-nghiem]] · [[federated-learning]]
 - **Tiền đề:** [[gradient-descent]]
 - **Dẫn tới:** [[learning-rate]] · [[adam-optimizer]]
 - **Liên quan:** [[toi-uu-hoa]] · [[overfitting]]

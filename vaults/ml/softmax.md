@@ -8,9 +8,10 @@ order: 5
 status: learning
 tags: [ml, thuat-toan, supervised, phan-loai, da-lop]
 prev: [logistic-regression, entropy]
-next: [deep-learning]
+next: [deep-learning, knowledge-distillation]
 sources: [L4_LogisticsReg.pdf]
 created: 2026-06-21
+related: [knowledge-distillation]
 ---
 
 # Softmax & Phân loại đa lớp (Multiclass Classification)
@@ -71,6 +72,7 @@ Mô hình tuyến tính (z = Wx+b) → SOFTMAX S(z) → Cross-Entropy D(S, L) �
 ---
 
 ## 🔗 Liên kết
+- **Xem thêm (mới):** [[knowledge-distillation]]
 - **Tiền đề:** [[logistic-regression]] (sigmoid → mở rộng) · [[entropy]] (cross-entropy) · [[gradient-descent]]
 - **Liên quan:** [[encode-categorical]] (one-hot) · [[danh-gia-mo-hinh]] (đo phân loại đa lớp)
 - **Dẫn tới:** [[deep-learning]] (softmax = lớp output)

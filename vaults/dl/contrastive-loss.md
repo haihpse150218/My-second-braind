@@ -10,6 +10,7 @@ tags: [dl, metric-learning, loss]
 prev: [face-verification-vs-recognition]
 next: [triplet-loss]
 created: 2026-08-02
+related: [ml/foundation-model]
 ---
 
 # Contrastive Loss (2006)
@@ -55,6 +56,7 @@ L = y · D²  +  (1 − y) · max(0, m − D)²
 ---
 
 ## 🔗 Liên kết
+- **Xem thêm (mới):** [[ml/foundation-model]]
 - **Tiền đề:** [[face-verification-vs-recognition]]
 - **Dẫn tới:** [[triplet-loss]]
 - **Liên quan tới:** [[negative-sampling]] · [[infonce-ntxent]]

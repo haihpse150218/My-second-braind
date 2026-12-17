@@ -10,6 +10,7 @@ tags: [ml, deep-learning, neural-network, nhap-mon]
 prev: [ai-ml-dl, gradient-descent]
 sources: [L2_Intro_ML_DL_GenAI.pdf]
 created: 2026-06-14
+related: [foundation-model]
 ---
 
 # Học sâu (Deep Learning)
@@ -74,6 +75,7 @@ Face ID (CNN) · Siri/Alexa (RNN/Transformer) · YouTube captions · phát hiệ
 > *"Deep Learning hiện là động cơ của hầu hết sản phẩm AI bạn dùng hằng ngày."*
 
 ## 🔗 Train thế nào?
+- **Xem thêm (mới):** [[foundation-model]]
 - Vẫn là [[gradient-descent]] tối thiểu [[loss-function]] — nhưng tính gradient qua nhiều lớp bằng **backpropagation** (chuỗi đạo hàm, [[chain-rule]]).
 - Loss thường **không lồi** ([[toi-uu-loi]]) → train nhiều lần ra kết quả khác.
 

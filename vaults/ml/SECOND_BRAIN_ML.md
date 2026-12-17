@@ -75,6 +75,8 @@
 5. [[xu-ly-du-lieu-thieu]] — xử lý ô trống (NaN): xóa / điền / đánh dấu; 3 kiểu thiếu
 6. [[class-imbalance]] — *(L4)* lệch lớp (99% âm/1% dương): SMOTE/resampling, class_weight, dịch ngưỡng, đo bằng F1/PR-AUC ⭐
 7. [[feature-selection]] — *(L5)* chọn đặc trưng: Filter (thống kê) / Wrapper (RFE) / Embedded (Lasso, RF importance) ⭐
+8. [[phuong-sai-ket-qua-thuc-nghiem]] — 🎲 vì sao mỗi lần chạy mỗi khác: 3 tầng ngẫu nhiên (test nhỏ · train nhỏ · tối ưu không lồi)
+9. [[tai-lap-ket-qua]] — khoá từng nguồn seed (split, init, shuffle, augmentation, GPU) để chạy 2 lần ra y hệt
 
 **Nhánh E · Thuật toán & Mô hình**
 1. [[decision-tree]] — 🌳 *(L6)* cây quyết định: if/else chia dữ liệu, Gini/Entropy + Info Gain (white-box, dễ overfit)
@@ -94,6 +96,11 @@
 10. [[metric-hoi-quy]] — 📏 *(L3)* độ đo HỒI QUY: MAE/MSE/RMSE/R²/Adjusted R² (khi nào dùng cái nào)
 11. [[naive-bayes]] — giả định độc lập gần như luôn SAI mà vẫn chạy tốt (lọc spam)
 12. [[knn]] — không có bước train; ⚠️ **bắt buộc chuẩn hoá**; lõi của tìm kiếm vector
+13. [[explainable-ai]] — 🔍 XAI: post-hoc (soi từ ngoài) vs intrinsic (tự giải thích)
+   - [[grad-cam]] — heatmap vùng ảnh CNN nhìn, gradient × feature map conv cuối
+   - [[shap]] — chia công cho từng feature theo giá trị Shapley
+   - [[mo-hinh-tu-giai-thich]] — linear, cây nông, concept bottleneck: cấu trúc = lời giải thích
+14. [[federated-learning]] — 🌐 train chung mà dữ liệu không rời máy: FedAvg, non-IID, chi phí giao tiếp
 
 **Nhánh F · Nhập môn ML / DL / GenAI** 📘 *(L2)*
 1. [[ai-ml-dl]] — AI ⊃ ML ⊃ DL: ba vòng lồng nhau; ML = học từ dữ liệu
@@ -106,6 +113,8 @@
 6. [[generative-ai]] — *(L2 Mục 06)* sinh dữ liệu mới: học P(dữ liệu) — GAN/VAE/Diffusion/Transformer
    - [[autoencoder]] — nén → mã → tái tạo (PCA phi tuyến); nền của VAE
 7. [[fine-tuning]] — dùng lại model pretrained; ⚠️ learning rate phải **nhỏ hơn 10–100 lần**
+   - [[foundation-model]] — 🏛️ model nền tảng: pre-train tự giám sát (reconstruction / contrastive) rồi dùng lại: trích feature, fine-tune, prompt
+   - [[knowledge-distillation]] — 🧪 teacher lớn dạy student nhỏ: soft label + nhiệt độ T, loss CE + KL (dark knowledge)
 7. [[pytorch-vs-tensorflow]] — 🔧 framework để LÀM DL/GenAI: PyTorch vs TensorFlow + high-level(Keras) vs low-level API
 
 > Quy ước: mỗi note ghi sẵn breadcrumb **📖 Lộ trình: Nhánh _ · #_** ở đầu để biết mình đang ở đâu.

@@ -8,8 +8,9 @@ order: 10
 status: learning
 tags: [huan-luyen, transfer-learning, thuc-hanh]
 prev: [deep-learning]
-related: [dinh-huong-hoc, pytorch-vs-tensorflow]
+related: [dinh-huong-hoc, pytorch-vs-tensorflow, foundation-model, knowledge-distillation]
 created: 2026-08-10
+next: [foundation-model]
 ---
 
 # Fine-tuning
@@ -98,6 +99,7 @@ LoRA đáng chú ý vì nó là **ứng dụng trực tiếp của xấp xỉ h�
 ---
 
 ## 🔗 Liên kết
+- **Xem thêm (mới):** [[foundation-model]] · [[knowledge-distillation]]
 - **Tiền đề:** [[deep-learning]] · [[dinh-huong-hoc]]
 - **Liên quan:** [[learning-rate]] · [[overfitting]] · [[pytorch-vs-tensorflow]] · [[svd]]
 - **Liên môn:** [[dl/transfer-learning]] · [[dl/kien-truc-cnn-4-tang]] · [[dl/bert]]

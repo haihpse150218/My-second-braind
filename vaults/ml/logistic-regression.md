@@ -12,6 +12,7 @@ next: [softmax, danh-gia-mo-hinh]
 sources: [L4_LogisticsReg.pdf]
 created: 2026-06-14
 updated: 2026-06-21
+related: [mo-hinh-tu-giai-thich]
 ---
 
 # Hồi quy Logistic (Logistic Regression)
@@ -140,6 +141,7 @@ print(classification_report(y_te, y_pred)) # P/R/F1 mỗi lớp
 ---
 
 ## 🔗 Liên kết
+- **Xem thêm (mới):** [[mo-hinh-tu-giai-thich]]
 - **Tiền đề:** [[linear-regression]] (đường thẳng z) · [[loss-function]] (cross-entropy) · [[maximum-likelihood]] · [[gradient-descent]] · [[toi-uu-loi]] (lồi)
 - **Dẫn tới:** [[softmax]] (đa lớp) · [[danh-gia-mo-hinh]] (đo phân loại) · [[class-imbalance]] (lệch lớp)
 - **So với:** [[linear-regression]] (đoán số) · [[decision-tree]] (white-box phi tuyến)

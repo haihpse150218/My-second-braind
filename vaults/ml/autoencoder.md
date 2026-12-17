@@ -9,6 +9,7 @@ status: learning
 tags: [ml, deep-learning, unsupervised, genai]
 prev: [deep-learning, pca]
 created: 2026-06-14
+related: [foundation-model]
 ---
 
 # Bộ tự mã hóa (AutoEncoder)
@@ -63,6 +64,7 @@ created: 2026-06-14
 ---
 
 ## 🔗 Liên kết
+- **Xem thêm (mới):** [[foundation-model]]
 - **Tiền đề:** [[deep-learning]] · [[pca]] (giảm chiều tuyến tính)
 - **Dẫn tới:** [[generative-ai]] (VAE) · phát hiện bất thường
 - **Liên quan:** [[phan-loai-hoc-may]] (unsupervised/self-supervised)

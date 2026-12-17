@@ -10,6 +10,7 @@ tags: [dl, transformer, nlp, s07]
 prev: [transformer-encoder-vs-decoder]
 next: [show-attend-tell]
 created: 2026-08-09
+related: [ml/foundation-model]
 ---
 
 # BERT — Bidirectional Encoder Representations from Transformers
@@ -142,6 +143,7 @@ Position:   E_0  E_1  E_2  E_3  E_4  E_5   E_6  E_7  …   ← vị trí thứ m
 ---
 
 ## 🔗 Liên kết
+- **Xem thêm (mới):** [[ml/foundation-model]]
 - **Tiền đề:** [[transformer-encoder-vs-decoder]] · [[contextualized-embedding]]
 - **Dẫn tới:** [[show-attend-tell]]
 - **Liên quan tới:** [[word2vec]] · [[pretrained-embedding]] · [[word-segmentation-tieng-viet]] · [[positional-encoding]] · [[transfer-learning]]

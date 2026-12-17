@@ -10,6 +10,7 @@ tags: [ml, lop-lam, du-lieu, feature-selection]
 prev: [feature-engineering, tuong-quan, overfitting]
 sources: [L5_Regularization_FeatureSelection.pdf]
 created: 2026-06-21
+related: [shap]
 ---
 
 # Chọn đặc trưng (Feature Selection)
@@ -118,6 +119,7 @@ permutation_importance(model, X_test, y_test, n_repeats=10)  # .importances_mean
 ---
 
 ## 🔗 Liên kết
+- **Xem thêm (mới):** [[shap]]
 - **Song hành:** [[regularization]] (hướng 1 chống [[overfitting]]) — Lasso (L1) là điểm giao của 2 hướng
 - **Tiền đề:** [[feature-engineering]] (tạo đặc trưng) · [[tuong-quan]] (lọc trùng) · [[chuan-hoa-du-lieu]] (scale trước low-variance) · [[xu-ly-du-lieu-thieu]]
 - **Liên quan:** [[random-forest]] (importance) · [[cross-validation]] (tránh rò rỉ) · [[pca]] (giảm chiều — khác: PCA tạo trục mới, feature selection giữ cột gốc)

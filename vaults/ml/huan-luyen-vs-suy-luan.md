@@ -10,6 +10,8 @@ tags: [ml, training, inference, nhap-mon]
 prev: [gradient-descent]
 sources: [L2_Intro_ML_DL_GenAI.pdf]
 created: 2026-06-14
+related: [federated-learning]
+next: [federated-learning]
 ---
 
 # Huấn luyện vs Suy luận (Training vs Inference)
@@ -58,6 +60,7 @@ Dữ liệu MỚI (chưa nhãn) → [Forward] → Dự đoán: "Xe đạp!"
 > 🎯 **Mục tiêu cuối:** model hoạt động tốt trên **dữ liệu CHƯA THẤY** lúc suy luận → đó là lý do phải tránh [[overfitting]] và đánh giá trên tập test ([[danh-gia-mo-hinh]]).
 
 ## 🔗 Liên hệ
+- **Xem thêm (mới):** [[federated-learning]]
 - **ChatGPT khi mình chat = đang Suy luận** (trọng số cố định, không học realtime) → [[cach-chatgpt-hoc]].
 - Train = làm [[suy-dien-hoc-may]] (ước lượng tham số từ mẫu); Inference = áp lên dữ liệu mới.
 

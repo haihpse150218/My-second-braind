@@ -10,6 +10,8 @@ tags: [ml, genai, deep-learning, nhap-mon]
 prev: [deep-learning]
 sources: [L2_Intro_ML_DL_GenAI.pdf]
 created: 2026-06-14
+related: [foundation-model]
+next: [foundation-model]
 ---
 
 # Generative AI (AI Sinh tạo)
@@ -79,6 +81,7 @@ Sáng tạo nội dung · **tăng cường / dữ liệu tổng hợp** (làm gi
 ---
 
 ## 🔗 Liên kết
+- **Xem thêm (mới):** [[foundation-model]]
 - **Tiền đề:** [[deep-learning]] · [[phan-phoi-xac-suat]] · [[maximum-likelihood]] (học P(dữ liệu))
 - **Liên quan:** [[cach-chatgpt-hoc]] (Transformer/LLM + RLHF) · [[ai-ml-dl]]
 

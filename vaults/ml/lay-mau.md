@@ -9,6 +9,7 @@ status: todo
 tags: [thong-ke, data, sampling, lop-lam]
 prev: [thong-ke, xac-dinh-van-de]
 created: 2026-06-14
+related: [phuong-sai-ket-qua-thuc-nghiem, tai-lap-ket-qua]
 ---
 
 # Kỹ thuật lấy mẫu (Sampling)
@@ -76,6 +77,7 @@ LẤY MẪU
 ---
 
 ## 🔗 Liên kết
+- **Xem thêm (mới):** [[phuong-sai-ket-qua-thuc-nghiem]] · [[tai-lap-ket-qua]]
 - **Tiền đề (cần biết trước):** [[thong-ke]] · [[phan-phoi-xac-suat]]
 - **Liên quan tới:** [[xac-dinh-van-de]] (lấy đúng mẫu chuẩn) · [[overfitting]] (sampling bias) · [[xu-ly-du-lieu]]
 

@@ -9,6 +9,7 @@ status: learning
 tags: [ml, thong-ke, overfitting, generalization, core]
 prev: [thong-ke, dinh-huong-hoc]
 created: 2026-06-14
+related: [phuong-sai-ket-qua-thuc-nghiem]
 ---
 
 # Tổng thể vs Mẫu & Overfitting
@@ -86,6 +87,7 @@ sai cả 2 bên     tổng quát tốt     train giỏi, test tệ
 ---
 
 ## 🔗 Liên kết
+- **Xem thêm (mới):** [[phuong-sai-ket-qua-thuc-nghiem]]
 - **Tiền đề (cần biết trước):** [[thong-ke]]
 - **Liên quan tới:** [[dinh-huong-hoc]] · [[chuan-hoa-du-lieu]] · [[dinh-ly-bayes]] (regularization = prior)
 - **Dẫn tới (học tiếp):** [[bias-variance]] · [[cross-validation]] · [[regularization]]

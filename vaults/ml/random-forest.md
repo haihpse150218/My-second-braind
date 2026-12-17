@@ -10,6 +10,7 @@ tags: [ml, thuat-toan, ensemble, bagging, supervised]
 prev: [decision-tree, ensemble-learning]
 sources: [L7_Ensemble.pdf]
 created: 2026-06-14
+related: [shap]
 ---
 
 # Rừng ngẫu nhiên (Random Forest)
@@ -120,6 +121,7 @@ rf.fit(X_train, y_train);  print(rf.oob_score_)
 ---
 
 ## 🔗 Liên kết
+- **Xem thêm (mới):** [[shap]]
 - **Tiền đề:** [[decision-tree]] · [[ensemble-learning]] · [[lay-mau]] (bootstrap) · [[bias-variance]]
 - **Liên quan:** [[overfitting]] (giảm variance) · [[hyperparameter-tuning]] (tune `max_features`+B) · [[feature-selection]] (importance)
 - **So với:** [[xgboost]] (boosting, nối tiếp) · [[adaboost]]

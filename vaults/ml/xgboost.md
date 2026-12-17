@@ -10,6 +10,7 @@ tags: [ml, thuat-toan, ensemble, boosting]
 prev: [ensemble-learning, decision-tree, gradient-descent, adaboost]
 sources: [L7_Ensemble.pdf]
 created: 2026-06-14
+related: [shap]
 ---
 
 # Gradient Boosting & XGBoost
@@ -140,6 +141,7 @@ $$\text{Gain} = \tfrac12\Big[\tfrac{G_L^2}{H_L+\lambda} + \tfrac{G_R^2}{H_R+\lam
 ---
 
 ## 🔗 Liên kết
+- **Xem thêm (mới):** [[shap]]
 - **Tiền đề:** [[ensemble-learning]] · [[decision-tree]] · [[gradient-descent]] · [[loss-function]] · [[adaboost]]
 - **Liên quan:** [[regularization]] (λ, α) · [[hyperparameter-tuning]] (tune) · [[bias-variance]] (↓bias)
 - **So với:** [[random-forest]] (bagging) · [[logistic-regression]] (baseline)

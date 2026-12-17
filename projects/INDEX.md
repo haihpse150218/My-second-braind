@@ -4,7 +4,7 @@
 > Code · dataset · checkpoint · `.venv` vẫn nằm nguyên ở `repo_path` của từng thẻ.
 > Xem `CONVENTIONS.md` §1.
 
-**Cập nhật:** 2026-10-24 · **Số project:** 9 · **5/9 có repo GitHub**
+**Cập nhật:** 2026-10-24 · **Số project:** 10 · **5/10 có repo GitHub** (1 là thẻ ý tưởng)
 **Quay lại:** [[../hub/MASTER|🏠 MASTER]]
 
 ---
@@ -22,6 +22,7 @@
 | [[coursera-agile]] | — | 2026-02 → 04 | ✅ xong | — | 2 chứng chỉ UVA Darden |
 | [[ivp-enhancement-suite]] | IVP | 2026-03 → 05 | ⏸️ dừng | [img_video_processing](https://github.com/haihpse150218/img_video_processing) | 9 notebook; thư viện dừng, chuyển sang SR |
 | [[nullpet]] | IoT (IAD591) | 2026-10 → nay | 🟡 đang làm | — | Robot pet 4 chân, ESP32-S3 = CDA, laptop MCP = GDA, nút approve vật lý |
+| [[y-tuong-luan-van-kd-fl]] | ML | 2026-12 → ? | 💡 ý tưởng | — | Knowledge Distillation × Federated Learning; chưa chốt, cần tìm nguồn |
 
 > 🔒 `DoAn-ViIC` để **private** — link chỉ mở được khi đăng nhập đúng tài khoản.
 > Ba thẻ không có repo là bài nộp dạng tài liệu (báo cáo, chứng chỉ), không có mã nguồn để đẩy lên.
