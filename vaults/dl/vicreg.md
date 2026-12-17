@@ -4,10 +4,10 @@ title: VICReg — chống collapse bằng 3 số hạng, không cần negative
 vault: dl
 type: concept
 branch: D
-order: 12
+order: 13
 status: learning
 tags: [dl, self-supervised, representation-collapse, vicreg, barlow-twins]
-prev: [infonce-ntxent, contrastive-loss]
+prev: [barlow-twins, infonce-ntxent, contrastive-loss]
 next: []
 related: [data-augmentation, vit, mlops/on-tap-imbalance-anomaly, ml/foundation-model]
 sources: ["Bardes, Ponce & LeCun 2022 — VICReg", "Zbontar et al. 2021 — Barlow Twins", "Jing et al. 2022 — Dimensional collapse"]
@@ -20,7 +20,7 @@ created: 2026-12-17
 
 **Ngày tạo:** 2026-12-17
 **Trạng thái:** 🟡 Đang học
-**📖 Lộ trình:** Nhánh D · #12 ← cần [[infonce-ntxent]] · [[contrastive-loss]] (mục chống collapse)
+**📖 Lộ trình:** Nhánh D · #13 ← cần [[barlow-twins]] · [[infonce-ntxent]] · [[contrastive-loss]] (mục chống collapse)
 **Chủ đề cha:** [[SECOND_BRAIN_DL]]
 **Tags:** #dl #self-supervised #representation-collapse
 
@@ -70,7 +70,7 @@ Lớp học 30 học sinh, mỗi em mô tả bức ảnh bằng một phiếu 81
 - **Variance:** với **mỗi ô**, câu trả lời của cả lớp phải khác nhau đủ nhiều. Nếu ô nào ai cũng điền giống hệt thì ô đó vô dụng.
 - **Covariance:** hai ô khác nhau không được trả lời theo cùng một kiểu. Nếu ô 5 luôn bằng ô 17 thì một trong hai là thừa.
 
-## ⚖️ So với Barlow Twins và SimCLR
+## ⚖️ So với Barlow Twins ([[barlow-twins]]) và SimCLR
 
 | | **SimCLR** | **Barlow Twins** | **VICReg** |
 |---|---|---|---|
@@ -131,7 +131,7 @@ Bản chính thức chia variance cho 2 như trên; hệ số mặc định đư
 ---
 
 ## 🔗 Liên kết
-- **Tiền đề:** [[infonce-ntxent]] · [[contrastive-loss]] (alignment, uniformity, collapse)
+- **Tiền đề:** [[barlow-twins]] · [[infonce-ntxent]] · [[contrastive-loss]] (alignment, uniformity, collapse)
 - **Liên quan:** [[data-augmentation]] · [[vit]] (pretrain tự giám sát cho ViT)
 - **Liên môn:** [[mlops/on-tap-imbalance-anomaly]] (collapse trong deep one-class) · [[ml/foundation-model]]
 
