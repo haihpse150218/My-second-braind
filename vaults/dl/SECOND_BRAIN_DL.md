@@ -35,7 +35,7 @@
 
 ### Nhánh B · CNN & kiến trúc thị giác
 1. [[vi-sao-can-cnn]] — Dense trên ảnh nổ số tham số và mất cấu trúc không gian
-2. [[phep-tich-chap]] — cửa sổ trượt, chia sẻ trọng số
+2. [[phep-tich-chap]] — cửa sổ trượt, chia sẻ trọng số; không bất biến xoay; so với fine-tune ViT
 3. [[filter-va-feature-map]] — filter học gì, feature map là gì
 4. [[stride-padding]] — điều khiển kích thước đầu ra
 5. [[pooling]] — 5 mục đích, không chỉ giảm size
