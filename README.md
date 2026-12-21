@@ -52,6 +52,12 @@ python build.py     # sinh lại data.js sau khi sửa agent/note
 python serve.py     # hoặc double-click run.bat
 ```
 
+## 👁️ Trang học learn-vision — CNN, YOLO và Transformer nhìn ảnh thế nào
+
+Trang tương tác một file, 7 bước: ảnh là bảng số → CNN → YOLO → attention → ViT → DETR/RT-DETR → chọn YOLO hay RT-DETR. Mỗi khái niệm trỏ về note tương ứng trong vault `dl`.
+
+**🌐 Xem online: https://haihpse150218.github.io/My-second-braind/learn-vision/** · hoặc mở [`app/public/learn-vision/index.html`](app/public/learn-vision/index.html) bằng trình duyệt.
+
 ## 4 tab
 
 | Tab | Dùng để |

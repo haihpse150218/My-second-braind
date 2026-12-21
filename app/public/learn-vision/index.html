@@ -1,0 +1,742 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CNN, YOLO và Transformer</title>
+<meta name="claude:search" content="Trang học tương tác bằng tiếng Việt giải thích cách máy nhìn ảnh: pixel, CNN, YOLO, attention, Transformer, Vision Transformer (ViT), DETR và RT-DETR. Người học bấm cho kernel trượt trên ảnh, kéo box để xem IoU, chạy NMS, chọn từ để xem attention, cắt ảnh thành patch và ghép cặp Hungarian. Giống một giáo trình tương tác có từ điển thuật ngữ, câu hỏi tự kiểm tra và bảng so sánh chọn model.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Spectral:wght@500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0d0e18);--ink:light-dark(#14110f,#ecebf3);--mute:light-dark(#585c68,#a7aabd);
+--rule:light-dark(#d9dbe1,#2a2d40);--soft:light-dark(#f2f3f7,#151729);
+--cnn:light-dark(#1d2bd8,#8f99ff);--cnnS:light-dark(#e3e6ff,#1c2257);
+--tf:light-dark(#c2410c,#ff8a5b);--tfS:light-dark(#ffe9df,#3a1d12);
+--deep:light-dark(#1a22a8,#11143d)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Spectral,Georgia,serif;font-weight:600;line-height:1.08;margin:0 0 .4em}
+h1{font-size:clamp(32px,5vw,52px)}h2{font-size:clamp(28px,3.6vw,42px)}h3{font-size:22px;margin-top:1.4em}
+p{max-width:70ch;margin:0 0 .9em}
+a{color:var(--cnn)}
+.band{padding-block:clamp(28px,4vw,64px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.band.alt{background:var(--soft)}
+.wrap{max-width:1240px;margin:0 auto}
+.hero{background:var(--deep);color:#fff}
+.hero p{color:#dfe2ff}
+.lead{font-size:18px}
+.pan{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;margin:24px 0 18px}
+.pan figure{margin:0;background:#fff;color:#14110f;border-radius:10px;overflow:hidden}
+.pan figcaption{padding:12px 16px 14px;font-size:15px}
+.pan figcaption b{display:block;font-size:17px}
+.pan svg{display:block;width:100%;height:auto}
+.take{font-size:18px;max-width:none;border-top:1px solid #5560e8;padding-top:14px}
+.take b{color:#fff}
+nav.toc{position:relative;z-index:5;background:var(--bg);border-bottom:1px solid var(--rule);padding:0 max(5vw,16px)}
+@media(min-width:900px){nav.toc{position:sticky;top:0}}
+.scroll{overflow-x:auto}
+.toc .scroll{display:flex;gap:4px;align-items:center;max-width:1240px;margin:0 auto;white-space:nowrap}
+.toc a{flex:none;padding:12px 10px;text-decoration:none;color:var(--ink);font-size:15px;border-bottom:3px solid transparent}
+.toc a.done{border-bottom-color:var(--cnn)}
+.toc .prog{margin-left:auto;padding-left:12px;color:var(--mute);font-size:14px;flex:none}
+.cnnT{color:var(--cnn)}.tfT{color:var(--tf)}
+button,select,input{font:inherit;font-size:16px}
+.btn{min-height:44px;padding:8px 16px;border-radius:8px;border:1px solid var(--rule);background:var(--bg);color:var(--ink);cursor:pointer}
+.btn.pri{background:var(--cnn);border-color:var(--cnn);color:#fff}
+.btn.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+button:focus-visible,select:focus-visible,input:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid var(--tf);outline-offset:2px}
+select{min-height:44px;padding:6px 10px;border-radius:8px;border:1px solid var(--rule);background:var(--bg);color:var(--ink)}
+input[type=range]{width:180px;accent-color:var(--cnn);min-height:44px}
+.ctl{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:12px 0}
+.ctl label{display:flex;gap:8px;align-items:center}
+.k{all:unset;cursor:pointer;border-bottom:2px dotted var(--cnn);color:inherit;font-weight:600;padding:0 1px}
+.k:focus-visible{outline:3px solid var(--tf)}
+.pop{position:fixed;z-index:20;max-width:min(360px,calc(100vw - 24px));background:var(--ink);color:var(--bg);padding:12px 14px;border-radius:10px;font-size:15px;line-height:1.5;display:none;box-shadow:0 8px 30px rgba(0,0,0,.25)}
+.pop b{display:block;margin-bottom:4px}
+.two{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(20px,3vw,44px);align-items:start}
+@media(max-width:820px){.two,.pan{grid-template-columns:minmax(0,1fr)}}
+.stage{background:var(--bg);border:1px solid var(--rule);border-radius:12px;padding:16px}
+.alt .stage{background:var(--bg)}
+.stage svg{display:block;width:100%;height:auto;touch-action:none}
+ol.steps{list-style:none;counter-reset:s;padding:0;margin:0 0 1em}
+ol.steps li{counter-increment:s;position:relative;padding:0 0 12px 40px;max-width:70ch}
+ol.steps li::before{content:counter(s);position:absolute;left:0;top:0;width:28px;height:28px;border-radius:50%;background:var(--cnn);color:#fff;font-size:14px;font-weight:600;display:grid;place-items:center}
+ol.steps.tf li::before{background:var(--tf)}
+.mat{display:grid;gap:2px;width:max-content;max-width:100%}
+.mat div{width:clamp(26px,5.4vw,40px);aspect-ratio:1;display:grid;place-items:center;font-size:13px;font-variant-numeric:tabular-nums;border-radius:3px}
+.mat .pad{outline:1px dashed var(--rule);outline-offset:-1px}
+.mat .win{box-shadow:inset 0 0 0 3px var(--tf)}
+.mat .cur{box-shadow:inset 0 0 0 3px var(--tf)}
+.mats{display:flex;flex-wrap:wrap;gap:22px;align-items:flex-start}
+.mats h4{margin:0 0 6px;font-size:14px;font-weight:600;color:var(--mute)}
+.calc{font-family:ui-monospace,Consolas,monospace;font-size:14px;background:var(--soft);padding:10px 12px;border-radius:8px;overflow-x:auto;white-space:nowrap}
+.alt .calc{background:var(--bg)}
+.big{font-family:Spectral,Georgia,serif;font-size:clamp(28px,4vw,40px);line-height:1}
+.note{font-size:14px;color:var(--mute)}
+.quiz{margin-top:20px;border-top:1px solid var(--rule);padding-top:12px}
+.quiz h4{margin:0 0 6px;font-size:16px}
+details{border-bottom:1px solid var(--rule);padding:6px 0}
+summary{cursor:pointer;min-height:36px;display:flex;align-items:center;font-weight:500}
+details p{margin:6px 0 8px;color:var(--mute)}
+.foot{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;margin-top:18px;font-size:15px}
+.foot label{display:flex;gap:8px;align-items:center;min-height:44px;cursor:pointer}
+.foot input{width:20px;height:20px;accent-color:var(--cnn)}
+.tl{display:grid;gap:2px}
+.tl div{display:grid;grid-template-columns:56px 14px minmax(0,1fr);gap:10px;align-items:baseline;padding:7px 0;border-bottom:1px solid var(--rule)}
+.tl i{width:12px;height:12px;border-radius:50%;display:block;transform:translateY(1px)}
+.tl .y{font-variant-numeric:tabular-nums;color:var(--mute)}
+.flow{display:flex;flex-wrap:wrap;gap:8px;align-items:stretch;margin:10px 0 18px}
+.flow span{padding:10px 14px;border-radius:8px;background:var(--soft);font-size:15px}
+.alt .flow span{background:var(--bg)}
+.flow .c{background:var(--cnnS)}.flow .t{background:var(--tfS)}
+.flow em{font-style:normal;align-self:center;color:var(--mute)}
+.attn{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
+.attn button{min-height:44px;padding:4px 12px;border-radius:8px;border:1px solid var(--rule);background:var(--bg);color:var(--ink);cursor:pointer}
+.attn button.sel{background:var(--tf);border-color:var(--tf);color:#fff}
+.bars{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:4px;align-items:end;height:150px;margin-top:10px}
+.bars div{display:flex;flex-direction:column;justify-content:flex-end;align-items:center;height:100%;font-size:12.5px;text-align:center}
+.bars s{display:block;width:100%;background:var(--tf);border-radius:4px 4px 0 0;text-decoration:none}
+.bars small{font-size:13px;color:var(--mute);margin-top:4px;word-break:keep-all}
+.toks{display:flex;flex-wrap:wrap;gap:4px;margin-top:12px}
+.tok{display:flex;flex-direction:column;align-items:center;font-size:12.5px;color:var(--mute);opacity:0;transform:translateY(-8px);transition:opacity .35s,transform .35s}
+.tok.show{opacity:1;transform:none}
+.tok svg{width:44px;height:28px;border:1px solid var(--rule);border-radius:3px;background:#fff}
+.tok .cl{width:44px;height:28px;border-radius:3px;background:var(--tf);color:#fff;display:grid;place-items:center;font-size:12px;font-weight:600}
+.cmp{display:grid;gap:14px}
+.cmp>div{display:grid;grid-template-columns:minmax(0,15em) minmax(0,1fr);gap:12px;align-items:center}
+@media(max-width:600px){.cmp>div{grid-template-columns:minmax(0,1fr)}}
+.cmp .b{display:grid;gap:4px}
+.cmp .b span{display:block;height:20px;border-radius:4px;font-size:13px;color:#fff;padding-left:8px;line-height:20px;white-space:nowrap}
+.legend{display:flex;gap:18px;flex-wrap:wrap;font-size:15px;margin-bottom:12px}
+.legend span::before{content:"";display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;background:var(--c)}
+.dec{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr));gap:16px;margin-top:20px}
+.dec div{border-top:4px solid var(--c);padding-top:10px}
+.dec b{display:block;font-size:17px;margin-bottom:4px}
+.gl{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(320px,100%),1fr));gap:4px 32px;margin-top:14px}
+.gl div{padding:10px 0;border-bottom:1px solid var(--rule)}
+.gl b{display:block}
+#gq{min-height:44px;width:min(420px,100%);padding:8px 12px;border-radius:8px;border:1px solid var(--rule);background:var(--bg);color:var(--ink)}
+.more{font-size:15px}
+.hero .win{animation:slide 9s linear infinite}
+@keyframes slide{0%{transform:translate(0,0)}30%{transform:translate(280px,0)}33.3%{transform:translate(0,80px)}63.3%{transform:translate(280px,80px)}66.6%{transform:translate(0,160px)}96.6%{transform:translate(280px,160px)}100%{transform:translate(0,0)}}
+@media(prefers-reduced-motion:reduce){.hero .win{animation:none}.tok{transition:none}}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9fd3ef"/><stop offset="1" stop-color="#e8f5fb"/></linearGradient>
+<linearGradient id="carG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e63946"/><stop offset="1" stop-color="#a4161a"/></linearGradient>
+<symbol id="scene" viewBox="0 0 320 200">
+<rect width="320" height="132" fill="url(#sky)"/>
+<circle cx="272" cy="34" r="15" fill="#ffd166"/>
+<g fill="#b7c9d3"><rect x="6" y="58" width="38" height="74"/><rect x="48" y="38" width="34" height="94"/><rect x="86" y="72" width="44" height="60"/><rect x="226" y="66" width="40" height="66"/><rect x="270" y="84" width="46" height="48"/></g>
+<g fill="#d7e3ea"><rect x="54" y="46" width="6" height="8"/><rect x="68" y="46" width="6" height="8"/><rect x="54" y="62" width="6" height="8"/><rect x="68" y="62" width="6" height="8"/><rect x="12" y="66" width="6" height="8"/><rect x="26" y="66" width="6" height="8"/><rect x="232" y="74" width="6" height="8"/><rect x="246" y="74" width="6" height="8"/></g>
+<rect y="124" width="320" height="14" fill="#d5d9dc"/>
+<rect y="138" width="320" height="62" fill="#6b7280"/>
+<g fill="#f1f3f4"><rect x="10" y="186" width="30" height="4"/><rect x="70" y="186" width="30" height="4"/><rect x="130" y="186" width="30" height="4"/><rect x="190" y="186" width="30" height="4"/><rect x="250" y="186" width="30" height="4"/></g>
+<ellipse cx="90" cy="178" rx="62" ry="4" fill="#4b5563"/>
+<path d="M54 141 L66 122 Q70 118 76 118 L112 118 Q118 118 122 123 L134 141 Z" fill="#a4161a"/>
+<path d="M64 139 L72 125 Q74 122 78 122 L94 122 L94 139 Z M98 139 L98 122 L110 122 Q114 122 117 126 L126 139 Z" fill="#cde8f6"/>
+<rect x="28" y="138" width="124" height="30" rx="9" fill="url(#carG)"/>
+<rect x="28" y="150" width="124" height="3" fill="#7a1014" opacity=".5"/>
+<rect x="142" y="145" width="9" height="6" rx="2" fill="#ffe08a"/>
+<circle cx="58" cy="168" r="12" fill="#1f2937"/><circle cx="58" cy="168" r="5" fill="#9ca3af"/>
+<circle cx="124" cy="168" r="12" fill="#1f2937"/><circle cx="124" cy="168" r="5" fill="#9ca3af"/>
+<ellipse cx="211" cy="179" rx="14" ry="3" fill="#4b5563"/>
+<rect x="204" y="144" width="7" height="34" rx="2" fill="#264653"/><rect x="212" y="144" width="7" height="34" rx="2" fill="#1d3640"/>
+<rect x="201" y="107" width="20" height="40" rx="6" fill="#2a9d8f"/>
+<rect x="198" y="110" width="5" height="28" rx="2" fill="#238176"/><rect x="219" y="110" width="5" height="28" rx="2" fill="#238176"/>
+<circle cx="211" cy="99" r="8.5" fill="#8d5524"/><path d="M202.5 97 Q211 86 219.5 97 Z" fill="#2b2118"/>
+<ellipse cx="266" cy="178" rx="26" ry="3" fill="#4b5563"/>
+<path d="M243 156 Q236 148 239 143" stroke="#8b4513" stroke-width="3" fill="none" stroke-linecap="round"/>
+<ellipse cx="262" cy="158" rx="20" ry="9" fill="#a0522d"/>
+<g fill="#8b4513"><rect x="246" y="162" width="5" height="15" rx="2"/><rect x="255" y="163" width="5" height="14" rx="2"/><rect x="266" y="163" width="5" height="14" rx="2"/><rect x="275" y="162" width="5" height="15" rx="2"/></g>
+<circle cx="284" cy="150" r="8" fill="#a0522d"/><path d="M280 144 L284 138 L287 145 Z" fill="#6b3410"/><rect x="288" y="150" width="6" height="4" rx="2" fill="#a0522d"/><circle cx="286" cy="148" r="1.3" fill="#111"/>
+</symbol></defs></svg>
+
+<header class="band hero">
+<div class="wrap">
+<h1>CNN, YOLO và Transformer nhìn ảnh thế nào</h1>
+<p class="lead">Cùng một bức ảnh, hai cách nhìn khác nhau. Trang này đi từ tổng quan đến chi tiết, mỗi bước có hình để bấm thử. Chữ có gạch chấm là từ khóa, bấm vào để xem giải thích.</p>
+<div class="pan">
+<figure>
+<svg viewBox="0 0 320 200" role="img" aria-label="Ảnh đường phố với một ô cửa sổ nhỏ trượt dần qua ảnh"><use href="#scene" width="320" height="200"/><rect class="win" x="0" y="0" width="40" height="40" fill="rgba(29,43,216,.18)" stroke="#1d2bd8" stroke-width="2.5"/></svg>
+<figcaption><b style="color:#1d2bd8">CNN (YOLO dùng cái này)</b>Nhìn qua một ô cửa sổ nhỏ, trượt dần khắp ảnh. Tầng sau gộp kết quả tầng trước nên mới dần thấy được vật lớn.</figcaption>
+</figure>
+<figure>
+<svg viewBox="0 0 320 200" role="img" aria-label="Ảnh đường phố được cắt thành 16 mảnh, mảnh chứa xe nối đường tới các mảnh khác"><use href="#scene" width="320" height="200"/><g id="heroTf"></g></svg>
+<figcaption><b style="color:#c2410c">Transformer (ViT, DETR, RT-DETR)</b>Cắt ảnh thành mảnh. Ngay từ tầng đầu, mỗi mảnh "hỏi" tất cả các mảnh khác xem mảnh nào liên quan tới mình.</figcaption>
+</figure>
+</div>
+<p class="take"><b>Tóm lại:</b> CNN nhìn cục bộ rồi gộp dần, Transformer nhìn toàn cục ngay từ đầu. YOLO là bộ phát hiện vật thể xây trên CNN. DETR và RT-DETR là bộ phát hiện vật thể xây trên Transformer.</p>
+</div>
+</header>
+
+<nav class="toc" aria-label="Mục lục"><div class="scroll" id="toc">
+<a href="#ban-do">Bản đồ</a><a href="#anh">1 · Ảnh là số</a><a href="#cnn">2 · CNN</a><a href="#yolo">3 · YOLO</a><a href="#attention">4 · Attention</a><a href="#vit">5 · ViT</a><a href="#detr">6 · DETR</a><a href="#chon">7 · Chọn model</a><a href="#tu-khoa">Từ khóa</a><span class="prog" id="prog"></span>
+</div></nav>
+
+<!-- 0 MAP -->
+<section class="band" id="ban-do"><div class="wrap two">
+<div>
+<h2>Mọi model thị giác đều gồm hai nửa</h2>
+<p>Nửa đầu là <button class="k" data-k="backbone">backbone</button>, biến ảnh thành đặc trưng (các con số mô tả "trong ảnh có gì, ở đâu"). Nửa sau là <button class="k" data-k="head">head</button>, đọc đặc trưng đó để trả lời câu hỏi cụ thể.</p>
+<div class="flow"><span>Ảnh</span><em>→</em><span class="c">Backbone CNN<br><small>ResNet, CSPDarknet…</small></span><em>hoặc</em><span class="t">Backbone Transformer<br><small>ViT, Swin…</small></span><em>→</em><span>Head</span></div>
+<p>Head quyết định bài toán:</p>
+<ol class="steps">
+<li><b>Phân loại (classification):</b> cả ảnh là gì? Ví dụ "ảnh có chó". ViT gốc làm bài này.</li>
+<li><b>Phát hiện vật thể (detection):</b> có những vật gì, nằm ở <button class="k" data-k="bbox">box</button> nào? YOLO, DETR, RT-DETR làm bài này.</li>
+<li><b>Phân đoạn (segmentation):</b> từng pixel thuộc vật nào? Không đi sâu ở trang này.</li>
+</ol>
+<p>Vì vậy câu hỏi "YOLO hay Transformer" thật ra là: <b>bộ phát hiện dựa trên CNN</b> (họ YOLO) hay <b>bộ phát hiện dựa trên Transformer</b> (họ DETR). Ranh giới đang mờ dần: YOLO đời mới cũng thêm attention, RT-DETR vẫn dùng backbone CNN.</p>
+</div>
+<div>
+<h3 style="margin-top:0">Dòng thời gian</h3>
+<div class="tl" id="tl"></div>
+<p class="note">Năm theo lần công bố bài báo hoặc bản phát hành đầu tiên.</p>
+</div>
+</div></section>
+
+<!-- 1 IMAGE -->
+<section class="band alt" id="anh"><div class="wrap two">
+<div>
+<h2>Bước 1: với máy, ảnh chỉ là một bảng số</h2>
+<ol class="steps">
+<li>Ảnh được chia thành lưới ô vuông nhỏ gọi là <button class="k" data-k="pixel">pixel</button>.</li>
+<li>Ảnh màu có 3 <button class="k" data-k="kenh">kênh</button> R, G, B. Mỗi pixel là 3 số từ 0 đến 255 cho biết lượng đỏ, xanh lá và xanh dương.</li>
+<li>Gộp lại, ảnh là một khối số cao × rộng × kênh, gọi là <button class="k" data-k="tensor">tensor</button>. Quả táo bên cạnh là 8 × 8 × 3 = 192 số.</li>
+<li>Một ảnh 640 × 640 đưa vào YOLO là 640 × 640 × 3 = <b>1.228.800 số</b>. Việc của model là biến đống số đó thành "có xe hơi ở góc trái".</li>
+</ol>
+<p>Bấm từng kênh để xem bảng số của kênh đó. Kênh R của phần quả táo có số lớn (nhiều đỏ), kênh G của chiếc lá có số lớn.</p>
+<p class="more">Đọc thêm trong second brain: <a href="https://github.com/haihpse150218/My-second-braind/blob/HEAD/vaults/ivp/tich-chap-2d.md">ivp/tich-chap-2d</a></p>
+</div>
+<div class="stage">
+<div class="ctl" id="chBtns"></div>
+<div class="mat" id="apple" style="grid-template-columns:repeat(8,auto)"></div>
+<p class="note" id="appleNote" style="margin-top:10px"></p>
+</div>
+</div>
+<div class="wrap quiz"><h4>Tự kiểm tra</h4>
+<details><summary>Ảnh xám 100 × 100 có bao nhiêu số?</summary><p>10.000 số, vì ảnh xám chỉ có 1 kênh. Nếu là ảnh màu thì gấp 3, tức 30.000 số.</p></details>
+<details><summary>Vì sao không đưa thẳng 1,2 triệu số vào một mạng nơ-ron thường (fully-connected)?</summary><p>Mỗi nơ-ron phải nối tới 1,2 triệu đầu vào nên số tham số cực lớn. Mạng cũng không biết pixel nào nằm cạnh pixel nào. CNN và Transformer là hai cách giải quyết chuyện này.</p></details>
+<div class="foot"><label><input type="checkbox" id="done-anh" data-sec="anh"> Mình đã hiểu chương này</label></div>
+</div></section>
+
+<!-- 2 CNN -->
+<section class="band" id="cnn"><div class="wrap">
+<h2>Bước 2: CNN, cửa sổ nhỏ trượt khắp ảnh</h2>
+<div class="two">
+<div>
+<ol class="steps">
+<li>Lấy một <button class="k" data-k="kernel">kernel</button> 3 × 3, tức 9 con số.</li>
+<li>Đặt nó lên góc trên trái của ảnh, nhân từng cặp số chồng lên nhau rồi cộng 9 tích lại. Ra 1 số. Phép này gọi là <button class="k" data-k="conv">tích chập</button>.</li>
+<li>Trượt kernel sang phải một <button class="k" data-k="stride">stride</button> rồi làm lại, hết hàng thì xuống hàng.</li>
+<li>Các số thu được xếp thành một ảnh mới gọi là <button class="k" data-k="fmap">feature map</button>. Chỗ nào ảnh giống "mẫu" của kernel thì số lớn.</li>
+</ol>
+<p>Ảnh mẫu bên cạnh có một khối sáng (9) trên nền tối (0). Chọn kernel <b>Cạnh dọc</b> rồi bấm Chạy: feature map chỉ sáng ở đường biên dọc. Đổi sang <b>Cạnh ngang</b> thì sáng ở biên ngang. Số âm (cam) là cạnh theo chiều ngược lại.</p>
+<p><b>Điểm mấu chốt:</b> ở xử lý ảnh cổ điển người ta tự viết số trong kernel. Trong CNN, máy <b>tự học</b> các số đó từ dữ liệu, và mỗi tầng có hàng chục đến hàng trăm kernel.</p>
+</div>
+<div class="stage">
+<div class="ctl">
+<label>Kernel <select id="kSel"><option value="v">Cạnh dọc</option><option value="h">Cạnh ngang</option><option value="b">Làm mờ</option><option value="s">Làm nét</option></select></label>
+<label>Padding <select id="pSel"><option value="0">0</option><option value="1">1</option></select></label>
+<label>Stride <select id="sSel"><option value="1">1</option><option value="2">2</option></select></label>
+</div>
+<div class="mats">
+<div><h4>Ảnh vào</h4><div class="mat" id="cIn"></div></div>
+<div><h4>Kernel</h4><div class="mat" id="cK"></div></div>
+<div><h4>Feature map</h4><div class="mat" id="cOut"></div></div>
+</div>
+<div class="ctl"><button class="btn" id="cPrev">Lùi</button><button class="btn pri" id="cPlay">Chạy</button><button class="btn" id="cNext">Bước tiếp</button><button class="btn" id="cAll">Tính hết</button></div>
+<div class="calc" id="cCalc"></div>
+<p class="note" id="cSize" style="margin-top:8px"></p>
+</div>
+</div>
+
+<h3>Sau tích chập: ReLU rồi pooling</h3>
+<div class="two">
+<div>
+<ol class="steps">
+<li><button class="k" data-k="relu">ReLU</button> đổi mọi số âm thành 0. Nó là một <b>hàm kích hoạt</b> (activation). Nếu thiếu bước phi tuyến này thì chồng 100 tầng tích chập cũng chỉ bằng một tầng.</li>
+<li><button class="k" data-k="pool">Max pooling</button> 2 × 2 giữ số lớn nhất trong mỗi ô 2 × 2, ảnh nhỏ đi một nửa. Model đỡ tốn tính toán và không quá nhạy khi vật dịch đi vài pixel.</li>
+<li>Thêm <button class="k" data-k="padding">padding</button> (viền số 0) để kernel đặt được cả ở mép ảnh, giữ kích thước feature map. Thử đổi Padding thành 1 ở trên.</li>
+</ol>
+<p>Một khối CNN điển hình: <b>Conv → BatchNorm → ReLU → Pool</b>, lặp nhiều lần. Số kernel thường tăng gấp đôi mỗi khối (32 → 64 → 128) trong khi ảnh nhỏ dần.</p>
+</div>
+<div class="stage"><div class="mats">
+<div><h4>Sau ReLU</h4><div class="mat" id="cRelu"></div></div>
+<div><h4>Sau max pool 2×2</h4><div class="mat" id="cPool"></div></div>
+</div></div>
+</div>
+
+<h3>Vì sao phải chồng nhiều tầng: receptive field</h3>
+<div class="two">
+<div>
+<p>Một nơ-ron ở tầng 1 chỉ "thấy" vùng 3 × 3 pixel, quá nhỏ để nhận ra một chiếc xe. Nơ-ron ở tầng 2 đọc 3 × 3 ô của tầng 1, mỗi ô lại thấy 3 × 3 pixel, nên nó thấy vùng 5 × 5. Vùng nhìn thấy này gọi là <button class="k" data-k="rf">receptive field</button>.</p>
+<p>Với kernel 3 × 3, stride 1, sau L tầng vùng nhìn thấy là <b>(2L + 1) × (2L + 1)</b>. Pooling và stride 2 làm vùng này lớn nhanh hơn nhiều. Vì vậy tầng nông học cạnh và góc, tầng giữa học bánh xe hay mắt, tầng sâu học "xe hơi" hay "khuôn mặt".</p>
+<p><b>Điểm yếu cần nhớ</b> (để hiểu vì sao Transformer ra đời): muốn liên hệ hai vùng xa nhau trong ảnh, CNN phải đi qua rất nhiều tầng.</p>
+<p class="more">Đọc thêm: <a href="https://github.com/haihpse150218/My-second-braind/blob/HEAD/vaults/dl/phep-tich-chap.md">phep-tich-chap</a> · <a href="https://github.com/haihpse150218/My-second-braind/blob/HEAD/vaults/dl/filter-va-feature-map.md">filter-va-feature-map</a> · <a href="https://github.com/haihpse150218/My-second-braind/blob/HEAD/vaults/dl/pooling.md">pooling</a> · <a href="https://github.com/haihpse150218/My-second-braind/blob/HEAD/vaults/dl/kien-truc-cnn-4-tang.md">kien-truc-cnn-4-tang</a></p>
+</div>
+<div class="stage">
+<div class="ctl"><label for="rf">Số tầng 3 × 3</label><input type="range" id="rf" min="1" max="5" value="1"><span class="big" id="rfV"></span></div>
+<div class="mat" id="rfG" style="grid-template-columns:repeat(11,auto)"></div>
+</div>
+</div>
+<div class="quiz"><h4>Tự kiểm tra</h4>
+<details><summary>Ảnh 7 × 7, kernel 3 × 3, padding 0, stride 1. Feature map lớn bao nhiêu?</summary><p>5 × 5. Công thức: ⌊(N + 2P − K) / S⌋ + 1 = (7 + 0 − 3)/1 + 1 = 5.</p></details>
+<details><summary>Một tầng có 64 kernel 3 × 3 nhận ảnh 3 kênh. Có bao nhiêu tham số?</summary><p>Mỗi kernel thật ra là 3 × 3 × 3 = 27 số (một lớp cho mỗi kênh vào), cộng 1 bias = 28. Nhân 64 kernel ra 1.792 tham số. Rất ít so với fully-connected, nhờ cùng một kernel được dùng lại ở mọi vị trí (chia sẻ trọng số).</p></details>
+<details><summary>Vì sao CNN học tốt cả khi ít dữ liệu?</summary><p>Kiến trúc đã có sẵn hai giả định đúng với ảnh: pixel gần nhau liên quan nhau, và một mẫu (vd. cạnh) ở đâu cũng là mẫu đó. Đây gọi là inductive bias.</p></details>
+<div class="foot"><label><input type="checkbox" id="done-cnn" data-sec="cnn"> Mình đã hiểu chương này</label></div>
+</div>
+</div></section>
+
+<!-- 3 YOLO -->
+<section class="band alt" id="yolo"><div class="wrap">
+<h2>Bước 3: YOLO, nhìn một lần là ra hết các box</h2>
+<div class="two">
+<div>
+<p>YOLO = <i>You Only Look Once</i> (Redmon và cộng sự, 2016). Trước đó, các <button class="k" data-k="twostage">detector hai giai đoạn</button> như Faster R-CNN đề xuất vùng trước rồi mới phân loại từng vùng. YOLO là <button class="k" data-k="onestage">detector một giai đoạn</button>: chạy mạng một lần là ra tất cả box.</p>
+<ol class="steps">
+<li>Cho ảnh qua backbone CNN, ra feature map nhỏ.</li>
+<li>Coi feature map như lưới S × S phủ lên ảnh. Ô nào chứa <b>tâm</b> của vật thì ô đó chịu trách nhiệm dự đoán vật đó.</li>
+<li>Mỗi ô dự đoán B box. Mỗi box gồm 5 số: x, y, w, h và <button class="k" data-k="conf">confidence</button>. Mỗi ô còn dự đoán xác suất cho C lớp.</li>
+<li>Đầu ra là tensor S × S × (B·5 + C). YOLOv1 dùng S = 7, B = 2, C = 20 nên ra 7 × 7 × 30.</li>
+<li>Bỏ box confidence thấp, rồi chạy <button class="k" data-k="nms">NMS</button> để xoá box trùng.</li>
+</ol>
+<p>Đổi kích thước lưới để xem ô nào chịu trách nhiệm cho từng vật.</p>
+</div>
+<div class="stage">
+<div class="ctl"><label>Lưới S <select id="gS"><option>3</option><option>5</option><option selected>7</option><option>13</option></select></label></div>
+<svg viewBox="0 0 320 200" id="yg" role="img" aria-label="Lưới YOLO phủ lên ảnh, ô chứa tâm mỗi vật được tô màu"><use href="#scene" width="320" height="200"/><g id="ygO"></g></svg>
+<div class="calc" id="gT" style="margin-top:10px"></div>
+<p class="note" id="gInfo" style="margin-top:8px"></p>
+</div>
+</div>
+
+<h3>IoU: hai box trùng nhau bao nhiêu?</h3>
+<div class="two">
+<div>
+<p><button class="k" data-k="iou">IoU</button> = diện tích phần giao ÷ diện tích phần hợp. Bằng 0 khi hai box không chạm nhau, bằng 1 khi trùng khít.</p>
+<p>IoU dùng ở ba chỗ: chấm điểm box dự đoán so với box thật khi train; NMS dùng để biết hai box có cùng chỉ một vật không; và <button class="k" data-k="map">mAP</button> dùng làm ngưỡng tính đúng/sai (thường 0,5).</p>
+<p><b>Kéo box cam</b> để xem IoU thay đổi.</p>
+</div>
+<div class="stage">
+<svg viewBox="0 0 320 200" id="iouS" role="img" aria-label="Hai box có thể kéo, phần giao được tô đậm"><rect width="320" height="200" fill="var(--soft)"/><g id="iouG"></g></svg>
+<p style="margin:10px 0 0"><span class="big" id="iouV"></span> <span id="iouT"></span></p>
+</div>
+</div>
+
+<h3>NMS: dọn các box trùng</h3>
+<div class="two">
+<div>
+<p>Nhiều ô và nhiều <button class="k" data-k="anchor">anchor</button> cùng thấy một chiếc xe nên model ra nhiều box gần giống nhau. NMS dọn chúng:</p>
+<ol class="steps">
+<li>Xếp box theo confidence từ cao xuống thấp.</li>
+<li>Giữ box cao nhất.</li>
+<li>Xoá mọi box <b>cùng lớp</b> có IoU với nó lớn hơn ngưỡng.</li>
+<li>Lặp lại với box cao nhất còn lại.</li>
+</ol>
+<p>NMS là bước thủ công nằm ngoài mạng, có ngưỡng phải chỉnh tay và tốn thời gian khi cảnh đông vật. Đây là thứ DETR muốn bỏ đi (bước 6).</p>
+</div>
+<div class="stage">
+<svg viewBox="0 0 320 200" id="nmsS" role="img" aria-label="Các box dự đoán trên ảnh, box giữ lại nét liền, box bị xoá mờ đi"><use href="#scene" width="320" height="200"/><g id="nmsG"></g></svg>
+<div class="ctl"><button class="btn pri" id="nStep">Bước tiếp</button><button class="btn" id="nAll">Chạy hết</button><button class="btn" id="nReset">Làm lại</button><label>Ngưỡng IoU <input type="range" id="nTh" min="0.3" max="0.8" step="0.05" value="0.5"><b id="nThV"></b></label></div>
+<p class="note" id="nLog"></p>
+</div>
+</div>
+
+<h3>Kiến trúc YOLO hiện đại</h3>
+<div class="flow"><span class="c"><b>Backbone</b><br>CNN trích đặc trưng (CSPDarknet…)</span><em>→</em><span class="c"><b>Neck</b><br>FPN/PAN trộn 3 tỷ lệ</span><em>→</em><span class="c"><b>Head</b><br>box + lớp ở mỗi tỷ lệ</span><em>→</em><span>NMS</span><em>→</em><span>Kết quả</span></div>
+<p><button class="k" data-k="neck">Neck</button> dùng ý tưởng <button class="k" data-k="fpn">FPN</button>: feature map nhỏ (tầng sâu) để bắt vật to, feature map lớn (tầng nông) để bắt vật nhỏ. Từ YOLOv8 (2023), head chuyển sang anchor-free: dự đoán thẳng box thay vì độ lệch so với anchor. YOLOv10 (2024) còn bỏ được NMS khi suy luận.</p>
+<p class="more">Đọc thêm: <a href="https://github.com/haihpse150218/My-second-braind/blob/HEAD/vaults/dl/yolo-ssd.md">yolo-ssd</a> · <a href="https://github.com/haihpse150218/My-second-braind/blob/HEAD/vaults/dl/anchor-box.md">anchor-box</a> · <a href="https://github.com/haihpse150218/My-second-braind/blob/HEAD/vaults/dl/iou-nms-map.md">iou-nms-map</a> · <a href="https://github.com/haihpse150218/My-second-braind/blob/HEAD/vaults/dl/fpn.md">fpn</a></p>
+<div class="quiz"><h4>Tự kiểm tra</h4>
+<details><summary>YOLOv1 với S = 7, B = 2, nhưng phát hiện 80 lớp (COCO) thì đầu ra là gì?</summary><p>7 × 7 × (2·5 + 80) = 7 × 7 × 90.</p></details>
+<details><summary>Nếu đặt ngưỡng NMS quá thấp (vd. 0,3) thì chuyện gì xảy ra ở cảnh đông người?</summary><p>Hai người đứng sát nhau có box chồng lên nhau, IoU dễ vượt 0,3, nên NMS xoá nhầm một người. Ngưỡng quá cao thì lại để sót box trùng.</p></details>
+<details><summary>Vì sao YOLO nhanh hơn Faster R-CNN?</summary><p>Faster R-CNN chạy phần phân loại riêng cho từng vùng đề xuất. YOLO dự đoán tất cả box trong một lần chạy mạng.</p></details>
+<div class="foot"><label><input type="checkbox" id="done-yolo" data-sec="yolo"> Mình đã hiểu chương này</label></div>
+</div>
+</div></section>
+
+<!-- 4 ATTENTION -->
+<section class="band" id="attention"><div class="wrap">
+<h2>Bước 4: attention, mỗi phần tử tự chọn nên nhìn ai</h2>
+<p>Transformer (Vaswani và cộng sự, 2017, bài "Attention Is All You Need") sinh ra để dịch câu chữ. Hiểu nó trên câu trước sẽ dễ hơn, rồi bước 5 mới chuyển sang ảnh.</p>
+<div class="two">
+<div>
+<p>Đọc câu: <i>"Con mèo không băng qua đường vì nó quá sợ."</i> Muốn hiểu "nó" là gì, phải nhìn sang "mèo", một từ ở xa. Đổi đuôi câu thành "quá rộng" thì "nó" lại là "đường". <button class="k" data-k="attention">Attention</button> làm đúng việc này:</p>
+<ol class="steps tf">
+<li>Mỗi từ (<button class="k" data-k="token">token</button>) được biến thành một vector số (<button class="k" data-k="embedding">embedding</button>).</li>
+<li>Từ mỗi vector tạo ra 3 vector: <button class="k" data-k="qkv">Query, Key, Value</button>. Giống thư viện: Query là câu mình hỏi, Key là nhãn trên gáy sách, Value là nội dung sách.</li>
+<li>Lấy Query của "nó" nhân vô hướng với Key của từng từ, ra một <b>điểm</b>: càng hợp càng cao. Chia điểm cho <button class="k" data-k="sqrtd">√d_k</button>.</li>
+<li>Cho các điểm qua <button class="k" data-k="softmax">softmax</button> để thành tỷ lệ cộng lại 100%.</li>
+<li>Đầu ra của "nó" = tổng các Value theo đúng tỷ lệ đó. Giờ vector của "nó" đã chứa thông tin của "mèo".</li>
+</ol>
+<div class="calc">Attention(Q, K, V) = softmax( Q·Kᵀ / √d_k ) · V</div>
+</div>
+<div class="stage">
+<div class="ctl"><button class="btn on" id="endA">…vì nó quá sợ</button><button class="btn" id="endB">…vì nó quá rộng</button></div>
+<div class="ctl"><button class="btn on" id="h1">Head 1 · nghĩa</button><button class="btn" id="h2">Head 2 · vị trí</button></div>
+<p class="note" style="margin:0">Bấm một từ để xem từ đó chú ý tới các từ khác bao nhiêu.</p>
+<div class="attn" id="aw"></div>
+<div class="bars" id="ab"></div>
+<p class="note" id="aNote" style="margin-top:10px"></p>
+<p class="note">Số liệu minh họa do trang này đặt ra, không đo từ model thật.</p>
+</div>
+</div>
+
+<h3>Ghép lại thành một block Transformer</h3>
+<div class="two">
+<div>
+<ol class="steps tf">
+<li><b>Cộng thông tin vị trí.</b> Attention coi các token như một túi, không biết thứ tự: "chó đuổi mèo" và "mèo đuổi chó" giống nhau. Nên phải cộng <button class="k" data-k="pe">positional encoding</button> vào embedding.</li>
+<li><b>Multi-head self-attention.</b> Chạy nhiều attention song song (<button class="k" data-k="mha">multi-head</button>), mỗi head học một kiểu quan hệ. Thử đổi Head 1 và Head 2 ở hình trên. Vì token chú ý tới chính chuỗi của nó nên gọi là <button class="k" data-k="selfatt">self-attention</button>.</li>
+<li><b>Add & Norm.</b> Cộng đầu vào vào đầu ra (giống ResNet) rồi chuẩn hoá (<button class="k" data-k="addnorm">Add & Norm</button>).</li>
+<li><b>Feed-forward.</b> Một mạng 2 lớp nhỏ (<button class="k" data-k="ffn">FFN</button>) xử lý riêng từng token, rồi Add & Norm lần nữa.</li>
+<li>Chồng N block như vậy thành <button class="k" data-k="encoder">encoder</button>. Phía sinh kết quả là <button class="k" data-k="decoder">decoder</button>.</li>
+</ol>
+</div>
+<div>
+<div class="flow" style="flex-direction:column;align-items:stretch"><span class="t">Token + positional encoding</span><span class="t"><b>Multi-head self-attention</b>: mọi token nhìn mọi token</span><span>Add & Norm</span><span class="t"><b>Feed-forward</b>: từng token tự xử lý</span><span>Add & Norm</span><span style="text-align:center">× N block</span></div>
+<p><b>So với CNN:</b> chỉ một tầng attention là token nào cũng nối được với token nào, dù xa đến đâu. Đổi lại, n token cần n × n phép so sánh.</p>
+<p class="more">Đọc thêm: <a href="https://github.com/haihpse150218/My-second-braind/blob/HEAD/vaults/dl/attention-qkv.md">attention-qkv</a> · <a href="https://github.com/haihpse150218/My-second-braind/blob/HEAD/vaults/dl/multi-head-attention.md">multi-head-attention</a> · <a href="https://github.com/haihpse150218/My-second-braind/blob/HEAD/vaults/dl/positional-encoding.md">positional-encoding</a> · <a href="https://github.com/haihpse150218/My-second-braind/blob/HEAD/vaults/dl/transformer-block.md">transformer-block</a></p>
+</div>
+</div>
+<div class="quiz"><h4>Tự kiểm tra</h4>
+<details><summary>Q, K, V từ đâu ra?</summary><p>Nhân embedding của token với 3 ma trận trọng số W_Q, W_K, W_V. Ba ma trận này được học khi train.</p></details>
+<details><summary>Bỏ positional encoding đi thì sao?</summary><p>Đảo thứ tự các token thì kết quả vẫn y nguyên (chỉ đảo thứ tự theo). Model không phân biệt được "chó đuổi mèo" và "mèo đuổi chó". Với ảnh, model không biết mảnh nào ở trên, mảnh nào ở dưới.</p></details>
+<details><summary>Câu dài gấp đôi thì phần attention tốn gấp mấy?</summary><p>Khoảng gấp 4, vì số cặp so sánh là n².</p></details>
+<div class="foot"><label><input type="checkbox" id="done-attention" data-sec="attention"> Mình đã hiểu chương này</label></div>
+</div>
+</div></section>
+
+<!-- 5 ViT -->
+<section class="band alt" id="vit"><div class="wrap">
+<h2>Bước 5: ViT, coi ảnh như một câu gồm các mảnh</h2>
+<p>Vision Transformer (Dosovitskiy và cộng sự, 2020, bài "An Image is Worth 16×16 Words") trả lời câu hỏi: nếu mảnh ảnh là "từ" thì dùng nguyên Transformer cho ảnh được không? Được, nếu có đủ dữ liệu.</p>
+<div class="two">
+<div>
+<ol class="steps tf">
+<li>Cắt ảnh thành các <button class="k" data-k="patch">patch</button> vuông. ViT-Base: ảnh 224 × 224, patch 16 × 16, ra 14 × 14 = <b>196 patch</b>.</li>
+<li>Duỗi mỗi patch thành một dãy 16 × 16 × 3 = 768 số, rồi nhân với một ma trận học được để ra embedding. Mỗi patch giờ là một token.</li>
+<li>Thêm một token đặc biệt <button class="k" data-k="cls">[CLS]</button> vào đầu chuỗi, cộng thêm vị trí (position embedding) cho từng token.</li>
+<li>Cho 197 token qua encoder Transformer y như bước 4.</li>
+<li>Lấy vector của [CLS] ở cuối, đưa qua một lớp nhỏ để phân loại cả ảnh.</li>
+</ol>
+<p>Bấm <b>Cắt thành chuỗi</b> để xem ảnh biến thành token. Rồi bấm vào một mảnh trên ảnh, và đổi qua lại giữa hai chế độ để so ViT với CNN.</p>
+</div>
+<div class="stage">
+<div class="ctl">
+<label>Lưới <select id="vP"><option value="2">2 × 2</option><option value="4" selected>4 × 4</option><option value="8">8 × 8</option></select></label>
+<button class="btn pri" id="vCut">Cắt thành chuỗi</button>
+</div>
+<div class="ctl"><button class="btn on" id="mV">ViT: self-attention</button><button class="btn" id="mC">CNN: tầng đầu</button></div>
+<svg viewBox="0 0 320 200" id="vS" role="img" aria-label="Ảnh chia thành patch, độ đậm cho biết mảnh được chọn chú ý tới các mảnh khác bao nhiêu"><use href="#scene" width="320" height="200"/><g id="vG"></g></svg>
+<p class="note" id="vNote" style="margin:8px 0 0"></p>
+<div class="toks" id="vT"></div>
+</div>
+</div>
+
+<h3>Ảnh càng lớn, attention càng đắt</h3>
+<div class="two">
+<div>
+<p>Số token N = (cạnh ảnh ÷ cạnh patch)². Attention so mọi cặp nên tốn khoảng N². Ảnh 224 ra 196 token, nhưng ảnh 640 (cỡ YOLO hay dùng) với patch 16 ra 1.600 token và 2,56 triệu cặp ở <b>mỗi</b> head của <b>mỗi</b> tầng.</p>
+<p>Đây là lý do detector Transformer không chạy attention thẳng trên ảnh lớn. Swin Transformer (2021) chỉ cho attention trong cửa sổ cục bộ. RT-DETR chỉ chạy attention trên feature map nhỏ nhất. Cả hai đều là cách mượn lại tính "cục bộ" của CNN.</p>
+</div>
+<div class="stage">
+<div class="ctl"><label>Ảnh <select id="zI"><option>224</option><option>384</option><option selected>640</option></select></label><label>Patch <select id="zP"><option selected>16</option><option>32</option></select></label></div>
+<div id="zOut"></div>
+</div>
+</div>
+
+<h3>CNN và ViT khác nhau ở đâu</h3>
+<div class="two">
+<div>
+<p>CNN có sẵn <button class="k" data-k="bias">inductive bias</button>: nó "biết trước" pixel gần nhau thì liên quan. ViT gần như không giả định gì, phải tự học cả chuyện đó từ dữ liệu.</p>
+<p>Hệ quả, theo bài báo ViT gốc: chỉ train trên ImageNet (khoảng 1,3 triệu ảnh) thì ViT thua ResNet cỡ tương đương. <button class="k" data-k="pretrain">Pretrain</button> trên tập lớn hơn nhiều (ImageNet-21k, JFT-300M) thì ViT vượt lên. DeiT (2021) sau đó cho thấy train được trên ImageNet nếu dùng augmentation mạnh và distillation.</p>
+<p><b>Bài học thực tế:</b> gần như không ai train ViT từ đầu. Hãy lấy checkpoint đã pretrain rồi fine-tune.</p>
+<p class="more">Đọc thêm: <a href="https://github.com/haihpse150218/My-second-braind/blob/HEAD/vaults/dl/vit.md">vit</a></p>
+</div>
+<div class="cmp" id="cv"></div>
+</div>
+<div class="quiz"><h4>Tự kiểm tra</h4>
+<details><summary>Ảnh 384 × 384, patch 16 × 16. Có bao nhiêu token tính cả [CLS]?</summary><p>(384/16)² = 24² = 576 patch, cộng [CLS] là 577 token.</p></details>
+<details><summary>Ở tầng đầu, ViT và CNN khác nhau thế nào về vùng nhìn thấy?</summary><p>CNN tầng đầu chỉ thấy 3 × 3 pixel. ViT tầng đầu thì mỗi patch đã có thể chú ý tới mọi patch khác trong ảnh.</p></details>
+<details><summary>Dự án có 2.000 ảnh, không có model pretrained phù hợp. Chọn ResNet hay ViT train từ đầu?</summary><p>ResNet (CNN). Với ít dữ liệu, inductive bias của CNN giúp nhiều. Nếu có ViT pretrained thì fine-tune ViT cũng là lựa chọn tốt.</p></details>
+<div class="foot"><label><input type="checkbox" id="done-vit" data-sec="vit"> Mình đã hiểu chương này</label></div>
+</div>
+</div></section>
+
+<!-- 6 DETR -->
+<section class="band" id="detr"><div class="wrap">
+<h2>Bước 6: DETR và RT-DETR, phát hiện vật thể kiểu Transformer</h2>
+<p>DETR (Carion và cộng sự, Facebook AI, 2020) là <i>DEtection TRansformer</i>. Nó coi detection là bài toán "đoán ra một <b>tập hợp</b> vật thể", không cần anchor, không cần NMS.</p>
+<div class="flow"><span class="c"><b>Backbone CNN</b><br>ResNet ra feature map</span><em>→</em><span class="t"><b>Encoder</b><br>self-attention giữa các vị trí</span><em>→</em><span class="t"><b>Decoder</b><br>N object query hỏi ảnh</span><em>→</em><span><b>FFN</b><br>mỗi query: lớp + box hoặc ∅</span></div>
+<div class="two">
+<div>
+<ol class="steps tf">
+<li>Backbone CNN biến ảnh thành feature map, duỗi ra thành chuỗi token và cộng vị trí. (DETR vẫn dùng CNN, chỉ thay phần head.)</li>
+<li>Encoder cho mọi vị trí trên ảnh chú ý lẫn nhau, nên mỗi vị trí biết cả ngữ cảnh.</li>
+<li>Decoder có N <button class="k" data-k="oq">object query</button> (DETR gốc dùng 100), mỗi query như một "ô trống" đi hỏi ảnh. Query nhìn vào ảnh bằng <b>cross-attention</b> và nhìn nhau bằng self-attention, nhờ đó tự chia việc, không hai query cùng nhận một vật.</li>
+<li>Mỗi query ra một dự đoán: lớp + box, hoặc ∅ ("không có vật").</li>
+<li>Khi train, dùng <button class="k" data-k="hung">Hungarian matching</button> ghép mỗi vật thật với đúng <b>một</b> query. Query thừa, kể cả query đoán trùng, bị phạt nếu không nói ∅. Vì thế model tự học không ra box trùng và <b>không cần NMS</b>.</li>
+</ol>
+</div>
+<div class="stage">
+<svg viewBox="0 0 320 200" id="hS" role="img" aria-label="Sáu dự đoán của object query và ba vật thật, ghép cặp một-một"><use href="#scene" width="320" height="200"/><g id="hG"></g></svg>
+<div class="ctl"><button class="btn pri" id="hGo">Ghép cặp Hungarian</button><button class="btn" id="hReset">Làm lại</button></div>
+<p class="note" id="hLog"></p>
+</div>
+</div>
+
+<h3>Vì sao cần RT-DETR</h3>
+<div class="two">
+<div>
+<p>DETR gốc có ba điểm yếu: hội tụ rất chậm (khoảng 500 epoch trên COCO), yếu với vật nhỏ, và chậm khi suy luận. Các bản sau sửa dần:</p>
+<ol class="steps tf">
+<li><b>Deformable DETR (2020):</b> dùng <button class="k" data-k="deform">deformable attention</button>, mỗi query chỉ nhìn vài điểm quanh vị trí tham chiếu. Bài báo báo cáo cần ít hơn khoảng 10 lần số epoch và tốt hơn với vật nhỏ.</li>
+<li><b>RT-DETR (Zhao và cộng sự, Baidu, 2023):</b> bài "DETRs Beat YOLOs on Real-time Object Detection". Ý chính: <button class="k" data-k="hybrid">hybrid encoder</button> chỉ chạy attention trên feature map nhỏ nhất, phần trộn đa tỷ lệ làm bằng tích chập; chọn query khởi đầu theo IoU; không cần NMS. Có thể bớt số tầng decoder khi suy luận để đổi chính xác lấy tốc độ mà không phải train lại.</li>
+<li>Bài báo RT-DETR báo cáo vượt các YOLO cùng cỡ thời đó cả về mAP lẫn FPS trên COCO, đo trên GPU T4 với TensorRT. Kết quả trên phần cứng và dữ liệu khác có thể khác.</li>
+</ol>
+<p>Hiện Ultralytics hỗ trợ cả YOLO lẫn RT-DETR nên thử cả hai trên cùng dữ liệu khá dễ.</p>
+<p class="more">Đọc thêm: <a href="https://github.com/haihpse150218/My-second-braind/blob/HEAD/vaults/dl/detr.md">detr</a> · Repo chưa có note RT-DETR.</p>
+</div>
+<div>
+<h4 style="margin:0 0 8px;font-size:17px">YOLO và DETR khác nhau ở cách ra kết quả</h4>
+<div class="flow" style="flex-direction:column;align-items:stretch">
+<span class="c"><b>YOLO:</b> mỗi ô và mỗi anchor đều đoán → hàng nghìn box → lọc confidence → NMS → kết quả</span>
+<span class="t"><b>DETR:</b> N query → N dự đoán, mỗi vật đúng một query, phần còn lại ∅ → kết quả</span>
+</div>
+<p>YOLO học kiểu "<b>một vật có thể được nhiều ô báo</b>", sau đó NMS dọn. DETR học kiểu "<b>một vật, một dự đoán</b>" ngay trong lúc train. Đó là ý nghĩa của <button class="k" data-k="e2e">end-to-end</button>.</p>
+</div>
+</div>
+<div class="quiz"><h4>Tự kiểm tra</h4>
+<details><summary>Ảnh có 3 vật, DETR có 100 query. Bao nhiêu query bị buộc nói ∅ khi train?</summary><p>97. Hungarian matching ghép 3 vật với 3 query, 97 query còn lại học dự đoán ∅.</p></details>
+<details><summary>DETR có dùng CNN không?</summary><p>Có. DETR, Deformable DETR và RT-DETR đều dùng backbone CNN (thường ResNet). Transformer nằm ở encoder–decoder phía sau. Vì vậy "YOLO hay Transformer" không phải CNN đối đầu hoàn toàn với Transformer.</p></details>
+<details><summary>Vì sao DETR không cần NMS?</summary><p>Ghép cặp một-một khi train phạt mọi dự đoán trùng, và self-attention giữa các query cho chúng "biết" query khác đã nhận vật nào.</p></details>
+<div class="foot"><label><input type="checkbox" id="done-detr" data-sec="detr"> Mình đã hiểu chương này</label></div>
+</div>
+</div></section>
+
+<!-- 7 CHOOSE -->
+<section class="band alt" id="chon"><div class="wrap">
+<h2>Bước 7: chọn YOLO hay RT-DETR cho dự án</h2>
+<p>Không có model thắng mọi mặt. Thanh bên dưới là đánh giá định tính (thang 1–5) dựa trên đặc điểm kiến trúc và các bài báo gốc, <b>không phải benchmark</b>. Muốn chốt, phải đo trên dữ liệu và phần cứng của chính dự án.</p>
+<div class="legend"><span style="--c:var(--cnn)">YOLO (họ CNN, v8 trở đi)</span><span style="--c:var(--tf)">RT-DETR (họ Transformer)</span></div>
+<div class="cmp" id="cmp"></div>
+<div class="dec">
+<div style="--c:var(--cnn)"><b>Chọn YOLO khi</b>chạy trên thiết bị yếu (CPU, Jetson nhỏ, điện thoại, camera), cần FPS cao, ít dữ liệu, team cần tài liệu và ví dụ nhiều, hoặc cần export dễ (ONNX, TensorRT, TFLite).</div>
+<div style="--c:var(--tf)"><b>Thử RT-DETR khi</b>có GPU, cảnh đông vật chồng lấn (NMS hay xoá nhầm), cần ngữ cảnh toàn cảnh, hoặc muốn pipeline không có ngưỡng NMS phải chỉnh tay.</div>
+<div style="--c:var(--ink)"><b>Chỉ cần phân loại ảnh</b>có checkpoint pretrained tốt thì fine-tune ViT hoặc một CNN đều ổn. Ít dữ liệu và không có pretrained thì chọn CNN.</div>
+<div style="--c:var(--mute)"><b>Luôn làm</b>train cả hai bản cỡ nhỏ trên cùng tập dữ liệu, so mAP@0.5:0.95, recall của lớp quan trọng, và FPS đo trên đúng phần cứng sẽ triển khai.</div>
+</div>
+<div class="quiz"><h4>Tự kiểm tra</h4>
+<details><summary>Camera an toàn lao động chạy trên một máy mini PC không có GPU rời. Nên bắt đầu với gì?</summary><p>YOLO bản nano hoặc small, export sang ONNX/OpenVINO. Transformer tốn tính toán hơn trên CPU.</p></details>
+<details><summary>Công trường đông công nhân đứng sát nhau, YOLO hay bỏ sót người do NMS. Nên thử gì?</summary><p>Chỉnh ngưỡng NMS trước. Nếu vẫn kém, thử RT-DETR vì nó không dùng NMS. So hai model bằng recall trên tập kiểm thử của chính dự án.</p></details>
+<div class="foot"><label><input type="checkbox" id="done-chon" data-sec="chon"> Mình đã hiểu chương này</label></div>
+</div>
+</div></section>
+
+<!-- GLOSSARY -->
+<section class="band" id="tu-khoa"><div class="wrap">
+<h2>Từ điển từ khóa</h2>
+<p>Tất cả từ khóa trên trang, gõ để lọc.</p>
+<input id="gq" type="search" placeholder="Tìm: stride, softmax, NMS…" aria-label="Tìm từ khóa">
+<div class="gl" id="gl"></div>
+<p class="note" style="margin-top:24px">Nguồn chính: Redmon et al. 2016 (YOLO); Vaswani et al. 2017 (Transformer); Lin et al. 2017 (FPN); Dosovitskiy et al. 2020 (ViT); Carion et al. 2020 (DETR); Zhu et al. 2020 (Deformable DETR); Touvron et al. 2021 (DeiT); Liu et al. 2021 (Swin); Zhao et al. 2023 (RT-DETR); Wang et al. 2024 (YOLOv10).</p>
+</div></section>
+
+<div class="pop" id="pop" role="dialog" aria-live="polite"></div>
+
+<script>
+{
+const $=i=>document.getElementById(i);
+const GH='https://github.com/haihpse150218/My-second-braind/blob/HEAD/vaults/';
+
+/* ---------- glossary ---------- */
+const G={
+pixel:['Pixel','Điểm ảnh, ô nhỏ nhất của ảnh. Ảnh xám: mỗi pixel 1 số. Ảnh màu: 3 số R, G, B, thường từ 0 đến 255.'],
+kenh:['Kênh (channel)','Một "lớp" số của ảnh. Ảnh màu có 3 kênh R, G, B. Trong CNN mỗi kernel tạo ra một kênh mới, nên số kênh tăng qua các tầng (3 → 32 → 64…).'],
+tensor:['Tensor','Mảng số nhiều chiều. Ảnh là tensor cao × rộng × kênh. Một lô (batch) ảnh trong PyTorch có dạng N × C × H × W.'],
+kernel:['Kernel / filter','Ma trận trọng số nhỏ (vd. 3 × 3) trượt trên ảnh. Xử lý ảnh cổ điển tự thiết kế số (Sobel, blur). CNN học các số này từ dữ liệu.'],
+conv:['Tích chập (convolution)','Đặt kernel lên một vùng ảnh, nhân từng cặp số rồi cộng lại thành 1 số, rồi trượt sang vị trí tiếp. Chính xác thì CNN dùng cross-correlation (không lật kernel) nhưng ai cũng gọi là tích chập.'],
+fmap:['Feature map','Ảnh kết quả sau khi một kernel trượt hết ảnh. Chỗ giống mẫu của kernel thì giá trị lớn. Tầng có K kernel cho ra K feature map.'],
+stride:['Stride','Bước trượt của kernel. Stride 1 dịch 1 ô mỗi lần. Stride 2 dịch 2 ô, ảnh ra nhỏ còn khoảng một nửa.'],
+padding:['Padding','Viền thêm quanh ảnh (thường là số 0) để kernel đặt được ở mép. Kernel 3 × 3 với padding 1, stride 1 giữ nguyên kích thước.'],
+relu:['ReLU (activation)','Hàm kích hoạt phổ biến nhất: ReLU(x) = max(0, x). Thiếu hàm phi tuyến thì nhiều tầng chồng nhau vẫn chỉ tương đương một phép tuyến tính.'],
+pool:['Pooling','Thu nhỏ feature map. Max pooling 2 × 2 lấy số lớn nhất trong mỗi ô 2 × 2, giảm một nửa kích thước và chịu được dịch chuyển nhỏ.'],
+rf:['Receptive field','Vùng pixel của ảnh gốc ảnh hưởng tới một nơ-ron. Tầng càng sâu vùng càng lớn, nên tầng sâu nhận ra được vật lớn.'],
+backbone:['Backbone','Phần "xương sống" trích đặc trưng từ ảnh (ResNet, CSPDarknet, ViT…). Thường được pretrain rồi dùng lại.'],
+neck:['Neck','Phần nối backbone với head, trộn đặc trưng ở nhiều độ phân giải (FPN, PAN) để bắt được cả vật to lẫn vật nhỏ.'],
+head:['Head','Phần cuối đưa ra kết quả cụ thể: lớp của vật, toạ độ box, độ tin cậy.'],
+fpn:['FPN','Feature Pyramid Network (2017): kết hợp feature map sâu (giàu ngữ nghĩa, độ phân giải thấp) với feature map nông (chi tiết, độ phân giải cao).'],
+bbox:['Bounding box','Hình chữ nhật bao quanh vật, thường mô tả bằng (x, y, w, h): toạ độ tâm, chiều rộng, chiều cao.'],
+conf:['Confidence','Độ tin cậy model gán cho một box: có vật trong box không và box có khít không. YOLOv1 định nghĩa là P(có vật) × IoU.'],
+anchor:['Anchor box','Các box mẫu có sẵn kích thước và tỷ lệ (dẹt, vuông, cao). Model chỉ dự đoán độ lệch so với anchor. YOLO từ v8 chuyển sang anchor-free.'],
+iou:['IoU','Intersection over Union: diện tích giao ÷ diện tích hợp của hai box. 0 là không chạm, 1 là trùng khít.'],
+nms:['NMS','Non-Maximum Suppression: bước hậu xử lý xoá box trùng. Giữ box điểm cao nhất, xoá box cùng lớp có IoU với nó vượt ngưỡng, lặp lại.'],
+onestage:['Detector một giai đoạn','One-stage (YOLO, SSD): chạy mạng một lần ra luôn box và lớp, nên nhanh.'],
+twostage:['Detector hai giai đoạn','Two-stage (Faster R-CNN): bước 1 đề xuất vùng có thể chứa vật, bước 2 phân loại và chỉnh box từng vùng. Thường chính xác hơn nhưng chậm hơn.'],
+map:['mAP','mean Average Precision, thước đo chính của detection. AP là diện tích dưới đường precision–recall của một lớp, mAP là trung bình các lớp. COCO lấy thêm trung bình qua ngưỡng IoU 0,5 đến 0,95 (mAP@0.5:0.95).'],
+token:['Token','Đơn vị đầu vào của Transformer. Với chữ: một từ hoặc mảnh từ. Với ảnh (ViT): một patch.'],
+embedding:['Embedding','Vector số biểu diễn một token. ViT-Base biến mỗi patch thành vector 768 số.'],
+attention:['Attention','Cơ chế cho mỗi token tự quyết định chú ý tới token nào khác bao nhiêu, rồi lấy thông tin từ chúng theo tỷ lệ đó.'],
+selfatt:['Self-attention và cross-attention','Self-attention: token trong cùng một chuỗi chú ý lẫn nhau. Cross-attention: token của chuỗi này (vd. object query) chú ý tới chuỗi khác (vd. đặc trưng ảnh).'],
+qkv:['Query, Key, Value','Từ mỗi token tạo 3 vector bằng 3 ma trận học được. Query: "tôi đang tìm gì". Key: "tôi có nhãn gì". Value: "nội dung tôi mang". Query so với Key ra mức chú ý, rồi lấy Value theo mức đó.'],
+softmax:['Softmax','Biến dãy điểm bất kỳ thành các tỷ lệ dương cộng lại bằng 1: softmax(zᵢ) = e^zᵢ / Σ e^zⱼ. Điểm cao hơn được phần lớn hơn hẳn.'],
+sqrtd:['Chia cho √d_k','Tích vô hướng Q·K lớn dần khi số chiều d_k tăng, làm softmax quá "nhọn" và gradient gần bằng 0. Chia cho √d_k giữ điểm ở thang vừa phải.'],
+mha:['Multi-head attention','Chạy nhiều attention song song, mỗi head có Q, K, V riêng nên học một kiểu quan hệ khác nhau. Kết quả các head được ghép lại.'],
+pe:['Positional encoding','Thông tin vị trí cộng vào embedding. Attention không biết thứ tự, thiếu nó thì "chó đuổi mèo" và "mèo đuổi chó" như nhau.'],
+ffn:['Feed-forward network','Mạng 2 lớp fully-connected áp riêng cho từng token sau attention. Phần lớn tham số của block nằm ở đây.'],
+addnorm:['Add & Norm','Cộng đầu vào vào đầu ra (residual connection, như ResNet) rồi chuẩn hoá bằng LayerNorm. Giúp train mạng sâu ổn định.'],
+encoder:['Encoder','Chồng các block self-attention + FFN, biến chuỗi đầu vào thành chuỗi đặc trưng giàu ngữ cảnh.'],
+decoder:['Decoder','Phía sinh kết quả, dùng cross-attention nhìn vào đầu ra encoder. Trong DETR, decoder nhận các object query.'],
+patch:['Patch','Mảnh ảnh vuông, vd. 16 × 16 pixel. ViT cắt ảnh 224 × 224 thành 14 × 14 = 196 patch.'],
+cls:['[CLS] token','Token đặc biệt thêm vào đầu chuỗi, không ứng với mảnh ảnh nào. Sau encoder, vector của nó được dùng để phân loại cả ảnh.'],
+bias:['Inductive bias','Giả định có sẵn trong kiến trúc. CNN giả định pixel gần nhau liên quan nhau và một mẫu ở đâu cũng là mẫu đó (chia sẻ trọng số). Transformer giả định rất ít nên linh hoạt hơn nhưng cần nhiều dữ liệu hơn.'],
+pretrain:['Pretraining','Train trước trên tập rất lớn (ImageNet, JFT-300M, COCO…), sau đó fine-tune cho bài toán của mình với ít dữ liệu hơn.'],
+oq:['Object query','N vector học được (DETR gốc: 100), mỗi cái như một ô trống hỏi ảnh "có vật nào cho tôi không?". Mỗi query ra một dự đoán: lớp + box, hoặc ∅.'],
+hung:['Hungarian matching','Thuật toán ghép cặp một-một giữa dự đoán và vật thật sao cho tổng chi phí nhỏ nhất. Dự đoán không được ghép phải học nói ∅, nên model tự tránh box trùng.'],
+e2e:['End-to-end','Từ ảnh ra thẳng kết quả cuối, không cần bước thủ công như anchor hay NMS.'],
+deform:['Deformable attention','(Deformable DETR, 2020) Mỗi query chỉ nhìn vài điểm lấy mẫu quanh vị trí tham chiếu thay vì toàn bộ ảnh, nên hội tụ nhanh hơn và tốt hơn với vật nhỏ.'],
+hybrid:['Hybrid encoder','(RT-DETR) Chỉ chạy self-attention trên feature map tầng sâu nhất (ít token), các tầng khác trộn bằng tích chập. Rẻ hơn nhiều so với attention trên mọi tầng.'],
+fps:['FPS','Số khung hình xử lý mỗi giây. Real-time thường hiểu là khoảng 30 FPS trở lên, tuỳ bài toán.']
+};
+const pop=$('pop');let popK=null;
+function showPop(btn){const g=G[btn.dataset.k];if(!g)return;pop.innerHTML='';const b=document.createElement('b');b.textContent=g[0];pop.append(b,document.createTextNode(g[1]));pop.style.display='block';const r=btn.getBoundingClientRect(),w=pop.offsetWidth,h=pop.offsetHeight;let x=Math.min(Math.max(12,r.left),innerWidth-w-12),y=r.bottom+8;if(y+h>innerHeight-8)y=r.top-h-8;pop.style.left=x+'px';pop.style.top=Math.max(8,y)+'px';popK=btn}
+function hidePop(){pop.style.display='none';popK=null}
+document.addEventListener('click',e=>{const b=e.target.closest('.k');if(b){if(popK===b)hidePop();else showPop(b);return}if(!e.target.closest('#pop'))hidePop()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')hidePop()});
+addEventListener('scroll',hidePop,{passive:true});
+function drawGl(q){q=(q||'').toLowerCase();$('gl').innerHTML=Object.values(G).filter(g=>!q||(g[0]+' '+g[1]).toLowerCase().includes(q)).sort((a,b)=>a[0].localeCompare(b[0],'vi')).map(g=>`<div><b>${g[0]}</b>${g[1]}</div>`).join('')}
+$('gq').addEventListener('input',e=>drawGl(e.target.value));drawGl('');
+
+/* ---------- timeline ---------- */
+const C='var(--cnn)',T='var(--tf)',M='var(--mute)';
+$('tl').innerHTML=[[1998,'LeNet-5',C,'CNN đọc chữ số viết tay'],[2012,'AlexNet',C,'CNN thắng lớn ImageNet, mở đầu thời deep learning'],[2015,'ResNet',C,'Skip connection cho phép mạng sâu hàng trăm tầng'],[2015,'Faster R-CNN',C,'Detector hai giai đoạn'],[2016,'YOLO v1',C,'Detector một giai đoạn, nhanh, real-time'],[2017,'Transformer',T,'Attention cho dịch máy'],[2017,'FPN',C,'Kim tự tháp đặc trưng cho vật nhiều cỡ'],[2020,'ViT',T,'Ảnh = chuỗi patch, Transformer thuần'],[2020,'DETR',M,'CNN + Transformer, bỏ anchor và NMS'],[2021,'Swin',T,'Attention theo cửa sổ, làm backbone tốt'],[2023,'YOLOv8',C,'Anchor-free, phổ biến nhờ Ultralytics'],[2023,'RT-DETR',M,'DETR đủ nhanh cho real-time'],[2024,'YOLOv10',C,'YOLO bỏ được NMS']].map(r=>`<div><span class="y">${r[0]}</span><i style="background:${r[2]}"></i><span><b>${r[1]}</b> · ${r[3]}</span></div>`).join('')+`<div><span class="y"></span><span></span><span class="note"><span class="cnnT">●</span> họ CNN &nbsp; <span class="tfT">●</span> họ Transformer &nbsp; <span style="color:var(--mute)">●</span> lai CNN + Transformer</span></div>`;
+
+/* ---------- scene objects ---------- */
+const OBJ=[{n:'xe hơi',b:[28,116,126,64]},{n:'người',b:[197,89,28,91]},{n:'chó',b:[236,136,60,44]}];
+const ov=(a,b)=>Math.max(0,Math.min(a[0]+a[2],b[0]+b[2])-Math.max(a[0],b[0]))*Math.max(0,Math.min(a[1]+a[3],b[1]+b[3])-Math.max(a[1],b[1]));
+const iou=(a,b)=>{const i=ov(a,b);return i/(a[2]*a[3]+b[2]*b[3]-i)};
+function patchObjs(P){const w=320/P,h=200/P,out=[];for(let r=0;r<P;r++)for(let c=0;c<P;c++){const R=[c*w,r*h,w,h];out.push(OBJ.map((o,k)=>ov(R,o.b)/Math.min(w*h,o.b[2]*o.b[3])>.2?k:-1).filter(k=>k>=0))}return out}
+function vitW(P,i,mode){const po=patchObjs(P),r0=Math.floor(i/P),c0=i%P;return po.map((s,j)=>{const r=Math.floor(j/P),c=j%P;if(j===i)return 1;if(mode==='cnn')return Math.max(Math.abs(r-r0),Math.abs(c-c0))<=1?.6:0;const sh=s.some(k=>po[i].includes(k));const d=Math.hypot(r-r0,c-c0);return sh?.85:.06+.4*Math.exp(-d/(P/3))})}
+
+/* hero */
+{const P=4,w=80,h=50,i=2*P+1,W=vitW(P,i,'vit');let s='';for(let k=1;k<P;k++)s+=`<line x1="${k*w}" y1="0" x2="${k*w}" y2="200" stroke="#fff" stroke-width="1.5"/><line x1="0" y1="${k*h}" x2="320" y2="${k*h}" stroke="#fff" stroke-width="1.5"/>`;const cx=(i%P+.5)*w,cy=(Math.floor(i/P)+.5)*h;W.forEach((v,j)=>{if(j===i)return;const x=(j%P+.5)*w,y=(Math.floor(j/P)+.5)*h;s+=`<line x1="${cx}" y1="${cy}" x2="${x}" y2="${y}" stroke="#c2410c" stroke-width="${1+v*4}" opacity="${.25+v*.75}"/><circle cx="${x}" cy="${y}" r="${2+v*4}" fill="#c2410c" opacity="${.3+v*.7}"/>`});s+=`<rect x="${(i%P)*w}" y="${Math.floor(i/P)*h}" width="${w}" height="${h}" fill="rgba(194,65,12,.2)" stroke="#c2410c" stroke-width="3"/><circle cx="${cx}" cy="${cy}" r="6" fill="#c2410c"/>`;$('heroTf').innerHTML=s}
+
+/* ---------- 1 apple ---------- */
+const AP=['....bg..','...bgg..','.rrrbrr.','rrhrrrrr','rhrrrrrR','rrrrrrRR','.rrrrRR.','..rRRR..'];
+const COL={'.':[245,245,240],r:[210,35,45],R:[140,20,30],g:[50,160,70],b:[110,70,30],h:[245,150,150]};
+let ch='all';
+function drawApple(){$('chBtns').innerHTML=[['all','Ảnh màu'],['0','Kênh R'],['1','Kênh G'],['2','Kênh B']].map(c=>`<button class="btn${ch===c[0]?' on':''}" data-ch="${c[0]}">${c[1]}</button>`).join('');
+$('apple').innerHTML=AP.join('').split('').map(x=>{const p=COL[x];if(ch==='all')return `<div style="background:rgb(${p})" title="R ${p[0]}, G ${p[1]}, B ${p[2]}"></div>`;const v=p[+ch],l=v/255*100;return `<div style="background:hsl(0 0% ${l}%);color:${v>140?'#111':'#fff'}">${v}</div>`}).join('');
+$('appleNote').textContent=ch==='all'?'Rê chuột lên một ô để xem 3 số R, G, B của pixel đó. Bấm một kênh để xem bảng số.':'Kênh '+'RGB'[+ch]+': số càng lớn ô càng sáng. Model chỉ thấy các con số này.'}
+$('chBtns').addEventListener('click',e=>{const b=e.target.closest('[data-ch]');if(b){ch=b.dataset.ch;drawApple()}});drawApple();
+
+/* ---------- 2 convolution ---------- */
+const IMG=[[0,0,0,9,9,9,9],[0,0,0,9,9,9,9],[0,0,0,9,9,9,9],[0,0,0,9,9,9,9],[0,0,0,0,0,0,0],[0,0,0,0,0,0,0],[0,0,0,0,0,0,0]];
+const KS={v:{k:[[-1,0,1],[-1,0,1],[-1,0,1]],d:1},h:{k:[[-1,-1,-1],[0,0,0],[1,1,1]],d:1},b:{k:[[1,1,1],[1,1,1],[1,1,1]],d:9},s:{k:[[0,-1,0],[-1,5,-1],[0,-1,0]],d:1}};
+const cs={i:-1,t:null};
+const fmt=v=>Number.isInteger(v)?String(v):v.toFixed(1);
+function cvAll(){const K=KS[$('kSel').value],P=+$('pSel').value,S=+$('sSel').value,N=7+2*P;const src=[...Array(N)].map((_,r)=>[...Array(N)].map((_,c)=>{const y=r-P,x=c-P;return y>=0&&y<7&&x>=0&&x<7?IMG[y][x]:null}));const O=Math.floor((N-3)/S)+1,out=[];for(let r=0;r<O;r++){out.push([]);for(let c=0;c<O;c++){let s=0;for(let a=0;a<3;a++)for(let b=0;b<3;b++)s+=(src[r*S+a][c*S+b]??0)*K.k[a][b];out[r].push(s/K.d)}}return{K,P,S,N,O,src,out}}
+const posC=(v,m)=>v>0?`rgba(29,43,216,${Math.min(1,v/m)*.85+.08})`:v<0?`rgba(194,65,12,${Math.min(1,-v/m)*.85+.08})`:'transparent';
+function cellsOut(arr,m,lim,cur){return arr.flat().map((v,j)=>j>lim?'<div style="outline:1px solid var(--rule);outline-offset:-1px"></div>':`<div class="${j===cur?'cur':''}" style="background:${posC(v,m)};color:${Math.abs(v)/m>.55?'#fff':'inherit'}">${fmt(Math.round(v*10)/10)}</div>`).join('')}
+function drawConv(){const c=cvAll(),{O,N,S,src,out,K}=c,tot=O*O,i=cs.i,r=Math.floor(Math.max(i,0)/O),q=Math.max(i,0)%O;const m=Math.max(1,...out.flat().map(Math.abs));
+$('cIn').style.gridTemplateColumns=`repeat(${N},auto)`;
+$('cIn').innerHTML=src.flat().map((v,j)=>{const y=Math.floor(j/N),x=j%N,inW=i>=0&&y>=r*S&&y<r*S+3&&x>=q*S&&x<q*S+3;if(v===null)return `<div class="pad${inW?' win':''}">0</div>`;const l=92-v*8;return `<div class="${inW?'win':''}" style="background:hsl(230 20% ${l}%);color:${l<50?'#fff':'#111'}">${v}</div>`}).join('');
+$('cK').style.gridTemplateColumns='repeat(3,auto)';$('cK').innerHTML=K.k.flat().map(v=>`<div style="background:${posC(v,2)};color:${Math.abs(v)>1?'#fff':'inherit'};outline:1px solid var(--rule);outline-offset:-1px">${v}</div>`).join('');
+$('cOut').style.gridTemplateColumns=`repeat(${O},auto)`;$('cOut').innerHTML=cellsOut(out,m,i,i);
+if(i<0)$('cCalc').textContent='Bấm Chạy hoặc Bước tiếp để kernel bắt đầu trượt.';else{const t=[];for(let a=0;a<3;a++)for(let b=0;b<3;b++)t.push(`${src[r*S+a][q*S+b]??0}×${K.k[a][b]<0?'('+K.k[a][b]+')':K.k[a][b]}`);$('cCalc').textContent=`Vị trí ${i+1}/${tot}: ${K.d>1?'(':''}${t.join(' + ')}${K.d>1?') ÷ 9':''} = ${fmt(Math.round(out[r][q]*10)/10)}`}
+$('cSize').textContent=`Kích thước ra = ⌊(N + 2P − K) / S⌋ + 1 = ⌊(7 + ${2*c.P} − 3) / ${S}⌋ + 1 = ${O}, nên feature map là ${O} × ${O}.`;
+const rl=out.map(a=>a.map(v=>Math.max(0,v)));$('cRelu').style.gridTemplateColumns=`repeat(${O},auto)`;$('cRelu').innerHTML=cellsOut(rl,m,1e9,-1);
+const PO=Math.floor(O/2),pl=[];for(let a=0;a<PO;a++){pl.push([]);for(let b=0;b<PO;b++)pl[a].push(Math.max(rl[2*a][2*b],rl[2*a][2*b+1],rl[2*a+1][2*b],rl[2*a+1][2*b+1]))}
+$('cPool').style.gridTemplateColumns=`repeat(${Math.max(PO,1)},auto)`;$('cPool').innerHTML=PO?cellsOut(pl,m,1e9,-1):'<p class="note">Quá nhỏ để pool.</p>';
+return tot}
+function stopC(){clearInterval(cs.t);cs.t=null;$('cPlay').textContent='Chạy'}
+function stepC(d){const tot=drawConv();cs.i=Math.min(tot-1,Math.max(-1,cs.i+d));drawConv();if(cs.i>=tot-1)stopC()}
+$('cNext').onclick=()=>{stopC();stepC(1)};$('cPrev').onclick=()=>{stopC();stepC(-1)};
+$('cAll').onclick=()=>{stopC();cs.i=1e9;stepC(0)};
+$('cPlay').onclick=()=>{if(cs.t){stopC();return}const tot=drawConv();if(cs.i>=tot-1)cs.i=-1;$('cPlay').textContent='Dừng';cs.t=setInterval(()=>stepC(1),650)};
+['kSel','pSel','sSel'].forEach(id=>$(id).addEventListener('change',()=>{stopC();cs.i=-1;drawConv()}));
+drawConv();
+function drawRf(){const L=+$('rf').value,s=2*L+1,o=(11-s)/2;$('rfV').textContent=`${s} × ${s} pixel`;$('rfG').innerHTML=[...Array(121)].map((_,j)=>{const y=Math.floor(j/11),x=j%11,ins=y>=o&&y<o+s&&x>=o&&x<o+s,cen=y===5&&x===5;return `<div style="background:${cen?'var(--tf)':ins?'var(--cnnS)':'transparent'};outline:1px solid var(--rule);outline-offset:-1px;width:clamp(20px,3.6vw,28px)"></div>`}).join('')}
+$('rf').addEventListener('input',drawRf);drawRf();
+
+/* ---------- 3 YOLO grid ---------- */
+function drawGrid(){const S=+$('gS').value,w=320/S,h=200/S;let s='';const info=[];OBJ.forEach((o,k)=>{const cx=o.b[0]+o.b[2]/2,cy=o.b[1]+o.b[3]/2,c=Math.floor(cx/w),r=Math.floor(cy/h);s+=`<rect x="${c*w}" y="${r*h}" width="${w}" height="${h}" fill="rgba(29,43,216,.35)"/>`;info.push(`${o.n}: ô hàng ${r+1}, cột ${c+1}`)});
+for(let k=1;k<S;k++)s+=`<line x1="${k*w}" y1="0" x2="${k*w}" y2="200" stroke="#fff" stroke-width="1"/><line x1="0" y1="${k*h}" x2="320" y2="${k*h}" stroke="#fff" stroke-width="1"/>`;
+OBJ.forEach(o=>{const cx=o.b[0]+o.b[2]/2,cy=o.b[1]+o.b[3]/2;s+=`<rect x="${o.b[0]}" y="${o.b[1]}" width="${o.b[2]}" height="${o.b[3]}" fill="none" stroke="#1d2bd8" stroke-width="2"/><circle cx="${cx}" cy="${cy}" r="4" fill="#fff" stroke="#1d2bd8" stroke-width="2"/><rect x="${o.b[0]}" y="${o.b[1]-13}" width="${o.n.length*6+10}" height="13" fill="#1d2bd8"/><text x="${o.b[0]+5}" y="${o.b[1]-3}" font-size="10" fill="#fff" font-family="Inter,sans-serif">${o.n}</text>`});
+$('ygO').innerHTML=s;$('gT').textContent=`Đầu ra = S × S × (B·5 + C) = ${S} × ${S} × (2·5 + 20) = ${S}×${S}×30 = ${(S*S*30).toLocaleString('vi-VN')} số`;$('gInfo').textContent='Ô xanh chứa tâm vật nên chịu trách nhiệm cho vật đó. '+info.join('; ')+'.'}
+$('gS').addEventListener('change',drawGrid);drawGrid();
+
+/* IoU */
+const A=[70,40,120,90],B=[150,80,120,90];
+function drawIou(){const ix=Math.max(A[0],B[0]),iy=Math.max(A[1],B[1]),ax=Math.min(A[0]+A[2],B[0]+B[2]),ay=Math.min(A[1]+A[3],B[1]+B[3]);let s=`<rect x="${A[0]}" y="${A[1]}" width="${A[2]}" height="${A[3]}" fill="rgba(29,43,216,.15)" stroke="var(--cnn)" stroke-width="2.5"/><rect id="bB" x="${B[0]}" y="${B[1]}" width="${B[2]}" height="${B[3]}" fill="rgba(194,65,12,.15)" stroke="var(--tf)" stroke-width="2.5" style="cursor:grab"/>`;if(ax>ix&&ay>iy)s+=`<rect x="${ix}" y="${iy}" width="${ax-ix}" height="${ay-iy}" fill="var(--ink)" opacity=".35" pointer-events="none"/>`;s+=`<text x="${A[0]+6}" y="${A[1]+16}" font-size="12" fill="var(--cnn)" font-family="Inter,sans-serif">box thật</text><text x="${B[0]+6}" y="${B[1]+B[3]-8}" font-size="12" fill="var(--tf)" font-family="Inter,sans-serif" pointer-events="none">box dự đoán (kéo)</text>`;$('iouG').innerHTML=s;const v=iou(A,B);$('iouV').textContent='IoU = '+v.toFixed(2);$('iouT').textContent=v>=.5?'≥ 0,5: thường tính là dự đoán đúng.':v>0?'< 0,5: thường tính là dự đoán sai vị trí.':'Không giao nhau.'}
+{const sv=$('iouS');let drag=null;const pt=e=>{const p=sv.createSVGPoint();p.x=e.clientX;p.y=e.clientY;return p.matrixTransform(sv.getScreenCTM().inverse())};
+sv.addEventListener('pointerdown',e=>{if(e.target.id!=='bB')return;const p=pt(e);drag=[p.x-B[0],p.y-B[1]];sv.setPointerCapture(e.pointerId)});
+sv.addEventListener('pointermove',e=>{if(!drag)return;const p=pt(e);B[0]=Math.min(320-B[2],Math.max(0,p.x-drag[0]));B[1]=Math.min(200-B[3],Math.max(0,p.y-drag[1]));drawIou()});
+sv.addEventListener('pointerup',()=>drag=null);sv.addEventListener('pointercancel',()=>drag=null);}
+drawIou();
+
+/* NMS */
+const NB=[['xe hơi',[30,118,122,60],.92],['xe hơi',[22,112,134,70],.81],['xe hơi',[40,124,110,54],.74],['xe hơi',[66,116,96,62],.55],['người',[197,89,28,91],.88],['người',[192,84,36,100],.7],['người',[199,100,25,78],.52],['chó',[236,138,58,40],.83],['chó',[228,132,66,50],.61]];
+const ns={st:[],log:''};
+function nReset(){ns.st=NB.map(()=>'p');ns.log='9 box dự đoán. Bấm Bước tiếp.';drawNms()}
+function nStep(){const th=+$('nTh').value;const idx=NB.map((b,i)=>i).filter(i=>ns.st[i]==='p').sort((a,b)=>NB[b][2]-NB[a][2]);if(!idx.length){ns.log='Xong. Còn lại '+ns.st.filter(s=>s==='k').length+' box.';drawNms();return false}const t=idx[0];ns.st[t]='k';const rm=[];idx.slice(1).forEach(j=>{if(NB[j][0]===NB[t][0]&&iou(NB[j][1],NB[t][1])>th){ns.st[j]='x';rm.push(`${NB[j][2]} (IoU ${iou(NB[j][1],NB[t][1]).toFixed(2)})`)}});ns.log=`Giữ ${NB[t][0]} ${NB[t][2]}. `+(rm.length?'Xoá: '+rm.join(', ')+'.':'Không box nào trùng quá ngưỡng.');drawNms();return true}
+function drawNms(){$('nThV').textContent=(+$('nTh').value).toFixed(2);$('nmsG').innerHTML=NB.map((b,i)=>{const s=ns.st[i],c=b[0]==='xe hơi'?'#1d2bd8':b[0]==='người'?'#c2410c':'#7a3e9d';const r=b[1];return s==='x'?`<rect x="${r[0]}" y="${r[1]}" width="${r[2]}" height="${r[3]}" fill="none" stroke="${c}" stroke-width="1" stroke-dasharray="3 3" opacity=".35"/>`:`<rect x="${r[0]}" y="${r[1]}" width="${r[2]}" height="${r[3]}" fill="none" stroke="${c}" stroke-width="${s==='k'?3:1.2}"/>`+(s==='k'?`<rect x="${r[0]}" y="${r[1]-12}" width="30" height="12" fill="${c}"/><text x="${r[0]+3}" y="${r[1]-3}" font-size="9.5" fill="#fff" font-family="Inter,sans-serif">${b[2]}</text>`:'')}).join('');$('nLog').textContent=ns.log}
+$('nStep').onclick=nStep;$('nAll').onclick=()=>{while(nStep());};$('nReset').onclick=nReset;$('nTh').addEventListener('input',nReset);nReset();
+
+/* ---------- 4 attention ---------- */
+let end='A',head=1,sel=7;
+const words=()=>['Con','mèo','không','băng','qua','đường','vì','nó','quá',end==='A'?'sợ':'rộng'];
+function logits(i){const w=words(),n=w.length,L=[];for(let j=0;j<n;j++){let v;if(head===2){v=j===i?2.2:2-Math.abs(i-j)*.9}else{v=j===i?1:0;const ref=end==='A'?1:5;if(i===7){if(j===ref)v=3.2;if(j===9)v=1.5;if(j===(end==='A'?5:1))v=.6}else if(i===1){if(j===0)v=1.5;if(end==='A'&&j===9)v=2.2;if(j===7&&end==='A')v=1.8}else if(i===5){if(j===3||j===4)v=1.8;if(end==='B'&&(j===9||j===7))v=2}else if(i===9){if(j===ref)v=2.6;if(j===7)v=1.6;if(j===8)v=1.2}else if(Math.abs(i-j)===1)v=.8}L.push(v)}return L}
+function drawAttn(){const w=words(),L=logits(sel),e=L.map(Math.exp),s=e.reduce((a,b)=>a+b,0),P=e.map(x=>x/s);
+$('aw').innerHTML=w.map((x,j)=>`<button data-j="${j}" class="${j===sel?'sel':''}">${x}</button>`).join('');
+$('ab').style.setProperty('--n',w.length);const mx=Math.max(...P);
+$('ab').innerHTML=P.map((p,j)=>`<div>${Math.round(p*100)}%<s style="height:${p/mx*100*.72}%;opacity:${.35+.65*p/mx}"></s><small>${w[j]}</small></div>`).join('');
+const top=P.map((p,j)=>[p,j]).filter(x=>x[1]!==sel).sort((a,b)=>b[0]-a[0])[0];
+$('aNote').textContent=`"${w[sel]}" chú ý nhiều nhất tới "${w[top[1]]}" (${Math.round(top[0]*100)}%). Điểm Q·K/√d trước softmax: ${L.map(v=>v.toFixed(1)).join(' · ')}.`}
+$('aw').addEventListener('click',e=>{const b=e.target.closest('[data-j]');if(b){sel=+b.dataset.j;drawAttn()}});
+const tog=(a,b,f)=>{$(a).onclick=()=>{$(a).classList.add('on');$(b).classList.remove('on');f()}};
+tog('endA','endB',()=>{end='A';drawAttn()});tog('endB','endA',()=>{end='B';drawAttn()});
+tog('h1','h2',()=>{head=1;drawAttn()});tog('h2','h1',()=>{head=2;drawAttn()});
+drawAttn();
+
+/* ---------- 5 ViT ---------- */
+let vMode='vit',vSel=null;
+function drawVit(){const P=+$('vP').value,w=320/P,h=200/P;if(vSel===null||vSel>=P*P)vSel=Math.floor((OBJ[0].b[1]+OBJ[0].b[3]/2)/h)*P+Math.floor((OBJ[0].b[0]+OBJ[0].b[2]/2)/w);const W=vitW(P,vSel,vMode);const col=vMode==='vit'?'194,65,12':'29,43,216';let s='';
+W.forEach((v,j)=>{const x=(j%P)*w,y=Math.floor(j/P)*h;s+=`<rect data-p="${j}" x="${x}" y="${y}" width="${w}" height="${h}" fill="rgba(${col},${(v*.6).toFixed(2)})" stroke="#fff" stroke-width="1.2" style="cursor:pointer"/>`});
+s+=`<rect x="${(vSel%P)*w}" y="${Math.floor(vSel/P)*h}" width="${w}" height="${h}" fill="none" stroke="rgb(${col})" stroke-width="3.5" pointer-events="none"/>`;$('vG').innerHTML=s;
+$('vNote').textContent=vMode==='vit'?'ViT: mảnh viền đậm nhìn được mọi mảnh ngay tầng đầu. Mảnh cùng vật thể được chú ý nhiều (minh họa).':'CNN tầng đầu: chỉ các mảnh sát bên được nhìn. Muốn thấy xa phải qua nhiều tầng.'}
+function cut(){const P=+$('vP').value,w=320/P,h=200/P;let s=`<div class="tok"><div class="cl">CLS</div>0</div>`;for(let j=0;j<P*P;j++)s+=`<div class="tok"><svg viewBox="${(j%P)*w} ${Math.floor(j/P)*h} ${w} ${h}" preserveAspectRatio="none"><use href="#scene" width="320" height="200"/></svg>${j+1}</div>`;$('vT').innerHTML=s+`<p class="note" style="flex-basis:100%;margin:6px 0 0">${P*P} patch + 1 [CLS] = ${P*P+1} token. Số dưới mỗi token là vị trí, được cộng vào embedding.</p>`;const t=[...$('vT').querySelectorAll('.tok')];t.forEach((e,k)=>setTimeout(()=>e.classList.add('show'),matchMedia('(prefers-reduced-motion: reduce)').matches?0:k*Math.min(60,1200/t.length)))}
+$('vG').addEventListener('click',e=>{const r=e.target.closest('[data-p]');if(r){vSel=+r.dataset.p;drawVit()}});
+$('vP').addEventListener('change',()=>{vSel=null;drawVit();$('vT').innerHTML=''});$('vCut').onclick=cut;
+tog('mV','mC',()=>{vMode='vit';drawVit()});tog('mC','mV',()=>{vMode='cnn';drawVit()});drawVit();
+function drawZ(){const I=+$('zI').value,P=+$('zP').value,N=(I/P)**2,mx=(640/16)**4;const f=n=>n.toLocaleString('vi-VN');$('zOut').innerHTML=`<p style="margin:8px 0 4px">Token: <span class="big">${f(N)}</span></p><p style="margin:12px 0 4px">Cặp attention mỗi head, mỗi tầng: <span class="big">${f(N*N)}</span></p><div style="height:16px;background:var(--soft);border-radius:4px;overflow:hidden"><div style="height:100%;width:${Math.max(.6,N*N/mx*100)}%;background:var(--tf)"></div></div><p class="note" style="margin-top:6px">Thanh dài nhất = ảnh 640, patch 16. Cạnh ảnh gấp 2 thì số token gấp 4, số cặp gấp 16.</p>`}
+$('zI').addEventListener('change',drawZ);$('zP').addEventListener('change',drawZ);drawZ();
+$('cv').innerHTML=[['Cách nhìn','Cửa sổ nhỏ, cục bộ, gộp dần','Toàn cục ngay từ tầng đầu'],['Giả định sẵn (inductive bias)','Nhiều: gần nhau thì liên quan','Rất ít, tự học từ dữ liệu'],['Cần dữ liệu','Vừa phải','Rất nhiều, hoặc dùng pretrained'],['Chi phí theo kích thước ảnh','Tăng tuyến tính theo số pixel','Tăng theo bình phương số token']].map(r=>`<div><b>${r[0]}</b><div class="b"><span style="background:var(--cnn);white-space:normal;height:auto;line-height:1.4;padding:4px 8px">CNN: ${r[1]}</span><span style="background:var(--tf);white-space:normal;height:auto;line-height:1.4;padding:4px 8px">ViT: ${r[2]}</span></div></div>`).join('');
+
+/* ---------- 6 Hungarian ---------- */
+const PR=[['q1','xe hơi',[32,120,120,58],.9],['q2','người',[195,91,30,86],.85],['q3','xe hơi',[22,110,136,72],.6],['q4','chó',[238,140,54,38],.8],['q5','người',[100,18,40,34],.1],['q6','chó',[246,30,36,30],.07]];
+let hm=null;
+function hung(){let best=[1e9,null];const n=PR.length;for(let a=0;a<n;a++)for(let b=0;b<n;b++)for(let c=0;c<n;c++){if(a===b||b===c||a===c)continue;const asg=[a,b,c];const cost=asg.reduce((s,p,g)=>s+(1-(PR[p][1]===OBJ[g].n?PR[p][3]:0))+2*(1-iou(PR[p][2],OBJ[g].b)),0);if(cost<best[0])best=[cost,asg]}return best[1]}
+function drawH(){let s='';OBJ.forEach(o=>{s+=`<rect x="${o.b[0]}" y="${o.b[1]}" width="${o.b[2]}" height="${o.b[3]}" fill="none" stroke="#14110f" stroke-width="2" stroke-dasharray="5 3"/>`});
+PR.forEach((p,i)=>{const m=hm?hm.indexOf(i):-1,on=!hm||m>=0,c=!hm?'#c2410c':m>=0?'#c2410c':'#9ca3af',r=p[2];s+=`<rect x="${r[0]}" y="${r[1]}" width="${r[2]}" height="${r[3]}" fill="none" stroke="${c}" stroke-width="${hm&&m>=0?3:1.6}" opacity="${on?1:.7}"/><rect x="${r[0]+r[2]-(hm&&m<0?30:20)}" y="${r[1]}" width="${hm&&m<0?30:20}" height="12" fill="${c}"/><text x="${r[0]+r[2]-(hm&&m<0?27:17)}" y="${r[1]+9.5}" font-size="9.5" fill="#fff" font-family="Inter,sans-serif">${p[0]}${hm&&m<0?' ∅':''}</text>`});
+$('hG').innerHTML=s;$('hLog').textContent=hm?hm.map((p,g)=>`${PR[p][0]} → ${OBJ[g].n}`).join(' · ')+'. Các query còn lại (xám) phải học nói ∅. q3 cũng đoán đúng chiếc xe nhưng bị coi là thừa, nên DETR học cách không ra box trùng.':'Nét đứt đen = 3 vật thật. Khung cam = 6 dự đoán từ 6 object query. Chi phí ghép = (1 − xác suất đúng lớp) + 2 × (1 − IoU).'}
+$('hGo').onclick=()=>{hm=hung();drawH()};$('hReset').onclick=()=>{hm=null;drawH()};drawH();
+
+/* ---------- 7 compare ---------- */
+$('cmp').innerHTML=[['Tốc độ trên thiết bị yếu (CPU, edge)',5,3],['Hiểu ngữ cảnh toàn cảnh, vật chồng lấn',3,4],['Học tốt khi ít dữ liệu',4,3],['Pipeline gọn (không anchor, không NMS)',3,5],['Tài liệu, ví dụ, công cụ export',5,3],['Thời gian train đến khi hội tụ',4,3]].map(r=>`<div><span>${r[0]}</span><div class="b"><span style="width:${r[1]*20}%;background:var(--cnn)">YOLO ${r[1]}</span><span style="width:${r[2]*20}%;background:var(--tf)">RT-DETR ${r[2]}</span></div></div>`).join('');
+
+/* ---------- progress ---------- */
+const secs=[...document.querySelectorAll('[data-sec]')];
+function prog(){let n=0;secs.forEach(c=>{const a=document.querySelector(`.toc a[href="#${c.dataset.sec}"]`);if(a)a.classList.toggle('done',c.checked);if(c.checked)n++});$('prog').textContent=`Đã hiểu ${n}/${secs.length} chương`}
+secs.forEach(c=>{try{c.checked=localStorage.getItem('lv-'+c.id)==='1'}catch(e){}c.addEventListener('change',()=>{try{localStorage.setItem('lv-'+c.id,c.checked?'1':'0')}catch(e){}prog()})});prog();
+}
+</script>
+</body>
+</html>
